@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="my">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#102b46"><title>MK School · Parent Portal</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap');
+:root{--navy:#102b46;--teal:#168f87;--ink:#192d3d;--muted:#778894;--line:#e5ecef;--bg:#f4f7f8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:'DM Sans','Noto Sans Myanmar',sans-serif}
+button{font:inherit;cursor:pointer}.shell{max-width:1100px;margin:auto;padding:18px 16px 40px}
+.top{background:var(--navy);color:white;border-radius:18px;padding:22px;display:flex;align-items:center;gap:16px;box-shadow:0 12px 32px #102b4620}
+.logo{width:52px;height:52px;border-radius:15px;background:var(--teal);display:grid;place-items:center;font-size:22px;font-weight:800;flex:none}
+.top h1{font-size:20px;margin:0 0 4px}.top p{font-size:11px;color:#c3d4df;margin:0}
+.student{display:flex;align-items:center;gap:14px;background:white;border:1px solid var(--line);border-radius:15px;padding:15px;margin:14px 0}
+.photo{width:72px;height:82px;border-radius:12px;background:#eaf1f4;object-fit:cover;display:grid;place-items:center;color:#8a9aa5;font-size:24px;font-weight:800;flex:none}
+.student h2{font-size:17px;margin:0 0 5px}.meta{font-size:11px;color:var(--muted);line-height:1.8}
+.tabs{display:flex;gap:7px;overflow:auto;padding:3px 0 12px;position:sticky;top:0;background:var(--bg);z-index:2}
+.tabs button{border:1px solid var(--line);background:white;border-radius:10px;padding:10px 13px;color:#526473;font-size:11px;font-weight:700;white-space:nowrap}
+.tabs button.active{background:var(--teal);border-color:var(--teal);color:white}
+.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px;box-shadow:0 8px 24px #1b3b4e08}
+.panel h3{font-size:14px;margin:0 0 12px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.item{background:#f5f8fa;border:1px solid #e8edf1;border-radius:10px;padding:11px;min-width:0}
+.item small{display:block;color:var(--muted);font-size:10px;margin-bottom:5px}.item b{font-size:12px;overflow-wrap:anywhere}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:12px}
+.stat{background:white;border:1px solid var(--line);border-radius:12px;padding:13px}.stat small{display:block;font-size:10px;color:var(--muted)}.stat b{display:block;font-size:18px;margin-top:7px}
+table{width:100%;border-collapse:collapse}th,td{padding:10px 8px;text-align:left;border-bottom:1px solid #edf1f3;font-size:11px;vertical-align:top}th{font-size:9px;color:#81909a;white-space:nowrap}
+.scroll{overflow:auto}.muted{color:var(--muted);font-size:11px;line-height:1.7}.pill{display:inline-block;background:#e8f5ef;color:#16835c;border-radius:20px;padding:4px 8px;font-size:9px}
+.bookgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+.book{border:1px solid var(--line);border-radius:12px;padding:10px;min-width:0}
+.cover{height:135px;border-radius:8px;background:linear-gradient(145deg,#194b68,#168f87);background-size:cover;background-position:center;display:flex;align-items:end;padding:10px;color:white;font-size:14px;font-weight:800;overflow:hidden;text-shadow:0 1px 5px #000}
+.book h4{font-size:12px;margin:9px 0 4px}.book p{font-size:10px;color:var(--muted);margin:0 0 9px}
+.btn{border:0;border-radius:9px;background:var(--teal);color:white;padding:10px 13px;font-size:11px;font-weight:700;min-height:40px}.btn:disabled{opacity:.4;cursor:not-allowed}
+#loading,#error{background:white;border:1px solid var(--line);border-radius:14px;padding:24px;text-align:center;margin-top:16px;font-size:12px;line-height:1.8}
+#error{color:#a53b3b}.hide{display:none!important}
+.footer{text-align:center;color:#9aa8b1;font-size:10px;padding:18px}
+.viewer{position:fixed;inset:0;background:#071b2de8;z-index:9;display:none;flex-direction:column;padding:12px;color:white}.viewer.show{display:flex}
+.vhead,.vfoot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 0}.vhead b{font-size:13px}.vstage{flex:1;min-height:0;display:grid;place-items:center;overflow:auto;background:#d9d3c7;border-radius:10px}.vstage canvas{max-width:100%;height:auto;background:white}.vfoot button{background:#fff;color:#17344b}
+@media(max-width:650px){.shell{padding:10px 10px 28px}.top{padding:16px;border-radius:14px}.top h1{font-size:17px}.student{padding:11px}.photo{width:60px;height:70px}.stats{gap:6px}.stat{padding:10px}.stat b{font-size:15px}.grid{gap:7px}.item{padding:9px}.bookgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.cover{height:120px}.panel{padding:13px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="top"><div class="logo">MK</div><div><h1>MK School · မိဘ Portal</h1><p>ကျောင်းသားတစ်ဦးချင်းစီအတွက် လုံခြုံသော ကိုယ်ပိုင်စာမျက်နှာ</p></div></header>
+<div id="loading">ကျောင်းသားအချက်အလက်များ ဖတ်ရှုနေပါသည်…</div>
+<div id="error" class="hide"></div>
+<main id="portal" class="hide">
+<section class="student"><img id="photo" class="photo hide" alt="ကျောင်းသားဓာတ်ပုံ"><div id="photoFallback" class="photo">MK</div><div><h2 id="studentName"></h2><div class="meta" id="studentMeta"></div><span class="pill">Parent Access</span></div></section>
+<nav class="tabs" aria-label="Parent Portal Sections">
+<button class="active" data-tab="overview">အချက်အလက်</button><button data-tab="results">အမှတ်စာရင်း</button><button data-tab="fees">ကျောင်းလခ</button><button data-tab="books">စာကြည့်တိုက်</button><button data-tab="attendance">တက်ရောက်မှု</button>
+</nav>
+<section id="overview" class="tabpage">
+<div class="stats"><div class="stat"><small>စာမေးပွဲအကြိမ်</small><b id="examCount">0</b></div><div class="stat"><small>ငွေသွင်းပြီး</small><b id="paidTotal">฿0</b></div><div class="stat"><small>ကျန်ငွေ</small><b id="balanceTotal">฿0</b></div></div>
+<div class="panel"><h3>ကျောင်းသားအချက်အလက်</h3><div class="grid" id="studentInfo"></div></div>
+<div class="panel"><h3>နောက်ဆုံး အပ်ဒိတ်</h3><p class="muted" id="updatedAt"></p></div>
+</section>
+<section id="results" class="tabpage hide"><div class="panel"><h3>စာမေးပွဲရလဒ် / Report Card</h3><div class="scroll"><table><thead><tr><th>စာမေးပွဲ</th><th>ဘာသာရပ်</th><th>ရမှတ်</th><th>ရာခိုင်နှုန်း</th></tr></thead><tbody id="marksRows"></tbody></table></div><p id="marksEmpty" class="muted hide">အမှတ်စာရင်း မထည့်ရသေးပါ။</p></div></section>
+<section id="fees" class="tabpage hide"><div class="panel"><h3>လစဉ်ကျောင်းလခနှင့် လက်ကျန်ငွေ</h3><div class="scroll"><table><thead><tr><th>ကျောင်းလခ</th><th>သတ်မှတ်ငွေ</th><th>သွင်းပြီး</th><th>ကျန်ငွေ</th><th>Due Date</th></tr></thead><tbody id="feeRows"></tbody></table></div><p id="feesEmpty" class="muted hide">ကျောင်းလခစာရင်း မရှိသေးပါ။</p></div><div class="panel"><h3>ငွေသွင်းမှတ်တမ်း</h3><div class="scroll"><table><thead><tr><th>ရက်စွဲ</th><th>အမျိုးအစား</th><th>ငွေပမာဏ</th><th>နည်းလမ်း</th><th>ပြေစာ</th></tr></thead><tbody id="paymentRows"></tbody></table></div><p id="paymentsEmpty" class="muted hide">ငွေသွင်းမှတ်တမ်း မရှိသေးပါ။</p></div></section>
+<section id="books" class="tabpage hide"><div class="panel"><h3>Digital Library · စာအုပ်များ</h3><p class="muted">မိမိကလေး၏ အတန်းနှင့် သက်ဆိုင်သော စာအုပ်များကို ဖတ်ရှုနိုင်ပါသည်။</p><div class="bookgrid" id="bookGrid"></div><p id="booksEmpty" class="muted hide">ဖတ်ရှုနိုင်သော စာအုပ်မရှိသေးပါ။</p></div></section>
+<section id="attendance" class="tabpage hide"><div class="panel"><h3>ကျောင်းတက်ရောက်မှု မှတ်တမ်း</h3><div class="scroll"><table><thead><tr><th>ရက်စွဲ</th><th>အခြေအနေ</th><th>မှတ်ချက်</th></tr></thead><tbody id="attendanceRows"></tbody></table></div><p id="attendanceEmpty" class="muted hide">ကျောင်းတက်ရောက်မှု မှတ်တမ်း မရှိသေးပါ။</p></div></section>
+</main>
+<div class="footer">MK School · Parent Portal · ဤ Link သည် သက်ဆိုင်ရာ ကျောင်းသားတစ်ဦးတည်းအတွက်သာ ဖြစ်ပါသည်။</div>
+</div>
+<div class="viewer" id="viewer"><div class="vhead"><b id="viewerTitle">စာအုပ်</b><button class="btn" onclick="closeBook()">ပိတ်ရန် ✕</button></div><div class="muted" id="viewerStatus" style="color:white;text-align:center;padding:8px"></div><div class="vstage"><canvas id="pageCanvas"></canvas></div><div class="vfoot"><button class="btn" onclick="turn(-1)">← နောက်သို့</button><span id="pageLabel" class="muted" style="color:white"></span><button class="btn" onclick="turn(1)">ရှေ့သို့ →</button></div></div>
+<script>
+const SUPABASE_URL='https://fdkxcqkabgbyvheuusmb.supabase.co';
+const SUPABASE_KEY='sb_publishable_qot47xF9X7Mdxk6f9Cd1Kg_TBWEYfLR';
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??'—').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cash=v=>'฿'+Number(v||0).toLocaleString('en-US',{maximumFractionDigits:2});
+const date=v=>v?new Date(v).toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}):'—';
+let payload=null,pdf=null,currentPage=1,pdfjs=null;
+function showError(message){$('loading').classList.add('hide');$('portal').classList.add('hide');$('error').textContent=message;$('error').classList.remove('hide')}
+async function start(){
+ const token=new URLSearchParams(location.search).get('key')||'';
+ if(!token){showError('Parent Link မပါရှိပါ။ ကျောင်းမှ ပေးထားသော Link အပြည့်အစုံကို အသုံးပြုပါ။');return}
+ try{
+  const response=await fetch(SUPABASE_URL+'/functions/v1/parent-portal',{method:'POST',headers:{'Content-Type':'application/json','apikey':SUPABASE_KEY},body:JSON.stringify({token})});
+  const data=await response.json();
+  if(!response.ok)throw new Error(data.error||'ဤ Link ကို အသုံးပြု၍ မရပါ။');
+  payload=data;render();$('loading').classList.add('hide');$('portal').classList.remove('hide');
+ }catch(e){showError(e.message||'အချက်အလက်ဖတ်ရှုမရပါ။ ကျောင်းကို ဆက်သွယ်ပါ။')}
+}
+function render(){
+ const s=payload.student;
+ $('studentName').textContent=s.full_name||'ကျောင်းသား';
+ $('studentMeta').textContent='Student ID: '+(s.student_code||'—')+' · '+(s.grade||'—')+' · '+(s.class_name||'—');
+ if(s.photo_url){$('photo').src=s.photo_url;$('photo').classList.remove('hide');$('photoFallback').classList.add('hide')}
+ const fields=[['ကျောင်းသား ID',s.student_code],['အတန်း',s.grade],['Class',s.class_name],['မွေးသက္ကရာဇ်',s.date_of_birth],['အုပ်ထိန်းသူ',s.guardian_name],['ဆက်သွယ်ရန်ဖုန်း',s.guardian_phone],['လိပ်စာ',s.address],['အခြေအနေ',s.status],['မှတ်ချက်',s.notes]];
+ $('studentInfo').innerHTML=fields.map(([k,v])=>'<div class="item"><small>'+esc(k)+'</small><b>'+esc(v||'—')+'</b></div>').join('');
+ const marks=payload.exam_marks||[];$('examCount').textContent=new Set(marks.map(m=>(m.exams?.id||m.exams?.title||m.id))).size;
+ $('marksRows').innerHTML=marks.map(m=>{const ex=Array.isArray(m.exams)?m.exams[0]:m.exams;const pct=Number(m.max_marks)>0?Number(m.marks)/Number(m.max_marks)*100:0;return '<tr><td>'+esc(ex?.title||'—')+'<br><span class="muted">'+esc(date(ex?.exam_date))+'</span></td><td>'+esc(m.subject)+'</td><td><b>'+esc(m.marks)+' / '+esc(m.max_marks)+'</b></td><td>'+pct.toFixed(1)+'%</td></tr>'}).join('');
+ $('marksEmpty').classList.toggle('hide',marks.length>0);
+ const fees=payload.fee_balances||[],payments=payload.payments||[];
+ $('feeRows').innerHTML=fees.map(f=>'<tr><td>'+esc(f.title)+'</td><td>'+cash(f.amount)+'</td><td>'+cash(f.paid_amount)+'</td><td><b>'+cash(f.balance)+'</b></td><td>'+esc(date(f.due_date))+'</td></tr>').join('');
+ $('feesEmpty').classList.toggle('hide',fees.length>0);
+ const feeMap=new Map(fees.map(f=>[f.id,f.title]));
+ $('paymentRows').innerHTML=payments.map(p=>'<tr><td>'+esc(date(p.paid_at))+'</td><td>'+esc(feeMap.get(p.fee_item_id)||'အခြားငွေပေးချေမှု')+'</td><td><b>'+cash(p.amount)+'</b></td><td>'+esc(p.payment_method||'—')+'</td><td>'+esc(p.receipt_no||'—')+'</td></tr>').join('');
+ $('paymentsEmpty').classList.toggle('hide',payments.length>0);
+ const paid=payments.reduce((a,p)=>a+Number(p.amount||0),0),balance=fees.reduce((a,f)=>a+Number(f.balance||0),0);
+ $('paidTotal').textContent=cash(paid);$('balanceTotal').textContent=cash(balance);
+ const books=payload.books||[];
+ $('bookGrid').innerHTML=books.map((b)=>'<article class="book"><div class="cover" '+(b.cover_url?'style="background-image:url(\''+esc(b.cover_url)+'\')':'')+'>'+esc(b.title_mm||b.title)+'</div><h4>'+esc(b.title_mm||b.title)+'</h4><p>'+esc(b.subject||b.language||'စာအုပ်')+' · '+esc(b.grade||'အတန်းအားလုံး')+'</p><button class="btn" '+(b.pdf_url?'data-read="'+esc(b.id)+'"':'disabled')+'>စာအုပ်ဖတ်ရန်</button></article>').join('');
+ $('booksEmpty').classList.toggle('hide',books.length>0);
+ document.querySelectorAll('[data-read]').forEach(btn=>btn.onclick=()=>openBook(btn.dataset.read));
+ const attendance=payload.attendance||[];
+ $('attendanceRows').innerHTML=attendance.map(a=>'<tr><td>'+esc(date(a.attendance_date))+'</td><td>'+esc(a.status)+'</td><td>'+esc(a.note||'—')+'</td></tr>').join('');
+ $('attendanceEmpty').classList.toggle('hide',attendance.length>0);
+ $('updatedAt').textContent='အချက်အလက်များကို '+new Date(payload.generated_at).toLocaleString('en-GB')+' တွင် ရယူထားပါသည်။';
+}
+document.querySelectorAll('[data-tab]').forEach(btn=>btn.onclick=()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===btn));document.querySelectorAll('.tabpage').forEach(x=>x.classList.toggle('hide',x.id!==btn.dataset.tab))});
+async function getPdfJs(){if(!pdfjs)pdfjs=import('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.min.mjs').then(lib=>{lib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.worker.min.mjs';return lib});return pdfjs}
+async function openBook(id){const book=(payload.books||[]).find(x=>x.id===id);if(!book?.pdf_url)return;currentPage=1;$('viewer').classList.add('show');$('viewerTitle').textContent=book.title_mm||book.title;$('viewerStatus').textContent='စာအုပ်ဖွင့်နေပါသည်…';try{const lib=await getPdfJs();const task=lib.getDocument({url:book.pdf_url,enableXfa:false});pdf=await task.promise;await paintPage();$('viewerStatus').textContent=''}catch(e){$('viewerStatus').textContent='စာအုပ်ဖွင့်မရပါ။ '+(e.message||e)}}
+async function paintPage(){if(!pdf)return;const p=await pdf.getPage(currentPage),base=p.getViewport({scale:1}),host=$('pageCanvas').parentElement,scale=Math.min((host.clientWidth||base.width)/base.width,(host.clientHeight||600)/base.height,1.5),v=p.getViewport({scale}),dpr=Math.min(devicePixelRatio||1,2);const c=$('pageCanvas');c.width=Math.round(v.width*dpr);c.height=Math.round(v.height*dpr);c.style.width=Math.round(v.width)+'px';c.style.height=Math.round(v.height)+'px';await p.render({canvasContext:c.getContext('2d',{alpha:false}),viewport:v,transform:[dpr,0,0,dpr,0,0]}).promise;$('pageLabel').textContent='Page '+currentPage+' / '+pdf.numPages}
+function turn(delta){if(!pdf)return;const n=currentPage+delta;if(n<1||n>pdf.numPages)return;currentPage=n;paintPage()}
+function closeBook(){$('viewer').classList.remove('show');pdf=null}
+start();
+</script>
+</body></html>
