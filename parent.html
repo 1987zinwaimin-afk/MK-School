@@ -47,7 +47,7 @@ table{width:100%;border-collapse:collapse}th,td{padding:10px 8px;text-align:left
 .student-id-photo{width:27%;height:100%;max-height:124px;flex:none;border:1px solid #d5e0e8;border-radius:8px;overflow:hidden;background:#edf2f5;display:grid;place-items:center}
 .student-id-photo img{width:100%;height:100%;object-fit:cover}
 .student-id-no-photo{font-size:9px;color:#80909c;text-align:center;line-height:1.7}
-.student-id-details{min-width:0;flex:1;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.student-id-details{min-width:0;flex:1;overflow:visible;display:flex;flex-direction:column;justify-content:center}
 .student-id-name{font-size:clamp(12px,3vw,16px);font-weight:800;line-height:1.25;margin:0 0 7px;color:#102b46;overflow-wrap:anywhere}
 .student-id-code{display:inline-flex;align-self:flex-start;align-items:center;background:#e4f3f1;color:#11796f;border:1px solid #cde8e4;border-radius:5px;padding:3px 7px;font-size:9px;font-weight:800;letter-spacing:.45px;margin-bottom:5px}
 .student-id-row{display:grid;grid-template-columns:76px minmax(0,1fr);gap:5px;font-size:9px;line-height:1.25;margin:3px 0;color:#526677;overflow-wrap:anywhere}
@@ -167,6 +167,84 @@ table{width:100%;border-collapse:collapse}th,td{padding:10px 8px;text-align:left
  .student-id-row b,.student-id-name,.student-id-code{color:#102b46!important}
 }
 
+
+/* Final ID card layout correction: give the text real space instead of squeezing it */
+.student-id-card{
+ width:min(100%,520px)!important;aspect-ratio:auto!important;min-height:300px;
+ display:flex;flex-direction:column;overflow:hidden;border-radius:16px
+}
+.student-id-head{height:auto!important;min-height:72px!important;flex:none;padding:11px 17px!important}
+.student-id-body{
+ height:auto!important;flex:1;min-height:190px;display:grid!important;
+ grid-template-columns:minmax(88px,27%) minmax(0,1fr);align-items:center;
+ gap:16px!important;padding:15px 17px 19px!important
+}
+.student-id-photo{width:100%!important;height:150px!important;max-height:none!important;min-height:130px;border-radius:9px}
+.student-id-photo img{width:100%;height:100%;object-fit:cover}
+.student-id-details{width:100%;min-width:0;overflow:visible!important;display:flex;flex-direction:column;justify-content:center;gap:0}
+.student-id-name{font-size:clamp(16px,2.6vw,21px)!important;line-height:1.35!important;margin:0 0 9px!important;white-space:normal;overflow-wrap:anywhere}
+.student-id-code{font-size:clamp(13px,1.9vw,16px)!important;line-height:1.3;min-height:32px;padding:6px 10px;margin:0 0 8px!important;white-space:normal}
+.student-id-row{
+ display:grid!important;grid-template-columns:86px minmax(0,1fr)!important;
+ align-items:start;gap:9px!important;margin:5px 0!important;
+ font-size:12px!important;line-height:1.4!important;overflow:visible
+}
+.student-id-row span{font-size:10px!important;line-height:1.4!important;white-space:nowrap}
+.student-id-row b{font-size:12px!important;line-height:1.4!important;white-space:normal;overflow-wrap:anywhere;word-break:normal}
+.student-id-foot{position:static!important;height:auto!important;min-height:34px;flex:none;padding:8px 15px!important;font-size:9px!important;line-height:1.35}
+#parentStudentIdCardPreview{max-width:520px}
+#parentStudentIdCardPreview .student-id-card{width:100%!important;min-height:300px}
+#parentStudentIdCardLarge .student-id-card{width:min(100%,680px)!important;min-height:360px}
+#parentStudentIdCardLarge .student-id-head{min-height:84px!important;padding:13px 23px!important}
+#parentStudentIdCardLarge .student-id-logo{width:58px;height:58px}
+#parentStudentIdCardLarge .student-id-body{grid-template-columns:minmax(125px,25%) minmax(0,1fr);min-height:235px;padding:20px 24px 22px!important;gap:23px!important}
+#parentStudentIdCardLarge .student-id-photo{height:190px!important;min-height:170px}
+#parentStudentIdCardLarge .student-id-name{font-size:clamp(21px,3.1vw,28px)!important}
+#parentStudentIdCardLarge .student-id-code{font-size:clamp(17px,2.5vw,22px)!important;min-height:42px;padding:8px 13px}
+#parentStudentIdCardLarge .student-id-row{grid-template-columns:112px minmax(0,1fr)!important;font-size:14px!important;margin:7px 0!important;gap:11px!important}
+#parentStudentIdCardLarge .student-id-row span{font-size:11px!important}
+#parentStudentIdCardLarge .student-id-row b{font-size:14px!important}
+#parentStudentIdCardLarge .student-id-foot{min-height:38px;font-size:11px!important;padding:9px 23px!important}
+@media(max-width:600px){
+ .student-id-card{min-height:286px}
+ .student-id-head{min-height:62px!important;padding:9px 12px!important;gap:10px!important}
+ .student-id-logo{width:40px;height:40px}
+ .student-id-school{font-size:17px!important}
+ .student-id-sub{font-size:8px!important;letter-spacing:.7px}
+ .student-id-body{grid-template-columns:82px minmax(0,1fr);min-height:190px;gap:10px!important;padding:12px 11px 15px!important}
+ .student-id-photo{height:126px!important;min-height:110px}
+ .student-id-name{font-size:14px!important;line-height:1.35!important;margin-bottom:7px!important}
+ .student-id-code{font-size:12px!important;min-height:28px;padding:5px 7px;margin-bottom:6px!important}
+ .student-id-row{grid-template-columns:62px minmax(0,1fr)!important;gap:5px!important;margin:4px 0!important;font-size:10px!important;line-height:1.35!important}
+ .student-id-row span{font-size:8px!important;white-space:normal}
+ .student-id-row b{font-size:10px!important;line-height:1.35!important}
+ .student-id-foot{min-height:31px;padding:7px 10px!important;font-size:8px!important}
+ #parentStudentIdCardPreview .student-id-card{min-height:286px}
+ #parentStudentIdCardLarge .student-id-card{min-height:310px}
+ #parentStudentIdCardLarge .student-id-head{min-height:64px!important;padding:9px 12px!important}
+ #parentStudentIdCardLarge .student-id-logo{width:42px;height:42px}
+ #parentStudentIdCardLarge .student-id-school{font-size:18px!important}
+ #parentStudentIdCardLarge .student-id-sub{font-size:8px!important}
+ #parentStudentIdCardLarge .student-id-body{grid-template-columns:88px minmax(0,1fr);min-height:205px;padding:12px 11px 15px!important;gap:11px!important}
+ #parentStudentIdCardLarge .student-id-photo{height:140px!important;min-height:125px}
+ #parentStudentIdCardLarge .student-id-name{font-size:15px!important}
+ #parentStudentIdCardLarge .student-id-code{font-size:13px!important;min-height:30px}
+ #parentStudentIdCardLarge .student-id-row{grid-template-columns:66px minmax(0,1fr)!important;font-size:10px!important;gap:5px!important;margin:4px 0!important}
+ #parentStudentIdCardLarge .student-id-row span{font-size:8px!important}
+ #parentStudentIdCardLarge .student-id-row b{font-size:10px!important}
+ #parentStudentIdCardLarge .student-id-foot{min-height:32px;padding:7px 10px!important;font-size:8px!important}
+ .id-card-modal-dialog{max-height:96dvh!important;padding:10px!important}
+}
+@media print{
+ .student-id-card{width:86mm!important;min-height:62mm!important;aspect-ratio:auto!important}
+ .student-id-body{min-height:42mm!important;grid-template-columns:22mm minmax(0,1fr)!important;gap:3mm!important;padding:3mm!important}
+ .student-id-photo{height:34mm!important;min-height:34mm!important}
+ .student-id-row{grid-template-columns:17mm minmax(0,1fr)!important;gap:1mm!important;margin:1mm 0!important}
+ .student-id-row span{font-size:7pt!important}.student-id-row b{font-size:8pt!important}
+ .student-id-name{font-size:12pt!important}.student-id-code{font-size:9pt!important}
+ .student-id-foot{min-height:6mm!important}
+}
+
 </style>
 </head>
 <body>
@@ -244,7 +322,7 @@ function printParentStudentCard(){
  if(!card)return;
  const w=window.open('','_blank','width=760,height=560');
  if(!w){alert('Print window ကို ခွင့်ပြုပါ။');return}
- w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>MK School Student ID Card</title><style>*{box-sizing:border-box}body{font-family:Arial,sans-serif;margin:0;padding:24px;background:#fff}.student-id-card{width:86mm;height:54mm;border:1px solid #d6e1e9;border-radius:13px;overflow:hidden;position:relative;background:linear-gradient(125deg,#f8fbfd 0%,#fff 62%,#edf7f6 100%);color:#18344d}.student-id-head{height:48px;background:linear-gradient(105deg,#102b46,#194c62);color:white;padding:8px 13px;display:flex;align-items:center;gap:10px}.student-id-logo{width:32px;height:32px;object-fit:contain}.student-id-school{font-size:13px;font-weight:bold;letter-spacing:.3px}.student-id-sub{font-size:8px;opacity:.82;margin-top:3px;letter-spacing:1px}.student-id-body{display:flex;gap:11px;padding:9px 11px;height:calc(100% - 71px)}.student-id-photo{width:72px;height:105px;flex:none;border:1px solid #d5e0e8;border-radius:7px;overflow:hidden;background:#edf2f5;display:grid;place-items:center}.student-id-photo img{width:100%;height:100%;object-fit:cover}.student-id-no-photo{font-size:9px;color:#80909c;text-align:center;line-height:1.7}.student-id-details{min-width:0;flex:1;overflow:hidden;display:flex;flex-direction:column;justify-content:center}.student-id-name{font-size:14px;font-weight:bold;line-height:1.2;margin:0 0 5px;color:#102b46;overflow-wrap:anywhere}.student-id-code{display:inline-flex;align-self:flex-start;background:#e4f3f1;color:#11796f;border:1px solid #cde8e4;border-radius:4px;padding:3px 6px;font-size:8px;font-weight:bold;margin-bottom:4px}.student-id-row{display:grid;grid-template-columns:65px minmax(0,1fr);gap:4px;font-size:8px;line-height:1.2;margin:3px 0;color:#526677}.student-id-row span{color:#8493a0;font-size:7px;font-weight:bold;letter-spacing:.2px}.student-id-row b{color:#203e55;font-size:8px;overflow-wrap:anywhere}.student-id-foot{position:absolute;bottom:0;left:0;right:0;height:22px;background:#e9f2f5;border-top:1px solid #dce8ed;padding:5px 11px;font-size:8px;display:flex;justify-content:space-between;color:#617483}.student-id-status{font-weight:bold;color:#168f87}@page{size:90mm 60mm;margin:2mm}@media print{body{padding:0}}</style></head><body>'+card+'<script>window.onload=()=>setTimeout(()=>window.print(),400)<\\/script></body></html>');
+ w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>MK School Student ID Card</title><style>*{box-sizing:border-box}body{font-family:Arial,sans-serif;margin:0;padding:24px;background:#fff}.student-id-card{width:86mm;min-height:62mm;height:auto;border:1px solid #d6e1e9;border-radius:13px;overflow:hidden;display:flex;flex-direction:column;position:relative;background:linear-gradient(125deg,#f8fbfd 0%,#fff 62%,#edf7f6 100%);color:#18344d}.student-id-head{height:48px;background:linear-gradient(105deg,#102b46,#194c62);color:white;padding:8px 13px;display:flex;align-items:center;gap:10px}.student-id-logo{width:32px;height:32px;object-fit:contain}.student-id-school{font-size:13px;font-weight:bold;letter-spacing:.3px}.student-id-sub{font-size:8px;opacity:.82;margin-top:3px;letter-spacing:1px}.student-id-body{display:grid;grid-template-columns:22mm minmax(0,1fr);align-items:center;gap:3mm;padding:3mm;flex:1;min-height:42mm}.student-id-photo{width:22mm;height:34mm;flex:none;border:1px solid #d5e0e8;border-radius:7px;overflow:hidden;background:#edf2f5;display:grid;place-items:center}.student-id-photo img{width:100%;height:100%;object-fit:cover}.student-id-no-photo{font-size:9px;color:#80909c;text-align:center;line-height:1.7}.student-id-details{min-width:0;flex:1;overflow:hidden;display:flex;flex-direction:column;justify-content:center}.student-id-name{font-size:12pt;font-weight:bold;line-height:1.2;margin:0 0 5px;color:#102b46;overflow-wrap:anywhere}.student-id-code{display:inline-flex;align-self:flex-start;background:#e4f3f1;color:#11796f;border:1px solid #cde8e4;border-radius:4px;padding:2mm 2.5mm;font-size:9pt;font-weight:bold;margin-bottom:1.5mm}.student-id-row{display:grid;grid-template-columns:17mm minmax(0,1fr);gap:1mm;font-size:8pt;line-height:1.3;margin:1mm 0;color:#526677}.student-id-row span{color:#8493a0;font-size:7pt;font-weight:bold;letter-spacing:.2px}.student-id-row b{color:#203e55;font-size:8pt;overflow-wrap:anywhere}.student-id-foot{position:static;min-height:6mm;background:#e9f2f5;border-top:1px solid #dce8ed;padding:5px 11px;font-size:8px;display:flex;justify-content:space-between;color:#617483}.student-id-status{font-weight:bold;color:#168f87}@page{size:90mm 60mm;margin:2mm}@media print{body{padding:0}}</style></head><body>'+card+'<script>window.onload=()=>setTimeout(()=>window.print(),400)<\\/script></body></html>');
  w.document.close();
 }
 function render(){
