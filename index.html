@@ -34,6 +34,11 @@
     <p class="muted">အတန်းတစ်ခုချင်းစီတွင် သင်ကြားမည့် ဘာသာရပ်၊ တာဝန်ယူမည့် ဆရာ/ဆရာမနှင့် တစ်ပတ်သင်ချိန်ကို သတ်မှတ်နိုင်ပါသည်။</p>
     <div class="scroll"><table><thead><tr><th>ဘာသာရပ်</th><th>ဆရာ/ဆရာမ</th><th>တစ်ပတ်သင်ချိန်</th><th>လုပ်ဆောင်ချက်</th></tr></thead><tbody id="classSubjectRows"><tr><td colspan="4">အတန်းတစ်ခုကို ရွေးချယ်ပါ။</td></tr></tbody></table></div>
   </div>
+  <div class="panel">
+    <div class="panelhead"><h3>အပတ်စဉ် ကျောင်းအချိန်ဇယား</h3><div class="tools"><select id="timetableClassFilter" aria-label="အတန်းအလိုက် စစ်ရန်"><option value="">အတန်းအားလုံး</option></select><button class="btn" onclick="timetableForm()">＋ အချိန်ဇယားအသစ်</button></div></div>
+    <p class="muted">အတန်း၊ ဘာသာရပ်၊ ဆရာ/ဆရာမ၊ အချိန်နှင့် အခန်းကို သတ်မှတ်ပါ။ အချိန်တိုက်ဆိုင်မှုရှိပါက သိမ်းဆည်းခွင့်မပြုဘဲ သတိပေးပါမည်။</p>
+    <div class="scroll"><table><thead><tr><th>နေ့</th><th>အချိန်</th><th>အတန်း</th><th>ဘာသာရပ်</th><th>ဆရာ/ဆရာမ</th><th>အခန်း</th><th>လုပ်ဆောင်ချက်</th></tr></thead><tbody id="timetableRows"><tr><td colspan="7">အချိန်ဇယား မရှိသေးပါ။</td></tr></tbody></table></div>
+  </div>
 </section>
 <section class="page" id="attendance"><div class="welcome"><div><div class="eyebrow">DAILY ATTENDANCE</div><h1>ကျောင်းတက်မှတ်တမ်း</h1><p>နေ့စဉ် တက်ရောက်မှုစာရင်း</p></div><div class="tools"><input id="attDate" type="date"><button class="btn" onclick="loadAttendance()">ကြည့်ရန်</button></div></div><div class="panel" style="margin-bottom:13px"><div class="panelhead"><h3>လစဉ် Attendance Report</h3><div class="tools"><input id="attReportMonth" type="month"><button class="btn" onclick="loadAttendanceReport()">အစီရင်ခံစာကြည့်ရန်</button><button class="btn alt" onclick="exportAttendanceCsv()">Excel CSV ထုတ်ရန်</button><button class="btn gray" onclick="printAttendanceReport()">PDF / Print</button></div></div><div class="stats" style="grid-template-columns:repeat(2,1fr);margin-bottom:12px"><div class="stat"><small>Present</small><strong id="attMonthPresent">0</strong></div><div class="stat"><small>Absent</small><strong id="attMonthAbsent">0</strong></div><div class="stat"><small>Late</small><strong id="attMonthLate">0</strong></div><div class="stat"><small>Excused</small><strong id="attMonthExcused">0</strong></div></div><p class="muted" id="attMonthInfo">လကိုရွေးပြီး အစီရင်ခံစာကြည့်ရန် နှိပ်ပါ။</p><div class="scroll"><table><thead><tr><th>ကျောင်းသား</th><th>အတန်း</th><th>Present</th><th>Absent</th><th>Late</th><th>Excused</th><th>မှတ်တမ်းရှိရက်</th><th>တက်ရောက်မှု %</th></tr></thead><tbody id="attMonthRows"></tbody></table></div><div class="divider" style="height:1px;background:#edf1f3;margin:16px 0"></div><div class="panelhead"><h3>ကျောင်းသားတစ်ဦးချင်း Attendance History</h3><div class="tools"><select id="attHistoryStudent"><option value="">ကျောင်းသားအားလုံး</option></select></div></div><div class="scroll"><table><thead><tr><th>ရက်စွဲ</th><th>ကျောင်းသား</th><th>အတန်း</th><th>အခြေအနေ</th><th>မှတ်ချက်</th></tr></thead><tbody id="attHistoryRows"><tr><td colspan="5">ကျောင်းသားတစ်ဦးကို ရွေးချယ်ပါ။</td></tr></tbody></table></div></div><div class="panel"><div class="panelhead"><h3>နေ့စဉ် ကျောင်းတက်စာရင်း</h3><small id="attCount" class="muted"></small></div><div class="scroll"><table><thead><tr><th>ကျောင်းသား</th><th>အတန်း</th><th>အခြေအနေ</th><th>မှတ်တမ်းတင်ရန်</th></tr></thead><tbody id="attRows"></tbody></table></div></div></section>
 <section class="page" id="exams"><div class="welcome"><div><div class="eyebrow">EXAMS & REPORT CARDS</div><h1>စာမေးပွဲနှင့် အမှတ်စာရင်း</h1><p>စာမေးပွဲနှင့် Report Card များ</p></div><button class="btn" onclick="examForm()">＋ စာမေးပွဲအသစ်</button></div><div class="panel"><h3>စာမေးပွဲစာရင်း</h3><div class="scroll"><table><thead><tr><th>စာမေးပွဲ</th><th>အတန်း</th><th>ရက်စွဲ</th><th>Academic Year</th><th>Action</th></tr></thead><tbody id="examRows"></tbody></table></div></div><div class="panel" style="margin-top:13px"><div class="panelhead"><h3>Report Card</h3><div class="tools"><select id="reportExam"></select><button class="btn alt" onclick="loadReport()">ကြည့်ရန်</button></div></div><div class="scroll"><table><thead><tr><th>ကျောင်းသား</th><th>ဘာသာရပ်</th><th>ရမှတ်</th><th>အမှတ်ပြည့်</th><th>%</th><th>Action</th></tr></thead><tbody id="reportRows"></tbody></table></div></div></section>
@@ -47,7 +52,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
 const sb=window.supabase.createClient('https://fdkxcqkabgbyvheuusmb.supabase.co','sb_publishable_qot47xF9X7Mdxk6f9Cd1Kg_TBWEYfLR');
 const $=x=>document.getElementById(x),today=()=>new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Bangkok'}),cash=n=>'฿'+Number(n||0).toLocaleString('en-US',{maximumFractionDigits:2}),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let user=null,students=[],teachers=[],schoolClasses=[],subjects=[],classSubjectAssignments=[],attendance=[],monthlyAttendance=[],exams=[],fees=[],payments=[],books=[],pdf=null,page=1,rendering=false,renderQueued=false,touchStartX=0,activeBookId=null,readerZoom=1;
+let user=null,students=[],teachers=[],schoolClasses=[],subjects=[],classSubjectAssignments=[],timetableEntries=[],attendance=[],monthlyAttendance=[],exams=[],fees=[],payments=[],books=[],pdf=null,page=1,rendering=false,renderQueued=false,touchStartX=0,activeBookId=null,readerZoom=1;
 async function boot(){let {data:{session}}=await sb.auth.getSession();if(session)await enter(session.user)}
 async function enter(u){let {data:p,error}=await sb.from('profiles').select('role,full_name').eq('id',u.id).single();if(error||p?.role!=='owner'){await sb.auth.signOut();$('loginError').textContent='ဤအကောင့်တွင် Owner ခွင့်ပြုချက်မရှိပါ။';return}user=u;$('login').classList.add('hide');$('app').classList.remove('hide');$('ownerEmail').textContent=u.email;$('dateNow').textContent=new Intl.DateTimeFormat('en',{day:'numeric',month:'short',year:'numeric',timeZone:'Asia/Bangkok'}).format(new Date());$('attDate').value=today();$('attReportMonth').value=today().slice(0,7);$('payMonth').value=today().slice(0,7);await refresh();await loadAttendanceReport()}
 $('loginForm').onsubmit=async e=>{e.preventDefault();$('loginBtn').disabled=true;$('loginError').textContent='';let {data,error}=await sb.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error)$('loginError').textContent='Login မအောင်မြင်ပါ။ Email နှင့် Password ကို ပြန်စစ်ပါ။';else await enter(data.user);$('loginBtn').disabled=false};
@@ -72,13 +77,14 @@ $('teacherSearch').oninput=renderTeachers;$('teacherStatusFilter').onchange=rend
 function teacherForm(t){form(t?'ဆရာ/ဆရာမ အချက်အလက် ပြင်ရန်':'ဆရာ/ဆရာမ အသစ်ထည့်ရန်',input('အမည်အပြည့်အစုံ','full_name',t?.full_name||'','text',true)+input('Teacher ID (မဖြည့်လည်းရသည်)','teacher_code',t?.teacher_code||'')+select('ကျား/မ','gender',[{v:'male',t:'ကျား'},{v:'female',t:'မ'},{v:'other',t:'အခြား'}],t?.gender||'')+input('ဖုန်းနံပါတ်','phone',t?.phone||'','tel')+input('Email','email',t?.email||'','email')+input('လိပ်စာ','address',t?.address||'')+input('ပညာအရည်အချင်း','qualification',t?.qualification||'')+input('သင်ကြားမည့် ဘာသာရပ် / အထူးပြု','specialization',t?.specialization||'')+input('အလုပ်စတင်ဝင်ရက်','hire_date',t?.hire_date||'','date')+select('အလုပ်အခြေအနေ','status',[{v:'active',t:'Active · တာဝန်ထမ်းဆောင်နေဆဲ'},{v:'inactive',t:'Inactive · တာဝန်ရပ်နား'}],t?.status||'active')+input('မှတ်ချက်','notes',t?.notes||''),async v=>{if(!v.teacher_code)v.teacher_code=null;if(!v.gender)v.gender=null;if(!v.phone)v.phone=null;if(!v.email)v.email=null;if(!v.address)v.address=null;if(!v.qualification)v.qualification=null;if(!v.specialization)v.specialization=null;if(!v.hire_date)v.hire_date=null;if(!v.notes)v.notes=null;if(t){let r=await sb.from('teachers').update({...v,updated_at:new Date().toISOString()}).eq('id',t.id);if(r.error)throw r.error}else{let r=await sb.from('teachers').insert(v);if(r.error)throw r.error}await loadTeachers()})}
 async function toggleTeacherStatus(id){const t=teachers.find(x=>x.id===id);if(!t)return;const next=t.status==='active'?'inactive':'active';if(!confirm(t.full_name+' ကို '+(next==='inactive'?'Inactive':'Active')+' ပြောင်းမလား။ ဆရာ/ဆရာမ၏ အချက်အလက်များကို မဖျက်ဘဲ ထိန်းသိမ်းထားပါမည်။'))return;let r=await sb.from('teachers').update({status:next,updated_at:new Date().toISOString()}).eq('id',id);if(r.error){alert('အခြေအနေပြောင်းလဲမှု မအောင်မြင်ပါ။ '+r.error.message);return}await loadTeachers()}
 async function loadClassesSubjects(){
-  const [cr,sr,ar]=await Promise.all([
+  const [cr,sr,ar,tr]=await Promise.all([
     sb.from('school_classes').select('*').order('grade').order('class_name'),
     sb.from('subjects').select('*').order('subject_name'),
-    sb.from('class_subjects').select('*').order('created_at')
+    sb.from('class_subjects').select('*').order('created_at'),
+    sb.from('timetable_entries').select('*').order('day_of_week').order('start_time')
   ]);
-  if(cr.error)throw cr.error;if(sr.error)throw sr.error;if(ar.error)throw ar.error;
-  schoolClasses=cr.data||[];subjects=sr.data||[];classSubjectAssignments=ar.data||[];
+  if(cr.error)throw cr.error;if(sr.error)throw sr.error;if(ar.error)throw ar.error;if(tr.error)throw tr.error;
+  schoolClasses=cr.data||[];subjects=sr.data||[];classSubjectAssignments=ar.data||[];timetableEntries=tr.data||[];
   renderClassesSubjects();
 }
 function renderClassesSubjects(){
@@ -94,6 +100,10 @@ function renderClassesSubjects(){
   if(schoolClasses.some(x=>x.id===selected&&x.status==='active'))$('assignmentClassFilter').value=selected;
   else if(schoolClasses.some(x=>x.status==='active'))$('assignmentClassFilter').value=schoolClasses.find(x=>x.status==='active').id;
   renderClassSubjectAssignments();
+  const timetableFilter=$('timetableClassFilter'), oldTimetableFilter=timetableFilter.value;
+  timetableFilter.innerHTML='<option value="">အတန်းအားလုံး</option>'+schoolClasses.map(c=>'<option value="'+c.id+'">'+esc((c.grade?c.grade+' · ':'')+c.class_name+' ('+c.academic_year+')')+'</option>').join('');
+  if(schoolClasses.some(c=>c.id===oldTimetableFilter))timetableFilter.value=oldTimetableFilter;
+  renderTimetable();
   document.querySelectorAll('[data-class-edit]').forEach(b=>b.onclick=()=>classForm(schoolClasses.find(x=>x.id===b.dataset.classEdit)));
   document.querySelectorAll('[data-class-toggle]').forEach(b=>b.onclick=()=>toggleClassStatus(b.dataset.classToggle));
   document.querySelectorAll('[data-subject-edit]').forEach(b=>b.onclick=()=>subjectForm(subjects.find(x=>x.id===b.dataset.subjectEdit)));
@@ -189,6 +199,73 @@ async function deleteClassSubject(id){
   if(!confirm((sub?.subject_name||'ဤဘာသာရပ်')+' ကို ဤအတန်းမှသာ ဖယ်ရှားမလား။ ဘာသာရပ်နှင့် ကျောင်းသားမှတ်တမ်းများကို မဖျက်ပါ။'))return;
   const r=await sb.from('class_subjects').delete().eq('id',id);
   if(r.error){alert(r.error.message);return}await loadClassesSubjects();
+}
+const WEEK_DAYS=[{v:1,t:'တနင်္လာ'},{v:2,t:'အင်္ဂါ'},{v:3,t:'ဗုဒ္ဓဟူး'},{v:4,t:'ကြာသပတေး'},{v:5,t:'သောကြာ'},{v:6,t:'စနေ'}];
+function dayName(n){return WEEK_DAYS.find(d=>d.v===Number(n))?.t||'—'}
+function renderTimetable(){
+ const filter=$('timetableClassFilter')?.value||'';
+ const rows=timetableEntries.filter(x=>!filter||x.class_id===filter).sort((a,b)=>a.day_of_week-b.day_of_week||a.start_time.localeCompare(b.start_time));
+ $('timetableRows').innerHTML=rows.map(e=>{
+  const cl=schoolClasses.find(x=>x.id===e.class_id),sub=subjects.find(x=>x.id===e.subject_id),teacher=teachers.find(x=>x.id===e.teacher_id);
+  return '<tr><td><b>'+dayName(e.day_of_week)+'</b></td><td>'+esc(String(e.start_time).slice(0,5))+' – '+esc(String(e.end_time).slice(0,5))+'</td><td>'+esc((cl?.grade?cl.grade+' · ':'')+(cl?.class_name||'—'))+'</td><td>'+esc(sub?.subject_name||'—')+'</td><td>'+esc(teacher?.full_name||'—')+'</td><td>'+esc(e.room||'—')+'</td><td><button class="btn alt" data-timetable-edit="'+e.id+'">ပြင်ရန်</button> <button class="btn red" data-timetable-delete="'+e.id+'">ဖျက်ရန်</button></td></tr>';
+ }).join('')||'<tr><td colspan="7">အချိန်ဇယား မရှိသေးပါ။ ＋ အချိန်ဇယားအသစ် ကိုနှိပ်ပြီး ထည့်သွင်းပါ။</td></tr>';
+ document.querySelectorAll('[data-timetable-edit]').forEach(b=>b.onclick=()=>timetableForm(timetableEntries.find(x=>x.id===b.dataset.timetableEdit)));
+ document.querySelectorAll('[data-timetable-delete]').forEach(b=>b.onclick=()=>deleteTimetableEntry(b.dataset.timetableDelete));
+}
+$('timetableClassFilter').onchange=renderTimetable;
+function timetableForm(entry){
+ const currentClass=entry?.class_id||$('timetableClassFilter').value||'';
+ const activeClasses=schoolClasses.filter(x=>x.status==='active');
+ const classOptions=activeClasses.map(x=>({v:x.id,t:(x.grade?x.grade+' · ':'')+x.class_name+' ('+x.academic_year+')'}));
+ const assignments=classSubjectAssignments.filter(a=>a.class_id===currentClass);
+ const assignedSubjectIds=assignments.map(a=>a.subject_id);
+ const availableSubjects=subjects.filter(s=>s.status==='active'&&(!currentClass||assignedSubjectIds.includes(s.id)));
+ const teacherForSubject=subjectId=>assignments.find(a=>a.subject_id===subjectId)?.teacher_id||'';
+ const subjectOpts=availableSubjects.map(s=>({v:s.id,t:s.subject_name}));
+ const selectedAssignment=assignments.find(a=>a.subject_id===(entry?.subject_id||''));
+ const teacherOpts=teachers.filter(t=>t.status==='active').map(t=>({v:t.id,t:t.full_name}));
+ form(entry?'အချိန်ဇယား ပြင်ဆင်ရန်':'အချိန်ဇယားအသစ် ထည့်ရန်',
+  select('အတန်း','class_id',classOptions,currentClass)+
+  select('နေ့','day_of_week',WEEK_DAYS,entry?.day_of_week||1)+
+  select('ဘာသာရပ်','subject_id',subjectOpts,entry?.subject_id||'')+
+  select('ဆရာ/ဆရာမ','teacher_id',teacherOpts,entry?.teacher_id||selectedAssignment?.teacher_id||'')+
+  input('စတင်ချိန်','start_time',entry?.start_time?.slice(0,5)||'08:00','time',true)+
+  input('ပြီးဆုံးချိန်','end_time',entry?.end_time?.slice(0,5)||'08:45','time',true)+
+  input('စာသင်ခန်း / Room','room',entry?.room||'')+
+  input('Academic Year','academic_year',entry?.academic_year||schoolClasses.find(c=>c.id===currentClass)?.academic_year||'2026-2027','text',true)+
+  input('မှတ်ချက်','notes',entry?.notes||''),
+  async v=>{
+   if(!v.class_id||!v.subject_id)throw Error('အတန်းနှင့် ဘာသာရပ်ကို ရွေးချယ်ပါ။');
+   v.day_of_week=Number(v.day_of_week);
+   if(!v.start_time||!v.end_time||v.end_time<=v.start_time)throw Error('ပြီးဆုံးချိန်သည် စတင်ချိန်ထက် နောက်ကျရပါမည်။');
+   if(!v.teacher_id)v.teacher_id=null;if(!v.room)v.room=null;if(!v.notes)v.notes=null;
+   const candidate={...v};
+   const overlaps=(a,b)=>a.start_time.slice(0,5)<b.end_time.slice(0,5)&&b.start_time.slice(0,5)<a.end_time.slice(0,5);
+   const conflict=timetableEntries.find(x=>x.id!==entry?.id&&Number(x.day_of_week)===candidate.day_of_week&&x.academic_year===candidate.academic_year&&overlaps(x,candidate)&&(
+    x.class_id===candidate.class_id||
+    (candidate.teacher_id&&x.teacher_id===candidate.teacher_id)||
+    (candidate.room&&x.room&&x.room.trim().toLowerCase()===candidate.room.trim().toLowerCase())
+   ));
+   if(conflict){
+    const cl=schoolClasses.find(x=>x.id===conflict.class_id),sub=subjects.find(x=>x.id===conflict.subject_id);
+    let reason=conflict.class_id===candidate.class_id?'ဤအတန်းတွင်':'';
+    if(candidate.teacher_id&&conflict.teacher_id===candidate.teacher_id)reason+=' ဆရာ/ဆရာမ အချိန်တိုက်နေပါသည်။';
+    if(candidate.room&&conflict.room&&conflict.room.trim().toLowerCase()===candidate.room.trim().toLowerCase())reason+=' အခန်းအသုံးပြုမှု တိုက်နေပါသည်။';
+    if(conflict.class_id===candidate.class_id)reason+=' ဤအတန်းတွင် အချိန်တူ အခြားဘာသာရပ်ရှိနေပါသည်။';
+    throw Error('အချိန်တိုက်ဆိုင်မှုရှိပါသည်။ '+reason+' ('+(cl?.class_name||'အခြားအတန်း')+' / '+(sub?.subject_name||'ဘာသာရပ်')+')');
+   }
+   candidate.updated_at=new Date().toISOString();
+   const result=entry?await sb.from('timetable_entries').update(candidate).eq('id',entry.id):await sb.from('timetable_entries').insert(candidate);
+   if(result.error)throw result.error;
+   $('timetableClassFilter').value=candidate.class_id;await loadClassesSubjects();
+  }
+ );
+}
+async function deleteTimetableEntry(id){
+ const item=timetableEntries.find(x=>x.id===id);if(!item)return;
+ if(!confirm(dayName(item.day_of_week)+' '+String(item.start_time).slice(0,5)+' အချိန်ဇယားကို ဖျက်မလား။'))return;
+ const r=await sb.from('timetable_entries').delete().eq('id',id);
+ if(r.error){alert(r.error.message);return}await loadClassesSubjects();
 }
 async function loadAttendance(){let d=$('attDate').value||today(),r=await sb.from('attendance').select('*').eq('attendance_date',d);if(r.error)throw r.error;attendance=r.data||[];$('attRows').innerHTML=students.filter(s=>s.status==='active').map(s=>{let a=attendance.find(x=>x.student_id===s.id);return '<tr><td>'+esc(s.full_name)+'</td><td>'+esc(s.grade||'—')+'</td><td><span class="pill">'+esc(a?.status||'Not marked')+'</span></td><td><select data-status="'+s.id+'"><option value="">ရွေးရန်</option><option value="present">Present</option><option value="absent">Absent</option><option value="late">Late</option><option value="excused">Excused</option></select> <button class="btn alt" data-att-save="'+s.id+'">Save</button></td></tr>'}).join('');$('attCount').textContent=students.filter(s=>s.status==='active').length+' active students';document.querySelectorAll('[data-att-save]').forEach(b=>b.onclick=async()=>{let id=b.dataset.attSave,status=document.querySelector('[data-status="'+id+'"]').value;if(!status)return;let old=attendance.find(x=>x.student_id===id),r=old?await sb.from('attendance').update({status}).eq('id',old.id):await sb.from('attendance').insert({student_id:id,attendance_date:d,status});if(r.error)alert(r.error.message);else await loadAttendance();dashboard()})}
 async function loadAttendanceReport(){const month=$('attReportMonth').value||today().slice(0,7),start=month+'-01',end=new Date(Number(month.slice(0,4)),Number(month.slice(5,7)),0).toLocaleDateString('en-CA',{timeZone:'Asia/Bangkok'});let r=await sb.from('attendance').select('*').gte('attendance_date',start).lte('attendance_date',end).order('attendance_date',{ascending:true});if(r.error)throw r.error;monthlyAttendance=r.data||[];const counts={present:0,absent:0,late:0,excused:0};monthlyAttendance.forEach(a=>{if(Object.prototype.hasOwnProperty.call(counts,a.status))counts[a.status]++});$('attMonthPresent').textContent=counts.present;$('attMonthAbsent').textContent=counts.absent;$('attMonthLate').textContent=counts.late;$('attMonthExcused').textContent=counts.excused;$('attMonthInfo').textContent=month+' · စုစုပေါင်း '+monthlyAttendance.length+' ကြိမ် မှတ်တမ်းရှိပါသည်။';const rows=students.map(st=>{const items=monthlyAttendance.filter(a=>a.student_id===st.id),c={present:0,absent:0,late:0,excused:0};items.forEach(a=>{if(Object.prototype.hasOwnProperty.call(c,a.status))c[a.status]++});return{st,c,total:items.length,rate:(c.present+c.absent+c.late)?Math.round((c.present+c.late)/(c.present+c.absent+c.late)*100):0}}).filter(x=>x.total>0).sort((a,b)=>String(a.st.full_name||'').localeCompare(String(b.st.full_name||'')));$('attMonthRows').innerHTML=rows.map(x=>'<tr><td>'+esc(x.st.full_name)+'</td><td>'+esc(x.st.grade||'—')+'</td><td>'+x.c.present+'</td><td>'+x.c.absent+'</td><td>'+x.c.late+'</td><td>'+x.c.excused+'</td><td>'+x.total+'</td><td><b>'+x.rate+'%</b></td></tr>').join('')||'<tr><td colspan="8">ဤလအတွက် Attendance မှတ်တမ်းမရှိသေးပါ။</td></tr>';$('attHistoryStudent').innerHTML='<option value="">ကျောင်းသားအားလုံး</option>'+students.slice().sort((a,b)=>String(a.full_name||'').localeCompare(String(b.full_name||''))).map(st=>'<option value="'+st.id+'">'+esc(st.full_name)+' · '+esc(st.grade||'—')+'</option>').join('');renderAttendanceHistory()}
