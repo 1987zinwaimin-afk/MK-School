@@ -176,6 +176,96 @@
   .modal:not(#reader)>.dialog{animation:none}
 }
 
+
+/* Owner UI refinement: compact spacing, clearer hierarchy, strong active navigation */
+:root{--t:#087f78;--ink:#193247;--muted:#687d8b;--line:#dfe8ec;--bg:#f3f6f8}
+.side{width:210px;padding:18px 12px;overflow-y:auto;overscroll-behavior:contain}
+.side .brand{gap:9px;margin:0 7px 18px}
+.side .logo-img{width:44px;height:44px}
+.side .brand b{font-size:12px}
+.side .brand small{font-size:9px}
+.main{margin-left:210px}
+.navlabel{padding:10px 10px 7px;font-size:9px}
+.nav button{padding:10px 11px;margin:2px 0;font-size:11px;min-height:40px;transition:background .16s,color .16s,transform .16s}
+.nav button.active{background:#087f78!important;color:#fff!important;box-shadow:0 5px 14px rgba(8,127,120,.22)}
+.top{height:58px;padding:0 22px}
+.wrap{padding:20px 22px}
+.welcome{margin-bottom:14px;gap:10px}
+.welcome h1{font-size:21px;line-height:1.35}
+.welcome p{font-size:11px;line-height:1.6}
+.stats{gap:10px;margin-bottom:12px}
+.stat,.panel{border-radius:11px;padding:13px;box-shadow:0 5px 18px rgba(27,59,78,.045)}
+.stat small{font-size:10px}
+.stat strong{font-size:22px;margin:7px 0 2px}
+.stat em{font-size:9px}
+.cols{gap:10px;margin-bottom:11px}
+.panel h3,.panelhead h3{font-size:13px}
+.panelhead{margin-bottom:10px;gap:8px}
+th,td{padding:9px 8px;font-size:10px}
+th{font-size:9px}
+.tools{gap:6px}
+.tools input,.tools select{min-height:38px;padding:8px;font-size:10px}
+.btn{min-height:39px;padding:8px 11px;font-size:10px;border-radius:9px}
+.field{gap:5px;margin:10px 0}
+.field input,.field select{min-height:42px;padding:9px 10px}
+.muted{font-size:11px;line-height:1.65}
+.book{padding:9px;border-radius:10px}
+.book h4{font-size:11px}
+@media(max-width:850px){
+ .side{width:190px}
+ .main{margin-left:190px}
+ .wrap{padding:17px 15px}
+ .top{padding:0 15px}
+}
+@media(max-width:620px){
+ .main{margin:0;padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+ .top{height:54px;padding:0 11px}
+ .wrap{padding:12px 10px}
+ .welcome{margin-bottom:11px}
+ .welcome h1{font-size:17px}
+ .welcome p{font-size:10px}
+ .stats{gap:7px;margin-bottom:10px}
+ .stat,.panel{padding:10px;border-radius:10px}
+ .stat strong{font-size:19px;margin:5px 0 2px}
+ .stat small{font-size:9px}
+ .cols{gap:8px;margin-bottom:9px}
+ .panel h3,.panelhead h3{font-size:12px}
+ th,td{padding:8px 7px;font-size:9px}
+ .tools input,.tools select{min-height:38px}
+ .btn{min-height:40px}
+ .mobile{
+   height:calc(72px + env(safe-area-inset-bottom));
+   padding:6px 7px calc(6px + env(safe-area-inset-bottom));
+   justify-content:flex-start;gap:5px;
+   overflow-x:auto;overflow-y:hidden;
+   scroll-snap-type:x proximity;
+   scrollbar-width:thin;
+   scrollbar-color:#a9c9c6 transparent;
+   background:rgba(255,255,255,.98);
+   border-top:1px solid #dce7e9;
+   box-shadow:0 -5px 18px rgba(20,48,64,.08);
+   -webkit-overflow-scrolling:touch;
+ }
+ .mobile button{
+   flex:0 0 68px;min-width:68px;height:58px;
+   display:flex;flex-direction:column;align-items:center;justify-content:center;
+   gap:3px;padding:5px 3px;border:1px solid transparent;border-radius:12px;
+   color:#526978;font-size:9px;font-weight:700;line-height:1.2;
+   scroll-snap-align:center;transition:background .16s,color .16s,border-color .16s,box-shadow .16s;
+ }
+ .mobile button span{font-size:18px;line-height:1;margin:0;color:inherit}
+ .mobile button.active{
+   color:#fff!important;background:#087f78!important;
+   border-color:#087f78!important;
+   box-shadow:0 4px 12px rgba(8,127,120,.28);
+ }
+ .mobile button:focus-visible{outline:3px solid #f0b429;outline-offset:1px}
+ .mobile button:active{transform:scale(.96)}
+}
+@media(prefers-reduced-motion:reduce){
+ .nav button,.mobile button{transition:none}
+}
+
 </style></head><body>
 <section id="login"><div class="loginbox"><div class="brand"><img class="logo-img" src="./1796910415001.png" alt="MK Private School Logo"><div><b>MK Private School</b><small>OWNER PORTAL</small></div></div><h1>Owner Login</h1><p class="muted">ကျောင်းစီမံခန့်ခွဲမှုစနစ်သို့ Owner အကောင့်ဖြင့် ဝင်ရောက်ပါ။</p><form id="loginForm"><div class="field"><label>Email Address</label><input id="email" type="email" autocomplete="username" required></div><div class="field"><label>Password</label><input id="password" type="password" autocomplete="current-password" required></div><div class="error" id="loginError"></div><button class="btn" id="loginBtn">Login ဝင်ရန်</button></form><p class="muted" style="text-align:center;margin-top:16px">Owner account only · Secure access</p></div></section>
 <div id="app" class="hide"><aside class="side"><div class="brand"><img class="logo-img" src="./1796910415001.png" alt="MK Private School Logo"><div><b>MK Private School</b><small>OWNER PORTAL</small></div></div><div class="navlabel">WORKSPACE</div><nav class="nav"><button class="active" data-p="dashboard">▦　Dashboard</button><button data-p="students">♙　Students</button><button data-p="teachers">♟　Teachers</button><button data-p="classes">▦　Classes & Subjects</button><button data-p="attendance">◷　Attendance</button><button data-p="exams">▤　Exams & Report Cards</button><button data-p="fees">฿　School Fees</button><button data-p="announcements">▤　School Announcements</button><button data-p="library">▣　Digital Library</button></nav><div class="navlabel">MANAGEMENT</div><nav class="nav"><button data-p="parent-leaves">✉　Parent Leave Requests</button><button data-p="homework">▤　Homework & Assignments</button><button data-p="parent-messages">✉　Parent Messages</button><button data-p="parent-meetings">▣　Meeting Requests</button><button data-p="settings">⚙　Settings</button></nav></aside>
