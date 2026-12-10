@@ -264,7 +264,7 @@ table{width:100%;border-collapse:collapse}th,td{padding:10px 8px;text-align:left
 <main id="portal" class="hide">
 <section class="student"><img id="photo" class="photo hide" alt="ကျောင်းသားဓာတ်ပုံ"><div id="photoFallback" class="photo">MK</div><div><h2 id="studentName"></h2><div class="meta" id="studentMeta"></div><span class="pill">Parent Access</span></div></section>
 <nav class="tabs" aria-label="Parent Portal Sections">
-<button class="active" data-tab="overview">အချက်အလက်</button><button data-tab="timetable">အချိန်စာရင်း</button><button data-tab="announcements">ကြေညာချက်</button><button data-tab="results">အမှတ်စာရင်း</button><button data-tab="fees">ကျောင်းလခ</button><button data-tab="books">စာကြည့်တိုက်</button><button data-tab="attendance">တက်ရောက်မှု</button><button data-tab="leave">ခွင့်တိုင်</button>
+<button class="active" data-tab="overview">အချက်အလက်</button><button data-tab="timetable">အချိန်စာရင်း</button><button data-tab="announcements">ကြေညာချက်</button><button data-tab="results">အမှတ်စာရင်း</button><button data-tab="fees">ကျောင်းလခ</button><button data-tab="books">စာကြည့်တိုက်</button><button data-tab="attendance">တက်ရောက်မှု</button><button data-tab="leave">ခွင့်တိုင်</button><button data-tab="homework">အိမ်စာ</button>
 </nav>
 <section id="overview" class="tabpage">
 <div class="stats"><div class="stat"><small>စာမေးပွဲအကြိမ်</small><b id="examCount">0</b></div><div class="stat"><small>ငွေသွင်းပြီး</small><b id="paidTotal">฿0</b></div><div class="stat"><small>ကျန်ငွေ</small><b id="balanceTotal">฿0</b></div><div class="stat"><small>တက်ရောက်မှု</small><b id="attendanceRate">—</b></div></div>
@@ -285,6 +285,9 @@ table{width:100%;border-collapse:collapse}th,td{padding:10px 8px;text-align:left
   <button class="btn" id="submitLeaveRequest" type="submit">ခွင့်တိုင်စာ ပေးပို့ရန်</button><p id="leaveFormMessage" class="muted" aria-live="polite"></p>
  </form></div>
  <div class="panel"><h3>ခွင့်တိုင်မှတ်တမ်း</h3><div id="leaveRequestList"></div><p id="leaveRequestsEmpty" class="muted hide">ခွင့်တိုင်မှတ်တမ်း မရှိသေးပါ။</p></div>
+</section>
+<section id="homework" class="tabpage hide">
+ <div class="panel"><h3>အိမ်စာနှင့် လုပ်ဆောင်ရန်တာဝန်များ</h3><p class="muted">မိမိအတန်းအတွက် ဆရာ/ဆရာမများ သတ်မှတ်ပေးထားသော အိမ်စာများကို ကြည့်ရှုနိုင်ပါသည်။</p><div id="homeworkList"></div><p id="homeworkEmpty" class="muted hide">လက်ရှိအတွက် အိမ်စာအသစ် မရှိသေးပါ။</p></div>
 </section>
 </main>
 <div class="footer">MK School · Parent Portal · ဤ Link သည် သက်ဆိုင်ရာ ကျောင်းသားတစ်ဦးတည်းအတွက်သာ ဖြစ်ပါသည်။</div>
@@ -375,6 +378,8 @@ function render(){
  $('attendanceRows').innerHTML=attendance.map(a=>'<tr><td>'+esc(date(a.attendance_date))+'</td><td>'+esc(a.status)+'</td><td>'+esc(a.note||'—')+'</td></tr>').join('');
  $('attendanceEmpty').classList.toggle('hide',attendance.length>0);
  renderLeaveRequests(payload.leave_requests||[]);
+ renderHomework(payload.homework||[]);
+
  const leaveDateInput=$('leaveDate');
  if(leaveDateInput&&!leaveDateInput.min){const today=new Date();leaveDateInput.min=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);}
 
@@ -385,6 +390,11 @@ function printPaymentReceipt(id){const p=(payload?.payments||[]).find(x=>x.id===
 function printReportCard(){const s=payload?.student;if(!s)return;const marks=payload.exam_marks||[];const rows=marks.map(m=>{const ex=Array.isArray(m.exams)?m.exams[0]:m.exams;const pct=Number(m.max_marks)>0?Number(m.marks)/Number(m.max_marks)*100:0;return '<tr><td>'+esc(ex?.title||'—')+'</td><td>'+esc(date(ex?.exam_date))+'</td><td>'+esc(m.subject)+'</td><td>'+esc(m.marks)+' / '+esc(m.max_marks)+'</td><td>'+pct.toFixed(1)+'%</td></tr>'}).join('');const w=window.open('','_blank');if(!w){alert('Pop-up ကို ခွင့်ပြုပြီး ထပ်မံနှိပ်ပါ။');return}w.opener=null;w.document.write('<!doctype html><html lang="my"><meta charset="utf-8"><title>Report Card</title><style>body{font-family:Arial,sans-serif;color:#172b3b;padding:28px}h1{font-size:22px}p{line-height:1.8}table{width:100%;border-collapse:collapse;margin-top:20px}th,td{border:1px solid #ccd5dc;padding:9px;text-align:left;font-size:12px}th{background:#edf3f5}.foot{margin-top:35px;display:flex;justify-content:space-between}@media print{button{display:none}}</style><h1>MK School · Student Report Card</h1><p><b>Student:</b> '+esc(s.full_name)+'<br><b>Student ID:</b> '+esc(s.student_code)+'<br><b>Grade / Class:</b> '+esc(s.grade)+' / '+esc(s.class_name)+'</p><table><thead><tr><th>Exam</th><th>Date</th><th>Subject</th><th>Marks</th><th>Percent</th></tr></thead><tbody>'+rows+'</tbody></table><div class="foot"><span>Parent Copy</span><span>Printed: '+new Date().toLocaleDateString()+'</span></div></html>');w.onload=()=>w.print();w.document.close()}
 $('printReport').onclick=printReportCard;
 
+function renderHomework(rows){
+ const list=$('homeworkList'),empty=$('homeworkEmpty');if(!list||!empty)return;
+ list.innerHTML=(rows||[]).map(x=>'<article class="leave-request-card"><div class="leave-request-meta"><b>'+esc(x.title)+'</b><span class="leave-status">'+esc(x.due_date?'နောက်ဆုံးရက် · '+date(x.due_date):'ရက်သတ်မှတ်မထား')+'</span></div><div class="leave-review-note">'+esc(x.subject||'အထွေထွေ')+' · '+esc(x.grade||'')+'</div><p style="margin-top:8px">'+esc(x.instructions)+'</p></article>').join('');
+ empty.classList.toggle('hide',(rows||[]).length>0);
+}
 function renderLeaveRequests(rows){
  const list=$('leaveRequestList'),empty=$('leaveRequestsEmpty');if(!list||!empty)return;
  const labels={pending:'စစ်ဆေးဆဲ',approved:'ခွင့်ပြု',rejected:'ခွင့်မပြု',cancelled:'ပယ်ဖျက်'};
