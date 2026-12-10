@@ -200,7 +200,7 @@ async function deleteClassSubject(id){
   const r=await sb.from('class_subjects').delete().eq('id',id);
   if(r.error){alert(r.error.message);return}await loadClassesSubjects();
 }
-const WEEK_DAYS=[{v:1,t:'တနင်္လာ'},{v:2,t:'အင်္ဂါ'},{v:3,t:'ဗုဒ္ဓဟူး'},{v:4,t:'ကြာသပတေး'},{v:5,t:'သောကြာ'},{v:6,t:'စနေ'}];
+const WEEK_DAYS=[{v:'1',t:'တနင်္လာ'},{v:'2',t:'အင်္ဂါ'},{v:'3',t:'ဗုဒ္ဓဟူး'},{v:'4',t:'ကြာသပတေး'},{v:'5',t:'သောကြာ'},{v:'6',t:'စနေ'}];
 function dayName(n){return WEEK_DAYS.find(d=>d.v===Number(n))?.t||'—'}
 function renderTimetable(){
  const filter=$('timetableClassFilter')?.value||'';
@@ -218,8 +218,7 @@ function timetableForm(entry){
  const activeClasses=schoolClasses.filter(x=>x.status==='active');
  const classOptions=activeClasses.map(x=>({v:x.id,t:(x.grade?x.grade+' · ':'')+x.class_name+' ('+x.academic_year+')'}));
  const assignments=classSubjectAssignments.filter(a=>a.class_id===currentClass);
- const assignedSubjectIds=assignments.map(a=>a.subject_id);
- const availableSubjects=subjects.filter(s=>s.status==='active'&&(!currentClass||assignedSubjectIds.includes(s.id)));
+ const availableSubjects=subjects.filter(s=>s.status==='active');
  const teacherForSubject=subjectId=>assignments.find(a=>a.subject_id===subjectId)?.teacher_id||'';
  const subjectOpts=availableSubjects.map(s=>({v:s.id,t:s.subject_name}));
  const selectedAssignment=assignments.find(a=>a.subject_id===(entry?.subject_id||''));
