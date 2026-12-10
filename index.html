@@ -97,6 +97,85 @@
 .timetable-day-option:has(input:checked){border-color:var(--t);background:#eaf6f4;color:#126f69}
 .timetable-day-option input{width:17px;height:17px;accent-color:var(--t);margin:0;flex:0 0 auto}
 @media(min-width:480px){.timetable-day-picker{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* Owner account — unified polished popup system */
+.modal:not(#reader){
+  padding:18px;
+  background:rgba(8,25,42,.58);
+  -webkit-backdrop-filter:blur(7px);
+  backdrop-filter:blur(7px);
+  z-index:30;
+  overscroll-behavior:contain;
+}
+.modal:not(#reader)>.dialog{
+  width:min(560px,100%);
+  max-height:min(88dvh,820px);
+  padding:22px;
+  border:1px solid rgba(225,235,241,.95);
+  border-radius:20px;
+  background:#fff;
+  box-shadow:0 24px 80px rgba(5,24,42,.24),0 4px 16px rgba(5,24,42,.08);
+  animation:ownerPopupIn .2s ease-out both;
+  overscroll-behavior:contain;
+}
+@keyframes ownerPopupIn{
+  from{opacity:0;transform:translateY(9px) scale(.985)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+.modal:not(#reader) .dhead{
+  position:sticky;top:-22px;z-index:2;
+  margin:-2px 0 16px;padding:2px 0 13px;
+  background:#fff;border-bottom:1px solid #edf1f4;
+}
+.modal:not(#reader) .dhead h3{font-size:16px;line-height:1.5;color:#17334b;font-weight:800}
+.modal:not(#reader) .dhead>.btn{width:34px;height:34px;min-height:34px;padding:0;border-radius:10px;flex:none;font-size:14px}
+.modal:not(#reader) .dfoot{
+  position:sticky;bottom:-22px;z-index:2;
+  margin:15px -2px -2px;padding:13px 2px 2px;
+  background:linear-gradient(to bottom,rgba(255,255,255,.92),#fff 24%);
+  border-top:1px solid #edf1f4;
+}
+.modal:not(#reader) .dialog .field{margin:12px 0;gap:7px}
+.modal:not(#reader) .dialog .field label{font-size:11px;color:#526879}
+.modal:not(#reader) .dialog input:not([type=checkbox]):not([type=radio]),
+.modal:not(#reader) .dialog select,
+.modal:not(#reader) .dialog textarea{
+  border:1px solid #dce6eb;border-radius:11px;background:#fbfdfe;
+  transition:border-color .16s,box-shadow .16s;
+}
+.modal:not(#reader) .dialog input:focus,
+.modal:not(#reader) .dialog select:focus,
+.modal:not(#reader) .dialog textarea:focus{
+  outline:none;border-color:#168f87;box-shadow:0 0 0 3px rgba(22,143,135,.12);background:#fff;
+}
+.modal:not(#reader) .dialog .btn{border-radius:10px}
+.modal:not(#reader) .dialog .error{padding-top:4px}
+#studentProfileModal>.dialog,#studentIdCardModal>.dialog{width:min(620px,100%)}
+#bookEditorModal>.dialog{width:min(680px,100%)}
+#bookAssetsModal>.dialog{width:min(620px,100%)}
+/* The digital book reader intentionally remains its own immersive full-screen view. */
+@media(max-width:620px){
+  .modal:not(#reader){padding:14px;align-items:center}
+  .modal:not(#reader)>.dialog{
+    width:min(540px,100%);max-width:100%;
+    height:auto;max-height:88dvh;
+    border-radius:18px;
+    padding:18px 15px calc(15px + env(safe-area-inset-bottom));
+  }
+  .modal:not(#reader) .dhead{top:-18px;margin:-1px 0 13px;padding-bottom:11px}
+  .modal:not(#reader) .dfoot{bottom:-18px;margin-top:12px;padding-top:11px}
+  #formModal>.dialog{width:min(540px,100%);height:auto;max-height:88dvh;padding:17px 14px calc(15px + env(safe-area-inset-bottom))}
+  #formFields{padding-bottom:4px}
+  #form .dfoot,#formModal .dfoot{position:sticky;bottom:-18px;background:#fff}
+  #studentProfileModal>.dialog,#studentIdCardModal>.dialog,
+  #bookEditorModal>.dialog,#bookAssetsModal>.dialog{width:100%;max-height:88dvh}
+  .modal#reader{padding:0;align-items:stretch}
+  .modal#reader>.reader{width:100%;height:100dvh;max-height:100dvh;border-radius:0;padding:14px 12px calc(12px + env(safe-area-inset-bottom))}
+}
+@media(prefers-reduced-motion:reduce){
+  .modal:not(#reader)>.dialog{animation:none}
+}
+
 </style></head><body>
 <section id="login"><div class="loginbox"><div class="brand"><img class="logo-img" src="./1796910415001.png" alt="MK Private School Logo"><div><b>MK Private School</b><small>OWNER PORTAL</small></div></div><h1>Owner Login</h1><p class="muted">ကျောင်းစီမံခန့်ခွဲမှုစနစ်သို့ Owner အကောင့်ဖြင့် ဝင်ရောက်ပါ။</p><form id="loginForm"><div class="field"><label>Email Address</label><input id="email" type="email" autocomplete="username" required></div><div class="field"><label>Password</label><input id="password" type="password" autocomplete="current-password" required></div><div class="error" id="loginError"></div><button class="btn" id="loginBtn">Login ဝင်ရန်</button></form><p class="muted" style="text-align:center;margin-top:16px">Owner account only · Secure access</p></div></section>
 <div id="app" class="hide"><aside class="side"><div class="brand"><img class="logo-img" src="./1796910415001.png" alt="MK Private School Logo"><div><b>MK Private School</b><small>OWNER PORTAL</small></div></div><div class="navlabel">WORKSPACE</div><nav class="nav"><button class="active" data-p="dashboard">▦　Dashboard</button><button data-p="students">♙　Students</button><button data-p="teachers">♟　Teachers</button><button data-p="classes">▦　Classes & Subjects</button><button data-p="attendance">◷　Attendance</button><button data-p="exams">▤　Exams & Report Cards</button><button data-p="fees">฿　School Fees</button><button data-p="announcements">▤　School Announcements</button><button data-p="library">▣　Digital Library</button></nav><div class="navlabel">MANAGEMENT</div><nav class="nav"><button data-p="settings">⚙　Settings</button></nav></aside>
