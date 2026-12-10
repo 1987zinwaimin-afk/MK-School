@@ -127,7 +127,9 @@ function classForm(c){
       if(!v.homeroom_teacher_id)v.homeroom_teacher_id=null;if(!v.notes)v.notes=null;
       v.updated_at=new Date().toISOString();
       const r=c?await sb.from('school_classes').update(v).eq('id',c.id):await sb.from('school_classes').insert(v);
-      if(r.error)throw r.error;await loadClassesSubjects();await loadStudents();
+      if(r.error)throw r.error;
+      if(c){const sync=await sb.from('students').update({grade:v.grade||null,class_name:v.class_name,updated_at:new Date().toISOString()}).eq('school_class_id',c.id);if(sync.error)throw sync.error}
+      await loadClassesSubjects();await loadStudents();
     }
   );
 }
