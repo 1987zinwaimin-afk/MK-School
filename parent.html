@@ -316,17 +316,41 @@ const $=id=>document.getElementById(id);
 const esc=v=>String(v??'—').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const cash=v=>'฿'+Number(v||0).toLocaleString('en-US',{maximumFractionDigits:2});
 const date=v=>v?new Date(v).toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}):'—';
-let payload=null,pdf=null,currentPage=1,pdfjs=null,portalToken="";
+let payload=null,pdf=null,currentPage=1,pdfjs=null,portalToken="",portalRefreshTimer=null,portalRefreshing=false,lastPortalRefresh=0;
 function showError(message){$('loading').classList.add('hide');$('portal').classList.add('hide');$('error').textContent=message;$('error').classList.remove('hide')}
+async function fetchPortalPayload(){
+ const response=await fetch(SUPABASE_URL+'/functions/v1/parent-portal',{method:'POST',cache:'no-store',headers:{'Content-Type':'application/json','apikey':SUPABASE_KEY,'Cache-Control':'no-cache'},body:JSON.stringify({token:portalToken})});
+ const data=await response.json();
+ if(!response.ok)throw new Error(data.error||'အချက်အလက်အသစ် ရယူမရပါ။');
+ return data;
+}
+async function refreshParentPortal(force=false){
+ if(!portalToken||portalRefreshing||document.visibilityState==='hidden')return;
+ const now=Date.now();if(!force&&now-lastPortalRefresh<12000)return;
+ portalRefreshing=true;
+ try{
+  const fresh=await fetchPortalPayload();
+  payload=fresh;render();lastPortalRefresh=Date.now();
+  const stamp=$('updatedAt');if(stamp)stamp.textContent='အချက်အလက်များကို '+new Date(payload.generated_at||Date.now()).toLocaleString('en-GB')+' တွင် အလိုအလျောက် ပြန်လည်ရယူထားပါသည်။';
+ }catch(err){
+  const stamp=$('updatedAt');if(stamp)stamp.textContent='နောက်ဆုံးရရှိထားသော အချက်အလက်ကို ပြသနေပါသည်။ ချိတ်ဆက်မှု ပြန်ရလျှင် အလိုအလျောက် ထပ်စစ်ပါမည်။';
+ }finally{portalRefreshing=false}
+}
+function startPortalAutoRefresh(){
+ if(portalRefreshTimer)clearInterval(portalRefreshTimer);
+ portalRefreshTimer=setInterval(()=>refreshParentPortal(),20000);
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')refreshParentPortal(true)});
+ window.addEventListener('focus',()=>refreshParentPortal());
+ window.addEventListener('online',()=>refreshParentPortal(true));
+}
 async function start(){
  const params=new URLSearchParams(location.search);const token=params.get('key')||new URLSearchParams(location.hash.slice(1)).get('key')||'';
  if(!token){showError('Parent Link မပါရှိပါ။ ကျောင်းမှ ပေးထားသော Link အပြည့်အစုံကို အသုံးပြုပါ။');return}
  portalToken=token;
  try{
-  const response=await fetch(SUPABASE_URL+'/functions/v1/parent-portal',{method:'POST',headers:{'Content-Type':'application/json','apikey':SUPABASE_KEY},body:JSON.stringify({token})});
-  const data=await response.json();
-  if(!response.ok)throw new Error(data.error||'ဤ Link ကို အသုံးပြု၍ မရပါ။');
+  const data=await fetchPortalPayload();
   payload=data;render();$('loading').classList.add('hide');$('portal').classList.remove('hide');
+  lastPortalRefresh=Date.now();startPortalAutoRefresh();
  }catch(e){showError(e.message||'အချက်အလက်ဖတ်ရှုမရပါ။ ကျောင်းကို ဆက်သွယ်ပါ။')}
 }
 
