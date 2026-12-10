@@ -284,7 +284,7 @@ table{width:100%;border-collapse:collapse}th,td{padding:10px 8px;text-align:left
  <div class="id-card-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="parentIdModalTitle">
   <div class="id-card-modal-head"><h3 id="parentIdModalTitle">ကျောင်းသား ID Card</h3><button class="id-card-close" id="closeParentIdCard" type="button" aria-label="ပိတ်ရန်">×</button></div>
   <div id="parentStudentIdCardLarge"></div>
-  <div class="id-card-modal-actions"><button class="btn" id="printParentStudentCardLarge" type="button">Print / PDF ထုတ်ရန်</button></div>
+  <div class="id-card-modal-actions"><button class="btn" id="saveParentStudentCardPng" type="button">PNG ပုံအဖြစ် သိမ်းရန်</button><button class="btn" id="printParentStudentCardLarge" type="button">Print / PDF ထုတ်ရန်</button></div>
  </div>
 </div>
 
@@ -301,7 +301,7 @@ table{width:100%;border-collapse:collapse}th,td{padding:10px 8px;text-align:left
 <section id="overview" class="tabpage">
 <div class="stats"><div class="stat"><small>စာမေးပွဲအကြိမ်</small><b id="examCount">0</b></div><div class="stat"><small>ငွေသွင်းပြီး</small><b id="paidTotal">฿0</b></div><div class="stat"><small>ကျန်ငွေ</small><b id="balanceTotal">฿0</b></div><div class="stat"><small>တက်ရောက်မှု</small><b id="attendanceRate">—</b></div></div>
 <div class="panel"><h3>ကျောင်းသားအချက်အလက်</h3><div class="grid" id="studentInfo"></div></div>
-<div class="panel" id="parentStudentIdCard"><h3>ကျောင်းသား ID Card</h3><div class="parent-id-card-wrap"><div id="parentStudentIdCardPreview"></div></div><p class="parent-id-hint">ကတ်ကို နှိပ်ပြီး အရွယ်အစားကြီးကြီး ကြည့်ရှုနိုင်ပါသည်။</p><div class="parent-id-actions"><button class="btn" id="printParentStudentCard" type="button">Print / PDF ထုတ်ရန်</button></div></div>
+<div class="panel" id="parentStudentIdCard"><h3>ကျောင်းသား ID Card</h3><div class="parent-id-card-wrap"><div id="parentStudentIdCardPreview"></div></div><p class="parent-id-hint">ကတ်ကို နှိပ်ပြီး အရွယ်အစားကြီးကြီး ကြည့်ရှုနိုင်ပါသည်။</p><div class="parent-id-actions"><button class="btn" id="saveParentStudentCardPngPreview" type="button">PNG ပုံအဖြစ် သိမ်းရန်</button><button class="btn" id="printParentStudentCard" type="button">Print / PDF ထုတ်ရန်</button></div></div>
 <div class="panel"><h3>နောက်ဆုံး အပ်ဒိတ်</h3><p class="muted" id="updatedAt"></p></div>
 </section>
 <section id="announcements" class="tabpage hide"><div class="panel"><h3>ကျောင်းမှ ကြေညာချက်များ</h3><div id="announcementList"></div><p id="announcementsEmpty" class="muted hide">လက်ရှိ ကြေညာချက် မရှိသေးပါ။</p></div></section>
@@ -401,7 +401,7 @@ function closeParentStudentCard(){
 $('closeParentIdCard').addEventListener('click',closeParentStudentCard);
 $('parentStudentIdCardModal').addEventListener('click',e=>{if(e.target.id==='parentStudentIdCardModal')closeParentStudentCard()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('parentStudentIdCardModal').classList.contains('show'))closeParentStudentCard()});
-$('printParentStudentCardLarge').addEventListener('click',printParentStudentCard);
+$('printParentStudentCardLarge').addEventListener('click',printParentStudentCard);\n$('saveParentStudentCardPng').addEventListener('click',()=>downloadReportCardPng('parentStudentIdCardLarge','MK-School-Student-ID-Card.png'));\n$('saveParentStudentCardPngPreview').addEventListener('click',()=>downloadReportCardPng('parentStudentIdCardPreview','MK-School-Student-ID-Card.png'));
 
 function printParentStudentCard(){
  const card=$('parentStudentIdCardPreview')?.innerHTML||'';
