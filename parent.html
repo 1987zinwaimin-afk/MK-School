@@ -72,7 +72,6 @@ let payload=null,pdf=null,currentPage=1,pdfjs=null;
 function showError(message){$('loading').classList.add('hide');$('portal').classList.add('hide');$('error').textContent=message;$('error').classList.remove('hide')}
 async function start(){
  const params=new URLSearchParams(location.search);const token=params.get('key')||new URLSearchParams(location.hash.slice(1)).get('key')||'';
- if(token)history.replaceState(null,'',location.pathname);
  if(!token){showError('Parent Link မပါရှိပါ။ ကျောင်းမှ ပေးထားသော Link အပြည့်အစုံကို အသုံးပြုပါ။');return}
  try{
   const response=await fetch(SUPABASE_URL+'/functions/v1/parent-portal',{method:'POST',headers:{'Content-Type':'application/json','apikey':SUPABASE_KEY},body:JSON.stringify({token})});
