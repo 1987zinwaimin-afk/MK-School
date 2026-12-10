@@ -391,7 +391,7 @@ th{font-size:9px}
 <section class="page" id="settings"><div class="eyebrow">ACCOUNT & SECURITY</div><h1>Settings</h1><div class="panel" style="margin-top:16px"><h3>Owner Account</h3><p class="muted" id="ownerEmail"></p><p class="muted">ဤအဆင့်တွင် Owner Account တစ်ခုတည်းသာ ဝင်ရောက်နိုင်ပါသည်။ Staff Account များကို မထိထားပါ။</p><button class="btn gray" onclick="resetPassword()">Password Reset Email ပို့ရန်</button></div><div class="panel" style="margin-top:12px"><h3>Database</h3><span class="pill">Supabase Connected</span></div></section>
 </div></main><nav class="mobile" aria-label="Main navigation"><button class="active" data-p="dashboard"><span>▦</span>Home</button><button data-p="students"><span>♙</span>Students</button><button data-p="teachers"><span>♟</span>Teachers</button><button data-p="classes"><span>▦</span>Classes</button><button data-p="attendance"><span>◷</span>Attend</button><button data-p="exams"><span>▤</span>Exams</button><button data-p="fees"><span>฿</span>Fees</button><button data-p="announcements"><span>▤</span>News</button><button data-p="library"><span>▣</span>Books</button><button data-p="parent-leaves"><span>✉</span>ခွင့်တိုင်</button><button data-p="homework"><span>▤</span>အိမ်စာ</button><button data-p="parent-messages"><span>✉</span>စာတို</button><button data-p="parent-meetings"><span>▣</span>ရက်ချိန်း</button><button data-p="settings"><span>⚙</span>Settings</button></nav></div>
 <div class="modal" id="formModal"><div class="dialog"><div class="dhead"><h3 id="formTitle"></h3><button class="btn gray" onclick="closeForm()">✕</button></div><form id="form"><div id="formFields"></div><div class="error" id="formError"></div><div class="dfoot"><button type="button" class="btn gray" onclick="closeForm()">ပယ်ဖျက်ရန်</button><button class="btn" id="formSave">သိမ်းရန်</button></div></form></div></div>
-<div class="modal" id="studentIdCardModal" onclick="if(event.target===this)closeStudentCard()"><div class="dialog student-card-dialog"><div class="dhead"><h3>ကျောင်းသား ID Card</h3><button class="btn gray" type="button" onclick="closeStudentCard()">✕</button></div><div id="studentIdCardPreview"></div><div class="profile-actions"><button class="btn gray" type="button" onclick="closeStudentCard()">ပိတ်ရန်</button><button class="btn" type="button" onclick="printStudentCardPreview()">Print / PDF ထုတ်ရန်</button></div></div></div>
+<div class="modal" id="studentIdCardModal" onclick="if(event.target===this)closeStudentCard()"><div class="dialog student-card-dialog"><div class="dhead"><h3>ကျောင်းသား ID Card</h3><button class="btn gray" type="button" onclick="closeStudentCard()">✕</button></div><div id="studentIdCardPreview"></div><div class="profile-actions"><button class="btn gray" type="button" onclick="closeStudentCard()">ပိတ်ရန်</button><button class="btn" type="button" onclick="downloadStudentCardPng()">PNG ပုံအဖြစ် သိမ်းရန်</button><button class="btn" type="button" onclick="printStudentCardPreview()">Print / PDF ထုတ်ရန်</button></div></div></div>
 <div class="modal" id="studentReportModal" onclick="if(event.target===this)closeStudentReport()"><div class="dialog report-card-dialog"><div class="dhead"><h3>ကျောင်းသား Report Card</h3><button class="btn gray" type="button" onclick="closeStudentReport()">✕</button></div><div id="studentReportContent"></div><div class="profile-actions"><button class="btn gray" type="button" onclick="closeStudentReport()">ပိတ်ရန်</button><button class="btn" type="button" onclick="downloadReportCardPng('reportCardCanvas','MK-School-Report-Card.png')">PNG သိမ်းရန်</button><button class="btn alt" type="button" onclick="window.print()">Print / PDF</button></div></div></div><div class="modal" id="reportListModal" onclick="if(event.target===this)closeReportList()"><div class="dialog" style="width:min(1050px,96vw);max-height:90vh;overflow:auto"><div class="dhead"><h3>Report Card စာရင်း</h3><button class="btn gray" type="button" onclick="closeReportList()">✕ ပိတ်ရန်</button></div><div class="scroll"><table><thead><tr><th>ကျောင်းသား</th><th>ဘာသာရပ်</th><th>ရမှတ်</th><th>အမှတ်ပြည့်</th><th>%</th><th>Action</th></tr></thead><tbody id="reportRows"></tbody></table></div></div></div><div class="modal" id="bulkMarksModal" onclick="if(event.target===this)closeBulkMarksForm()"><div class="dialog" style="width:min(760px,96vw);max-height:92vh;overflow:auto"><div class="dhead"><h3>ဘာသာရပ်များနှင့် အမှတ်များ တစ်ခါတည်းထည့်ရန်</h3><button class="btn gray" type="button" onclick="closeBulkMarksForm()">✕</button></div><form id="bulkMarksForm" onsubmit="saveBulkMarks(event)"><div class="field"><label>ကျောင်းသားရွေးချယ်ရန်</label><select id="bulkMarkStudent" required onchange="loadBulkExistingMarks()"><option value="">ကျောင်းသားရွေးချယ်ပါ</option></select></div><div class="muted" style="margin:8px 0 12px">ဘာသာရပ်တစ်ခုစီအတွက် ရမှတ်နှင့် အမှတ်ပြည့်ကို ဖြည့်ပါ။ ရှိပြီးသားဘာသာရပ်များကို ပြင်ဆင်ပါကလည်း တစ်ခါတည်း သိမ်းနိုင်ပါသည်။</div><div id="bulkMarksRows" style="display:grid;gap:9px"></div><div class="tools" style="margin-top:12px"><button class="btn alt" type="button" onclick="addBulkMarkRow()">＋ ဘာသာရပ်ထပ်ထည့်ရန်</button></div><div class="error" id="bulkMarksError" style="margin-top:10px"></div><div class="dfoot"><button class="btn gray" type="button" onclick="closeBulkMarksForm()">ပယ်ဖျက်ရန်</button><button class="btn" id="bulkMarksSave" type="submit">အမှတ်အားလုံး သိမ်းရန်</button></div></form></div></div><div class="modal" id="studentProfileModal" onclick="if(event.target===this)closeStudentProfile()"><div class="dialog profile-dialog"><div class="dhead"><h3>ကျောင်းသား Profile</h3><button class="btn gray" onclick="closeStudentProfile()">✕</button></div><div id="studentProfileContent"></div></div></div>
 <div class="modal" id="bookEditorModal" onclick="if(event.target===this)closeBookEditor()"><div class="dialog book-edit-dialog"><div class="dhead"><h3 id="bookEditorTitle">စာအုပ်အသစ်ထည့်ရန်</h3><button class="btn gray" type="button" onclick="closeBookEditor()">✕</button></div><form id="bookEditorForm"><div class="grid2"><div class="field"><label>စာအုပ်အမည် (English)</label><input id="bookTitle" required maxlength="180"></div><div class="field"><label>စာအုပ်အမည် (မြန်မာ)</label><input id="bookTitleMm" maxlength="180"></div><div class="field"><label>ဘာသာရပ်</label><input id="bookSubject" maxlength="120"></div><div class="field"><label>အတန်း</label><input id="bookGrade" maxlength="80"></div><div class="field"><label>ဘာသာစကား</label><select id="bookLanguage"><option value="my">မြန်မာ</option><option value="en">English</option><option value="th">ไทย</option></select></div></div><div class="field"><label>ဖိုင်များ ထပ်ထည့်ရန်</label><div class="book-upload-grid"><button class="btn alt" type="button" onclick="$('bookPdfFiles').click()">＋ PDF အများကြီးရွေးရန်</button><button class="btn alt" type="button" onclick="$('bookImageFiles').click()">＋ ပုံအများကြီးရွေးရန်</button><button class="btn alt" type="button" onclick="$('bookScanFile').click()">📷 Camera Scan</button></div><small class="muted">PDF တစ်ဖိုင် 50MB အထိ၊ ပုံတစ်ပုံ 8MB အထိ။ Scan ရိုက်ပြီးနောက် Camera Scan ကို ထပ်နှိပ်ကာ နောက်စာမျက်နှာများ ဆက်ထည့်နိုင်ပါသည်။</small><div id="bookQueue" class="book-queue"></div></div><div id="bookExistingWrap" class="field hide"><label>လက်ရှိစာအုပ်ဖိုင်များ</label><div id="bookExistingAssets" class="book-existing-assets"></div></div><div class="dfoot"><button class="btn gray" type="button" onclick="closeBookEditor()">ပယ်ဖျက်ရန်</button><button class="btn" id="bookEditorSave" type="submit">သိမ်းရန်</button></div><div class="error" id="bookEditorError"></div></form></div></div><div class="modal" id="bookAssetsModal" onclick="if(event.target===this)closeBookAssets()"><div class="dialog book-asset-modal"><div class="dhead"><h3 id="bookAssetsTitle">စာအုပ်ဖိုင်များ</h3><button class="btn gray" type="button" onclick="closeBookAssets()">✕</button></div><div id="bookAssetsList" class="book-existing-assets"></div></div></div><div class="modal" id="reader"><div class="reader"><div class="dhead"><b id="readerTitle">စာအုပ်</b><button class="btn gray" onclick="closeReader()">✕ ပိတ်ရန်</button></div><div id="readerStatus" class="muted" style="text-align:center;padding:10px">စာအုပ်ဖွင့်နေပါသည်…</div><div class="spread single-page"><div class="sheet"><canvas id="canvasPage"></canvas><img id="imagePage" alt="စာအုပ်စာမျက်နှာ" style="display:none"></div></div><div class="controls"><button class="btn gray" onclick="turn(-2)">← နောက်သို့</button><span class="muted" id="pageNo"></span><button class="btn gray" onclick="turn(2)">ရှေ့သို့ →</button></div><div class="controls reader-tools"><button class="btn alt" onclick="zoomReader(-0.2)">− Zoom</button><button class="btn gray" onclick="zoomReader(0)">100%</button><button class="btn alt" onclick="zoomReader(0.2)">＋ Zoom</button><button class="btn gray" id="bookmarkBtn" onclick="saveBookmark()">☆ Bookmark</button></div></div></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
@@ -642,6 +642,51 @@ function printStudentCard(id){
  $('studentIdCardModal').classList.add('show');
 }
 function closeStudentCard(){$('studentIdCardModal').classList.remove('show');activeStudentCardId=null}
+async function downloadStudentCardPng(){
+ const el=document.querySelector('#studentIdCardPreview .student-id-card');
+ const btn=[...document.querySelectorAll('#studentIdCardModal button')].find(b=>/PNG ပုံအဖြစ် သိမ်းရန်/.test(b.textContent));
+ if(!el){alert('ကျောင်းသား ID Card ကို ရှာမတွေ့ပါ။ ပြန်ဖွင့်ပြီး ထပ်စမ်းပါ။');return}
+ const oldText=btn?.textContent;
+ if(btn){btn.disabled=true;btn.textContent='PNG ပြုလုပ်နေသည်…'}
+ let objectUrl=null;
+ try{
+  await (document.fonts?.ready||Promise.resolve());
+  const render=await loadHtml2Canvas();
+  const canvas=await render(el,{
+   scale:2,backgroundColor:'#ffffff',useCORS:true,allowTaint:false,
+   imageTimeout:12000,logging:false,windowWidth:460,
+   onclone:async doc=>{
+    const card=doc.querySelector('#studentIdCardPreview .student-id-card');
+    if(!card)throw new Error('ID Card ကို ပြင်ဆင်မရပါ။');
+    card.style.width='410px';card.style.height='258.5px';
+    card.style.maxWidth='none';card.style.minWidth='410px';
+    card.style.aspectRatio='auto';card.style.margin='0';card.style.overflow='hidden';
+    await Promise.all([...card.querySelectorAll('img')].map(async img=>{
+     try{const data=await reportImageToDataUrl(img);if(data)img.src=data;img.crossOrigin='anonymous'}
+     catch(_){img.remove()}
+    }));
+   }
+  });
+  if(!canvas.width||!canvas.height)throw new Error('ID Card ပုံအရွယ်အစား မမှန်ပါ။');
+  const blob=await new Promise((resolve,reject)=>{
+   try{canvas.toBlob(value=>value?resolve(value):reject(new Error('PNG ဖိုင်ဖန်တီးမရပါ။')),'image/png')}
+   catch(err){reject(err)}
+  });
+  objectUrl=URL.createObjectURL(blob);
+  const link=document.createElement('a');
+  const st=students.find(x=>x.id===activeStudentCardId);
+  const safeName=(st?.student_code||st?.full_name||'Student-ID').toString().replace(/[^a-z0-9_-]+/gi,'-');
+  link.href=objectUrl;link.download='MK-School-'+safeName+'-ID-Card.png';
+  document.body.appendChild(link);link.click();link.remove();
+  setTimeout(()=>URL.revokeObjectURL(objectUrl),1500);objectUrl=null;
+ }catch(err){
+  console.error('Student ID PNG export failed:',err);
+  alert('ကျောင်းသား ID Card ကို PNG သိမ်းမရသေးပါ။ Internet ချိတ်ဆက်မှုကို စစ်ဆေးပြီး ထပ်စမ်းပါ။ '+(err?.message||''));
+ }finally{
+  if(objectUrl)URL.revokeObjectURL(objectUrl);
+  if(btn){btn.disabled=false;btn.textContent=oldText||'PNG ပုံအဖြစ် သိမ်းရန်'}
+ }
+}
 function printStudentCardPreview(){
  const st=students.find(x=>x.id===activeStudentCardId);if(!st)return;
  const w=window.open('','_blank','width=700,height=500');if(!w){alert('Print window ကို ခွင့်ပြုပါ။');return}
