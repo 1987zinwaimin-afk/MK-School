@@ -9,7 +9,7 @@
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:'DM Sans','Noto Sans Myanmar',sans-serif}
 button{font:inherit;cursor:pointer}.shell{max-width:1100px;margin:auto;padding:18px 16px 40px}
 .top{background:var(--navy);color:white;border-radius:18px;padding:22px;display:flex;align-items:center;gap:16px;box-shadow:0 12px 32px #102b4620}
-.logo{width:52px;height:52px;border-radius:15px;background:var(--teal);display:grid;place-items:center;font-size:22px;font-weight:800;flex:none}
+.logo{width:66px;height:66px;object-fit:contain;display:block;flex:none;filter:drop-shadow(0 4px 8px #020b1d55)}
 .top h1{font-size:20px;margin:0 0 4px}.top p{font-size:11px;color:#c3d4df;margin:0}
 .student{display:flex;align-items:center;gap:14px;background:white;border:1px solid var(--line);border-radius:15px;padding:15px;margin:14px 0}
 .photo{width:72px;height:82px;border-radius:12px;background:#eaf1f4;object-fit:cover;display:grid;place-items:center;color:#8a9aa5;font-size:24px;font-weight:800;flex:none}
@@ -40,7 +40,7 @@ table{width:100%;border-collapse:collapse}th,td{padding:10px 8px;text-align:left
 </head>
 <body>
 <div class="shell">
-<header class="top"><div class="logo">MK</div><div><h1>MK School · မိဘ Portal</h1><p>ကျောင်းသားတစ်ဦးချင်းစီအတွက် လုံခြုံသော ကိုယ်ပိုင်စာမျက်နှာ</p></div></header>
+<header class="top"><img class="logo" src="./logo.svg" alt="MK Private School Logo"><div><h1>MK Private School · မိဘ Portal</h1><p>ကျောင်းသားတစ်ဦးချင်းစီအတွက် လုံခြုံသော ကိုယ်ပိုင်စာမျက်နှာ</p></div></header>
 <div id="loading">ကျောင်းသားအချက်အလက်များ ဖတ်ရှုနေပါသည်…</div>
 <div id="error" class="hide"></div>
 <main id="portal" class="hide">
