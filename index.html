@@ -225,7 +225,7 @@ function timetableForm(entry){
  const teacherOpts=teachers.filter(t=>t.status==='active').map(t=>({v:t.id,t:t.full_name}));
  form(entry?'အချိန်ဇယား ပြင်ဆင်ရန်':'အချိန်ဇယားအသစ် ထည့်ရန်',
   select('အတန်း','class_id',classOptions,currentClass)+
-  select('နေ့','day_of_week',WEEK_DAYS,entry?.day_of_week||1)+
+  select('နေ့','day_of_week',WEEK_DAYS,String(entry?.day_of_week||1))+
   select('ဘာသာရပ်','subject_id',subjectOpts,entry?.subject_id||'')+
   select('ဆရာ/ဆရာမ','teacher_id',teacherOpts,entry?.teacher_id||selectedAssignment?.teacher_id||'')+
   input('စတင်ချိန်','start_time',entry?.start_time?.slice(0,5)||'08:00','time',true)+
