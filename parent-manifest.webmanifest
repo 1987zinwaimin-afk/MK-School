@@ -1,0 +1,18 @@
+{
+  "name": "MK Private School · Parent Portal",
+  "short_name": "MK Parent",
+  "description": "MK Private School Parent Portal",
+  "start_url": "./parent.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f7f8",
+  "theme_color": "#102b46",
+  "icons": [
+    {
+      "src": "./file_00000000247c8207a809e6e3a7e69cdd.png",
+      "sizes": "any",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
