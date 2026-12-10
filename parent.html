@@ -559,7 +559,6 @@ async function downloadReportCardPng(elementId,fileName){
   const message=err&&err.message?err.message:'မသိရှိရသော Error ဖြစ်ပွားပါသည်။';
   alert('PNG သိမ်းဆည်းမရပါ။ '+message+'\nInternet ချိတ်ဆက်မှုရှိကြောင်း စစ်ဆေးပြီး ထပ်မံကြိုးစားပါ။');
  }finally{
-  if(objectUrl)URL.revokeObjectURL(objectUrl);
   buttons.forEach((b,i)=>{b.disabled=false;b.textContent=oldTexts[i]||'PNG သိမ်းရန်'});
  }
 }
