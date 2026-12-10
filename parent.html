@@ -471,77 +471,97 @@ function openParentReport(){const marks=payload?.exam_marks||[];if(!marks.length
 function renderParentReport(){const all=JSON.parse($('parentReportContent').dataset.exams||'[]'),ex=all.find(x=>String(x.key)===$('parentReportExam').value)||all[0];if(!ex)return;const st=payload.student,items=ex.rows||[],total=items.reduce((a,x)=>a+Number(x.marks||0),0),max=items.reduce((a,x)=>a+Number(x.max_marks||0),0),pct=max?total/max*100:0,grade=parentReportGrade(pct);$('parentReportContent').innerHTML='<div id="parentReportCanvas" class="parent-report-art"><div class="parent-report-top"><div class="parent-report-brand"><img src="./1796910415001.png" alt="MK School"><div><b>MK PRIVATE SCHOOL</b><small>STUDENT ACADEMIC REPORT</small></div></div><span>OFFICIAL REPORT CARD</span></div><div class="parent-report-title"><h2>ကျောင်းသား အမှတ်စာရင်း</h2><small>STUDENT REPORT CARD</small></div><div class="parent-report-student"><div><small>ကျောင်းသားအမည် / Student Name</small><b>'+esc(st.full_name||'—')+'</b></div><div><small>ကျောင်းသား ID</small><b>'+esc(st.student_code||'—')+'</b></div><div><small>အတန်း / Grade</small><b>'+esc(st.grade||'—')+'</b></div><div><small>Class</small><b>'+esc(st.class_name||'—')+'</b></div></div><div class="parent-report-exam"><div><small>စာမေးပွဲ / Examination</small><b>'+esc(ex.title)+'</b></div><div><small>Academic Year</small><b>'+esc(ex.year||'—')+'</b></div><div><small>ရက်စွဲ / Date</small><b>'+esc(date(ex.date))+'</b></div></div><table class="parent-report-table"><thead><tr><th>ဘာသာရပ် (Subject)</th><th>အများဆုံးရမှတ် (Max Marks)</th><th>ရရှိသည့်အမှတ် (Marks Obtained)</th><th>အဆင့် (Grade)</th><th>ဆရာ/မ မှတ်ချက် (Remark)</th></tr></thead><tbody>'+items.map(x=>{const p=Number(x.max_marks)>0?Number(x.marks)/Number(x.max_marks)*100:0,g=parentReportGrade(p);return '<tr><td>'+esc(x.subject)+'</td><td>'+Number(x.max_marks)+'</td><td><b>'+Number(x.marks)+'</b></td><td><span>'+g+'</span></td><td>'+parentReportRemark(g)+'</td></tr>'}).join('')+'</tbody><tfoot><tr><th>စုစုပေါင်း (Total)</th><th>'+max+'</th><th>'+total+'</th><th>'+grade+'</th><th>ပျမ်းမျှ (Average): '+pct.toFixed(1)+'%</th></tr></tfoot></table><div class="parent-report-summary"><div><small>ဘာသာရပ်အရေအတွက်</small><b>'+items.length+'</b></div><div><small>စုစုပေါင်းရမှတ်</small><b>'+total+' / '+max+'</b></div><div><small>ပျမ်းမျှ (Average)</small><b>'+pct.toFixed(1)+'%</b></div></div><div class="parent-report-sign"><div>____________________<small>ဆရာ/မ လက်မှတ်</small></div><div>____________________<small>ကျောင်းအုပ် လက်မှတ်</small></div></div><div class="parent-report-foot">MK PRIVATE SCHOOL · LEARN • GROW • ACHIEVE</div></div>'}
 function closeParentReport(){const m=$('parentReportModal');m.classList.remove('show');m.setAttribute('aria-hidden','true');document.body.style.overflow=''}
 $('printReport').onclick=openParentReport;$('closeParentReport').onclick=closeParentReport;$('parentReportModal').addEventListener('click',e=>{if(e.target.id==='parentReportModal')closeParentReport()});$('saveParentReportPng').onclick=()=>downloadReportCardPng('parentReportCanvas','MK-School-Parent-Report-Card.png');$('printParentReport').onclick=()=>{const card=$('parentReportCanvas');if(!card)return;const w=window.open('','_blank');if(!w){alert('Pop-up ကို ခွင့်ပြုပြီး ထပ်မံနှိပ်ပါ။');return}const css='.parent-report-art{max-width:960px;margin:0 auto;padding:28px;background:#fff;color:#18334b;font-family:Arial,sans-serif}.parent-report-top{display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #168f87;padding-bottom:15px}.parent-report-brand{display:flex;align-items:center;gap:10px}.parent-report-brand img{width:50px;height:50px;object-fit:contain}.parent-report-brand b{display:block}.parent-report-brand small,.parent-report-art small{display:block;color:#788b98;font-size:10px;margin:5px 0}.parent-report-title{text-align:center;padding:18px}.parent-report-student,.parent-report-exam,.parent-report-summary{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:12px 0}.parent-report-exam{grid-template-columns:2fr 1fr 1fr}.parent-report-student>div,.parent-report-exam>div,.parent-report-summary>div{padding:10px;background:#f4f8fa;border:1px solid #e2ebef;border-radius:8px}.parent-report-table{width:100%;border-collapse:collapse;margin-top:15px}.parent-report-table th{background:#102b46;color:white}.parent-report-table th,.parent-report-table td{padding:10px;border:1px solid #dce7ec;font-size:11px}.parent-report-table tfoot th{background:#e5f3f1;color:#102b46}.parent-report-summary{grid-template-columns:repeat(3,1fr)}.parent-report-summary>div{text-align:center}.parent-report-summary b{font-size:18px;color:#087d73}.parent-report-sign{display:flex;justify-content:space-between;text-align:center;margin:35px 10px 20px}.parent-report-sign small{display:block}.parent-report-foot{text-align:center;border-top:1px solid #ddd;padding-top:10px;color:#91a0aa;font-size:9px}@page{size:A4 landscape;margin:12mm}';w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>MK School Report Card</title><style>'+css+'</style></head><body>'+card.outerHTML+'</body></html>');w.document.close();w.onload=()=>w.print()};
-async function downloadReportCardPngForeignObject(elementId,fileName){
- const el=$(elementId);if(!el)return;
- const buttons=[...document.querySelectorAll('button')].filter(b=>/PNG သိမ်းရန်/.test(b.textContent));buttons.forEach(b=>b.disabled=true);
- let stage=null,objectUrl=null;
- try{
-  if(document.fonts?.ready)await document.fonts.ready;
-  const width=860,clone=el.cloneNode(true);
-  const copyStyles=(source,target)=>{
-   const cs=getComputedStyle(source);
-   let css='';for(let i=0;i<cs.length;i++){const k=cs[i];css+=k+':'+cs.getPropertyValue(k)+';'}
-   target.setAttribute('style',css+';box-sizing:border-box;');
-   for(let i=0;i<source.children.length;i++)if(target.children[i])copyStyles(source.children[i],target.children[i]);
-  };
-  copyStyles(el,clone);
-  clone.setAttribute('xmlns','http://www.w3.org/1999/xhtml');
-  clone.style.setProperty('width',width+'px','important');
-  clone.style.setProperty('max-width','none','important');
-  clone.style.setProperty('min-width','0','important');
-  clone.style.setProperty('margin','0','important');
-  clone.style.setProperty('border-radius','0','important');
-  clone.style.setProperty('box-shadow','none','important');
-  clone.style.setProperty('overflow','visible','important');
-  const imgs=[...clone.querySelectorAll('img')];
-  for(let i=0;i<imgs.length;i++){
-   const src=imgs[i].getAttribute('src');if(!src)continue;
-   try{const response=await fetch(new URL(src,location.href).href,{mode:'cors',credentials:'same-origin'});if(response.ok){const blob=await response.blob();imgs[i].src=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(blob)})}}catch(e){imgs[i].style.visibility='hidden'}
-  }
-  stage=document.createElement('div');stage.style.cssText='position:fixed;left:-12000px;top:0;width:'+width+'px;background:#fff;z-index:-1;overflow:visible';
-  stage.appendChild(clone);document.body.appendChild(stage);
-  await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
-  const height=Math.ceil(Math.max(clone.scrollHeight,clone.getBoundingClientRect().height));
-  if(!height||height>12000)throw new Error('Report Card အရွယ်အစားကို ပြင်ဆင်၍မရပါ။');
-  const html=new XMLSerializer().serializeToString(clone);
-  const svg='<svg xmlns="http://www.w3.org/2000/svg" xmlns:xhtml="http://www.w3.org/1999/xhtml" width="'+width+'" height="'+height+'" viewBox="0 0 '+width+' '+height+'"><rect width="100%" height="100%" fill="#ffffff"/><foreignObject x="0" y="0" width="'+width+'" height="'+height+'">'+html+'</foreignObject></svg>';
-  const svgBlob=new Blob([svg],{type:'image/svg+xml;charset=utf-8'});objectUrl=URL.createObjectURL(svgBlob);
-  const image=new Image();image.src=objectUrl;await new Promise((resolve,reject)=>{image.onload=resolve;image.onerror=()=>reject(new Error('PNG ပုံအဖြစ် ပြောင်းလဲမရပါ။'))});
-  const canvas=document.createElement('canvas');canvas.width=width*2;canvas.height=height*2;
-  const ctx=canvas.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.scale(2,2);ctx.drawImage(image,0,0,width,height);
-  const png=await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(new Error('PNG ဖိုင်ဖန်တီးမရပါ။')),'image/png'));
-  const url=URL.createObjectURL(png),a=document.createElement('a');a.href=url;a.download=fileName||'MK-School-Report-Card.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
- }catch(e){alert((e&&e.message)||'PNG သိမ်းဆည်းမရပါ။ Browser မှာ ထပ်မံစမ်းကြည့်ပါ။')}
- finally{if(stage)stage.remove();if(objectUrl)URL.revokeObjectURL(objectUrl);buttons.forEach(b=>b.disabled=false)}
-}
-
-
 async function loadHtml2Canvas(){
  if(window.html2canvas)return window.html2canvas;
- await new Promise((resolve,reject)=>{
-  const script=document.createElement('script');
-  script.src='https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js';
-  script.onload=resolve;script.onerror=()=>reject(new Error('PNG library မရရှိပါ။'));
-  document.head.appendChild(script);
+ const sources=[
+  'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js',
+  'https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js',
+  'https://unpkg.com/html2canvas@1.4.1/dist/html2canvas.min.js'
+ ];
+ let lastError=null;
+ for(const src of sources){
+  try{
+   await new Promise((resolve,reject)=>{
+    const script=document.createElement('script');
+    script.src=src;script.async=true;
+    script.onload=()=>window.html2canvas?resolve():reject(new Error('PNG library ကို စတင်မရပါ။'));
+    script.onerror=()=>{script.remove();reject(new Error('PNG library မရရှိပါ။'))};
+    document.head.appendChild(script);
+   });
+   if(window.html2canvas)return window.html2canvas;
+  }catch(err){lastError=err}
+ }
+ throw lastError||new Error('PNG library မရရှိပါ။ Internet ချိတ်ဆက်မှုကို စစ်ဆေးပါ။');
+}
+async function reportImageToDataUrl(img){
+ const src=img.currentSrc||img.src;
+ if(!src||src.startsWith('data:')||src.startsWith('blob:'))return;
+ const response=await fetch(src,{mode:'cors',credentials:'same-origin',cache:'force-cache'});
+ if(!response.ok)throw new Error('Image fetch failed');
+ const blob=await response.blob();
+ return await new Promise((resolve,reject)=>{
+  const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(new Error('Image ဖတ်မရပါ။'));reader.readAsDataURL(blob);
  });
- if(!window.html2canvas)throw new Error('PNG library ကို စတင်မရပါ။');
- return window.html2canvas;
 }
 async function downloadReportCardPng(elementId,fileName){
- const el=$(elementId);if(!el)return;
- const btn=$('saveParentReportPng');if(btn){btn.disabled=true;btn.dataset.oldText=btn.textContent;btn.textContent='သိမ်းဆည်းနေသည်…'}
+ const el=document.getElementById(elementId);
+ if(!el){alert('Report Card ကို ရှာမတွေ့ပါ။ ပြန်ဖွင့်ပြီး ထပ်မံစမ်းပါ။');return}
+ const btn=elementId==='parentReportCanvas'?document.getElementById('saveParentReportPng'):null;
+ const buttons=btn?[btn]:[...document.querySelectorAll('button')].filter(b=>/PNG သိမ်းရန်/.test(b.textContent));
+ const oldTexts=buttons.map(b=>b.textContent);
+ buttons.forEach(b=>{b.disabled=true;b.textContent='PNG ပြုလုပ်နေသည်…'});
+ let objectUrl=null;
  try{
   await (document.fonts?.ready||Promise.resolve());
   const render=await loadHtml2Canvas();
-  const canvas=await render(el,{scale:2,backgroundColor:'#ffffff',useCORS:true,allowTaint:false,logging:false,windowWidth:Math.max(860,el.scrollWidth),onclone(doc){
-   const card=doc.getElementById(elementId);if(card){card.style.width='820px';card.style.maxWidth='820px';card.style.minWidth='0';card.style.margin='0';card.style.overflow='visible';}
-  }});
-  const blob=await new Promise((resolve,reject)=>canvas.toBlob(x=>x?resolve(x):reject(new Error('PNG ဖိုင်ဖန်တီးမရပါ။')),'image/png'));
-  const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=fileName||'MK-School-Parent-Report-Card.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
+  const width=elementId==='parentReportCanvas'?860:860;
+  const canvas=await render(el,{
+   scale:2,
+   backgroundColor:'#ffffff',
+   useCORS:true,
+   allowTaint:false,
+   imageTimeout:12000,
+   logging:false,
+   windowWidth:Math.max(width,el.scrollWidth||0),
+   onclone:async doc=>{
+    const card=doc.getElementById(elementId);
+    if(!card)throw new Error('Report Card ကို ပြင်ဆင်မရပါ။');
+    card.style.width=width+'px';
+    card.style.maxWidth=width+'px';
+    card.style.minWidth='0';
+    card.style.margin='0';
+    card.style.overflow='visible';
+    const images=[...card.querySelectorAll('img')];
+    await Promise.all(images.map(async img=>{
+     try{
+      const data=await reportImageToDataUrl(img);
+      if(data)img.src=data;
+      img.crossOrigin='anonymous';
+     }catch(_){
+      img.remove();
+     }
+    }));
+   }
+  });
+  if(!canvas.width||!canvas.height)throw new Error('Report Card ပုံအရွယ်အစား မမှန်ပါ။');
+  const blob=await new Promise((resolve,reject)=>{
+   try{canvas.toBlob(value=>value?resolve(value):reject(new Error('PNG ဖိုင်ဖန်တီးမရပါ။')),'image/png')}
+   catch(err){reject(err)}
+  });
+  objectUrl=URL.createObjectURL(blob);
+  const link=document.createElement('a');
+  link.href=objectUrl;
+  link.download=fileName||'MK-School-Report-Card.png';
+  document.body.appendChild(link);link.click();link.remove();
+  setTimeout(()=>{if(objectUrl)URL.revokeObjectURL(objectUrl);objectUrl=null},2500);
  }catch(err){
-  try{await downloadReportCardPngForeignObject(elementId,fileName)}
-  catch(fallbackError){alert((fallbackError&&fallbackError.message)||(err&&err.message)||'PNG သိမ်းဆည်းမရပါ။')}
- }finally{if(btn){btn.disabled=false;btn.textContent=btn.dataset.oldText||'PNG သိမ်းရန်';delete btn.dataset.oldText}}
+  console.error('Report Card PNG export failed:',err);
+  const message=err&&err.message?err.message:'မသိရှိရသော Error ဖြစ်ပွားပါသည်။';
+  alert('PNG သိမ်းဆည်းမရပါ။ '+message+'\nInternet ချိတ်ဆက်မှုရှိကြောင်း စစ်ဆေးပြီး ထပ်မံကြိုးစားပါ။');
+ }finally{
+  if(objectUrl)URL.revokeObjectURL(objectUrl);
+  buttons.forEach((b,i)=>{b.disabled=false;b.textContent=oldTexts[i]||'PNG သိမ်းရန်'});
+ }
 }
 
 
