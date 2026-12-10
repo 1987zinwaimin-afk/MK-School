@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title">
+<title id="title">MK Private School premium crest</title>
+<defs>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff2a6"/><stop offset=".28" stop-color="#e6b94d"/><stop offset=".58" stop-color="#fff0a0"/><stop offset="1" stop-color="#a96b12"/></linearGradient>
+ <linearGradient id="navy" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#163e70"/><stop offset=".55" stop-color="#071d3e"/><stop offset="1" stop-color="#102e57"/></linearGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#071b35" flood-opacity=".24"/></filter>
+</defs>
+<g fill="none" stroke="url(#gold)" stroke-width="8" stroke-linecap="round">
+ <path d="M102 380C45 334 48 226 105 174M410 380c57-46 54-154-3-206"/>
+ <path d="M95 345l-29-17 26-2M84 302l-30-15 29-5M83 257l-26-8 27-10M96 214l-22-21 29 2M417 345l29-17-26-2M428 302l30-15-29-5M429 257l26-8-27-10M416 214l22-21-29 2"/>
+</g>
+<g filter="url(#shadow)">
+ <path d="M256 57l24 22 33-12 18 31 35 1 7 35 31 17-8 35 24 25-18 31 10 35-28 25-3 36-36 10-17 32-35-8-37 22-37-22-35 8-17-32-36-10-3-36-28-25 10-35-18-31 24-25-8-35 31-17 7-35 35-1 18-31 33 12z" fill="url(#navy)" stroke="url(#gold)" stroke-width="9"/>
+ <path d="M256 98l18 17 25-9 14 24 26 1 5 26 23 13-6 26 18 19-13 23 7 26-21 18-2 27-27 8-13 24-26-6-28 16-28-16-26 6-13-24-27-8-2-27-21-18 7-26-13-23 18-19-6-26 23-13 5-26 26-1 14-24 25 9z" fill="none" stroke="#d9a83e" stroke-width="2.5"/>
+</g>
+<g fill="url(#gold)" stroke="#9a671a" stroke-width="2" filter="url(#shadow)">
+ <path d="M184 89l-14-34 28 14 17-35 20 30 21-48 21 48 20-30 17 35 28-14-14 34z"/>
+ <path d="M171 86h170l-12 19H183z"/>
+</g>
+<g fill="url(#gold)" font-family="Georgia,serif" text-anchor="middle" font-weight="bold">
+ <text x="256" y="278" font-size="116" letter-spacing="-8">MK</text>
+</g>
+<g fill="#fff8e6" stroke="url(#gold)" stroke-width="4" stroke-linejoin="round">
+ <path d="M145 316q53-23 111 7 58-30 111-7v43q-58-22-111 8-58-30-111-8z"/>
+ <path d="M256 323v44" fill="none"/>
+</g>
+<path d="M192 145l64-23 64 23-64 27z" fill="#07182f" stroke="url(#gold)" stroke-width="3"/>
+<path d="M256 172v28" stroke="url(#gold)" stroke-width="4"/><circle cx="256" cy="204" r="5" fill="url(#gold)"/>
+<text x="256" y="410" text-anchor="middle" font-family="Georgia,serif" font-size="34" font-weight="bold" fill="#fff8e6" letter-spacing="1">PRIVATE SCHOOL</text>
+<path d="M135 427h242" stroke="url(#gold)" stroke-width="4" stroke-linecap="round"/>
+<path d="M256 417l7 12 14 2-10 10 2 14-13-7-13 7 2-14-10-10 14-2z" fill="url(#gold)"/>
+</svg>
