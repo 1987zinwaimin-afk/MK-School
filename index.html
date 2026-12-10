@@ -178,7 +178,7 @@
 
 </style></head><body>
 <section id="login"><div class="loginbox"><div class="brand"><img class="logo-img" src="./1796910415001.png" alt="MK Private School Logo"><div><b>MK Private School</b><small>OWNER PORTAL</small></div></div><h1>Owner Login</h1><p class="muted">ကျောင်းစီမံခန့်ခွဲမှုစနစ်သို့ Owner အကောင့်ဖြင့် ဝင်ရောက်ပါ။</p><form id="loginForm"><div class="field"><label>Email Address</label><input id="email" type="email" autocomplete="username" required></div><div class="field"><label>Password</label><input id="password" type="password" autocomplete="current-password" required></div><div class="error" id="loginError"></div><button class="btn" id="loginBtn">Login ဝင်ရန်</button></form><p class="muted" style="text-align:center;margin-top:16px">Owner account only · Secure access</p></div></section>
-<div id="app" class="hide"><aside class="side"><div class="brand"><img class="logo-img" src="./1796910415001.png" alt="MK Private School Logo"><div><b>MK Private School</b><small>OWNER PORTAL</small></div></div><div class="navlabel">WORKSPACE</div><nav class="nav"><button class="active" data-p="dashboard">▦　Dashboard</button><button data-p="students">♙　Students</button><button data-p="teachers">♟　Teachers</button><button data-p="classes">▦　Classes & Subjects</button><button data-p="attendance">◷　Attendance</button><button data-p="exams">▤　Exams & Report Cards</button><button data-p="fees">฿　School Fees</button><button data-p="announcements">▤　School Announcements</button><button data-p="library">▣　Digital Library</button></nav><div class="navlabel">MANAGEMENT</div><nav class="nav"><button data-p="parent-leaves">✉　Parent Leave Requests</button><button data-p="homework">▤　Homework & Assignments</button><button data-p="settings">⚙　Settings</button></nav></aside>
+<div id="app" class="hide"><aside class="side"><div class="brand"><img class="logo-img" src="./1796910415001.png" alt="MK Private School Logo"><div><b>MK Private School</b><small>OWNER PORTAL</small></div></div><div class="navlabel">WORKSPACE</div><nav class="nav"><button class="active" data-p="dashboard">▦　Dashboard</button><button data-p="students">♙　Students</button><button data-p="teachers">♟　Teachers</button><button data-p="classes">▦　Classes & Subjects</button><button data-p="attendance">◷　Attendance</button><button data-p="exams">▤　Exams & Report Cards</button><button data-p="fees">฿　School Fees</button><button data-p="announcements">▤　School Announcements</button><button data-p="library">▣　Digital Library</button></nav><div class="navlabel">MANAGEMENT</div><nav class="nav"><button data-p="parent-leaves">✉　Parent Leave Requests</button><button data-p="homework">▤　Homework & Assignments</button><button data-p="parent-messages">✉　Parent Messages</button><button data-p="settings">⚙　Settings</button></nav></aside>
 <main class="main"><header class="top"><small>MK School / <b id="crumb">Dashboard</b></small><div class="tools"><small id="dateNow"></small><button class="btn gray" id="logout">Logout</button></div></header><div class="wrap">
 <section class="page active" id="dashboard">
 <div class="welcome"><div><div class="eyebrow">OWNER OVERVIEW</div><h1>မင်္ဂလာပါ၊ ကျောင်းအုပ်ကြီး 👋</h1><p>ကျောင်း၏ လုပ်ငန်းဆောင်တာများကို တစ်နေရာတည်းမှ စီမံခန့်ခွဲနိုင်ပါသည်။</p></div><div class="tools"><button class="btn gray" onclick="refreshDashboard()">↻ ပြန်လည်စစ်ဆေးရန်</button><button class="btn" onclick="studentForm()">＋ ကျောင်းသားအသစ်</button></div></div>
@@ -222,6 +222,11 @@
 <div class="stats" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div class="stat"><small>စုစုပေါင်း</small><strong id="homeworkTotal">0</strong></div><div class="stat"><small>ထုတ်ပြန်ထား</small><strong id="homeworkPublished">0</strong></div><div class="stat"><small>မူကြမ်း</small><strong id="homeworkDrafts">0</strong></div></div>
 <div class="panel"><div class="panelhead"><h3>အိမ်စာစာရင်း</h3><div class="tools"><select id="homeworkFilter"><option value="">အားလုံး</option><option value="published">ထုတ်ပြန်ထား</option><option value="draft">မူကြမ်း</option></select></div></div>
 <div class="scroll"><table><thead><tr><th>ခေါင်းစဉ် / ဘာသာရပ်</th><th>အတန်း</th><th>နောက်ဆုံးရက်</th><th>အခြေအနေ</th><th>လုပ်ဆောင်ချက်</th></tr></thead><tbody id="homeworkRows"></tbody></table></div></div>
+</section>
+<section class="page" id="parent-messages">
+<div class="welcome"><div><div class="eyebrow">PARENT COMMUNICATION</div><h1>မိဘများနှင့် ဆက်သွယ်ရေး</h1><p>Parent Portal မှ မေးမြန်းချက်များကို ဖတ်ရှုပြီး ပြန်လည်ဖြေကြားရန်</p></div><button class="btn alt" onclick="loadParentMessages()">↻ ပြန်လည်စစ်ဆေးရန်</button></div>
+<div class="stats" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div class="stat"><small>စကားဝိုင်း</small><strong id="parentMessageThreads">0</strong></div><div class="stat"><small>မဖတ်ရသေးသောစာ</small><strong id="parentMessageUnread">0</strong></div></div>
+<div id="parentMessageInbox"></div>
 </section>
 <section class="page" id="students"><div class="welcome"><div><div class="eyebrow">STUDENT MANAGEMENT</div><h1>ကျောင်းသားများ</h1><p>ကျောင်းသားတစ်ဦးချင်းစီ၏ ကိုယ်ရေးအချက်အလက်များ</p></div><button class="btn" onclick="studentForm()">＋ ကျောင်းသားအသစ်</button></div><div class="panel"><div class="panelhead"><h3>ကျောင်းသားစာရင်း</h3><div class="tools"><input id="studentSearch" placeholder="အမည် / ID ရှာရန်"><select id="gradeFilter"><option value="">အတန်းအားလုံး</option></select></div></div><div class="scroll"><table><thead><tr><th>ဓာတ်ပုံ / အမည်</th><th>ID</th><th>အတန်း</th><th>အုပ်ထိန်းသူ</th><th>ဖုန်း</th><th>အခြေအနေ</th><th>Action</th><th>မိဘ Portal Link</th></tr></thead><tbody id="studentRows"></tbody></table></div></div></section>
 <section class="page" id="teachers"><div class="welcome"><div><div class="eyebrow">TEACHER MANAGEMENT</div><h1>ဆရာ/ဆရာမများ</h1><p>ဆရာ/ဆရာမ ကိုယ်ရေးအချက်အလက်နှင့် တာဝန်ထမ်းဆောင်မှု စီမံခန့်ခွဲရန်</p></div><button class="btn" onclick="teacherForm()">＋ ဆရာ/ဆရာမ အသစ်</button></div><div class="stats" style="grid-template-columns:repeat(2,1fr)"><div class="stat"><small>Active ဆရာ/ဆရာမ</small><strong id="teacherActiveTotal">0</strong></div><div class="stat"><small>Inactive ဆရာ/ဆရာမ</small><strong id="teacherInactiveTotal">0</strong></div></div><div class="panel"><div class="panelhead"><h3>ဆရာ/ဆရာမ စာရင်း</h3><div class="tools"><input id="teacherSearch" placeholder="အမည် / ID / ဘာသာရပ် ရှာရန်"><select id="teacherStatusFilter"><option value="">အခြေအနေအားလုံး</option><option value="active">Active</option><option value="inactive">Inactive</option></select></div></div><div class="scroll"><table><thead><tr><th>အမည်</th><th>Teacher ID</th><th>ဘာသာရပ်</th><th>အရည်အချင်း</th><th>ဖုန်း</th><th>စတင်အလုပ်ဝင်ရက်</th><th>အခြေအနေ</th><th>Action</th></tr></thead><tbody id="teacherRows"></tbody></table></div></div></section>
@@ -271,10 +276,43 @@ async function enter(u){let {data:p,error}=await sb.from('profiles').select('rol
 $('loginForm').onsubmit=async e=>{e.preventDefault();$('loginBtn').disabled=true;$('loginError').textContent='';let {data,error}=await sb.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error)$('loginError').textContent='Login မအောင်မြင်ပါ။ Email နှင့် Password ကို ပြန်စစ်ပါ။';else await enter(data.user);$('loginBtn').disabled=false};
 $('logout').onclick=async()=>{await sb.auth.signOut();location.reload()};
 sb.auth.onAuthStateChange((event)=>{if(event==='SIGNED_OUT'){$('app').classList.add('hide');$('login').classList.remove('hide')}});
-async function refresh(){await loadStudents();await Promise.all([loadAttendance(),loadExams(),loadFees(),loadPayments(),loadBooks(),loadTeachers(),loadClassesSubjects(),loadAnnouncements(),loadParentLeaveRequests(),loadHomework()]);dashboard()}
+async function refresh(){await loadStudents();await Promise.all([loadAttendance(),loadExams(),loadFees(),loadPayments(),loadBooks(),loadTeachers(),loadClassesSubjects(),loadAnnouncements(),loadParentLeaveRequests(),loadHomework(),loadParentMessages()]);dashboard()}
 async function loadAnnouncements(){const r=await sb.from('school_announcements').select('*').order('starts_at',{ascending:false});if(r.error)throw r.error;announcements=r.data||[];renderAnnouncements()}
 
 
+
+let parentMessageRows=[];
+async function loadParentMessages(){
+ const box=$('parentMessageInbox');if(!box)return;
+ const r=await sb.from('parent_teacher_messages').select('id,student_id,parent_portal_link_id,sender_role,message,is_read,created_at,students(full_name,student_code,grade,class_name)').order('created_at',{ascending:true}).limit(1000);
+ if(r.error){box.innerHTML='<div class="panel">စာများ ဖတ်ရှုမရပါ။ '+esc(r.error.message)+'</div>';return}
+ parentMessageRows=r.data||[];renderParentMessagesOwner();
+}
+function renderParentMessagesOwner(){
+ const groups={};parentMessageRows.forEach(m=>{(groups[m.parent_portal_link_id]??=[]).push(m)});
+ const entries=Object.entries(groups).sort((a,b)=>new Date(b[1][b[1].length-1].created_at)-new Date(a[1][a[1].length-1].created_at));
+ $('parentMessageThreads').textContent=entries.length;
+ $('parentMessageUnread').textContent=parentMessageRows.filter(m=>m.sender_role==='parent'&&!m.is_read).length;
+ $('parentMessageInbox').innerHTML=entries.map(([linkId,msgs])=>{
+  const student=msgs[0].students||{},unread=msgs.filter(m=>m.sender_role==='parent'&&!m.is_read).length;
+  return '<div class="panel" style="margin-bottom:12px"><div class="panelhead"><div><h3>'+esc(student.full_name||'ကျောင်းသား')+' · '+esc(student.student_code||'')+'</h3><div class="muted">'+esc(student.grade||'')+' '+esc(student.class_name||'')+' · '+msgs.length+' စောင်'+(unread?' · မဖတ်ရသေး '+unread:'')+'</div></div><button class="btn gray" data-message-read="'+linkId+'">ဖတ်ပြီးမှတ်ရန်</button></div><div style="display:grid;gap:8px;margin:10px 0">'+msgs.map(m=>'<div style="border:1px solid #e6ecef;border-radius:10px;padding:10px;background:'+(m.sender_role==='parent'?'#f4f8fa':'#eef8f5')+'"><div class="muted" style="font-weight:700">'+(m.sender_role==='parent'?'မိဘထံမှ':'ကျောင်းမှ')+' · '+esc(announcementDate(m.created_at))+(m.sender_role==='parent'&&!m.is_read?' · အသစ်':'')+'</div><div style="font-size:12px;line-height:1.7;white-space:pre-wrap;margin-top:5px">'+esc(m.message)+'</div></div>').join('')+'</div><div style="display:flex;gap:8px;align-items:end;flex-wrap:wrap"><textarea data-message-reply="'+linkId+'" rows="2" maxlength="2000" placeholder="မိဘထံ ပြန်စာရေးရန်…" style="flex:1;min-width:220px;padding:10px;border:1px solid #dce5e9;border-radius:9px"></textarea><button class="btn" data-message-send="'+linkId+'" data-student="'+msgs[0].student_id+'">ပြန်စာပို့ရန်</button></div></div>';
+ }).join('')||'<div class="panel muted">မိဘထံမှ စာပို့မှတ်တမ်း မရှိသေးပါ။</div>';
+ document.querySelectorAll('[data-message-send]').forEach(b=>b.onclick=()=>sendOwnerParentReply(b.dataset.messageSend,b.dataset.student,b));
+ document.querySelectorAll('[data-message-read]').forEach(b=>b.onclick=()=>markParentThreadRead(b.dataset.messageRead,b));
+}
+async function sendOwnerParentReply(linkId,studentId,button){
+ const field=document.querySelector('[data-message-reply="'+linkId+'"]'),message=field?.value.trim()||'';if(!message)return;
+ button.disabled=true;
+ const r=await sb.from('parent_teacher_messages').insert({parent_portal_link_id:linkId,student_id:studentId,sender_role:'owner',message});
+ button.disabled=false;
+ if(r.error){alert('ပြန်စာပို့မရပါ။ '+r.error.message);return}await loadParentMessages();
+}
+async function markParentThreadRead(linkId,button){
+ button.disabled=true;
+ const r=await sb.from('parent_teacher_messages').update({is_read:true}).eq('parent_portal_link_id',linkId).eq('sender_role','parent').eq('is_read',false);
+ button.disabled=false;
+ if(r.error){alert('ဖတ်ပြီးအဖြစ် မှတ်သားမရပါ။ '+r.error.message);return}await loadParentMessages();
+}
 let homeworkItems=[];
 async function loadHomework(){
  const r=await sb.from('school_homework').select('*').order('created_at',{ascending:false});
