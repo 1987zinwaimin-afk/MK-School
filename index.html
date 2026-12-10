@@ -178,7 +178,7 @@
 
 </style></head><body>
 <section id="login"><div class="loginbox"><div class="brand"><img class="logo-img" src="./1796910415001.png" alt="MK Private School Logo"><div><b>MK Private School</b><small>OWNER PORTAL</small></div></div><h1>Owner Login</h1><p class="muted">ကျောင်းစီမံခန့်ခွဲမှုစနစ်သို့ Owner အကောင့်ဖြင့် ဝင်ရောက်ပါ။</p><form id="loginForm"><div class="field"><label>Email Address</label><input id="email" type="email" autocomplete="username" required></div><div class="field"><label>Password</label><input id="password" type="password" autocomplete="current-password" required></div><div class="error" id="loginError"></div><button class="btn" id="loginBtn">Login ဝင်ရန်</button></form><p class="muted" style="text-align:center;margin-top:16px">Owner account only · Secure access</p></div></section>
-<div id="app" class="hide"><aside class="side"><div class="brand"><img class="logo-img" src="./1796910415001.png" alt="MK Private School Logo"><div><b>MK Private School</b><small>OWNER PORTAL</small></div></div><div class="navlabel">WORKSPACE</div><nav class="nav"><button class="active" data-p="dashboard">▦　Dashboard</button><button data-p="students">♙　Students</button><button data-p="teachers">♟　Teachers</button><button data-p="classes">▦　Classes & Subjects</button><button data-p="attendance">◷　Attendance</button><button data-p="exams">▤　Exams & Report Cards</button><button data-p="fees">฿　School Fees</button><button data-p="announcements">▤　School Announcements</button><button data-p="library">▣　Digital Library</button></nav><div class="navlabel">MANAGEMENT</div><nav class="nav"><button data-p="parent-leaves">✉　Parent Leave Requests</button><button data-p="settings">⚙　Settings</button></nav></aside>
+<div id="app" class="hide"><aside class="side"><div class="brand"><img class="logo-img" src="./1796910415001.png" alt="MK Private School Logo"><div><b>MK Private School</b><small>OWNER PORTAL</small></div></div><div class="navlabel">WORKSPACE</div><nav class="nav"><button class="active" data-p="dashboard">▦　Dashboard</button><button data-p="students">♙　Students</button><button data-p="teachers">♟　Teachers</button><button data-p="classes">▦　Classes & Subjects</button><button data-p="attendance">◷　Attendance</button><button data-p="exams">▤　Exams & Report Cards</button><button data-p="fees">฿　School Fees</button><button data-p="announcements">▤　School Announcements</button><button data-p="library">▣　Digital Library</button></nav><div class="navlabel">MANAGEMENT</div><nav class="nav"><button data-p="parent-leaves">✉　Parent Leave Requests</button><button data-p="homework">▤　Homework & Assignments</button><button data-p="settings">⚙　Settings</button></nav></aside>
 <main class="main"><header class="top"><small>MK School / <b id="crumb">Dashboard</b></small><div class="tools"><small id="dateNow"></small><button class="btn gray" id="logout">Logout</button></div></header><div class="wrap">
 <section class="page active" id="dashboard">
 <div class="welcome"><div><div class="eyebrow">OWNER OVERVIEW</div><h1>မင်္ဂလာပါ၊ ကျောင်းအုပ်ကြီး 👋</h1><p>ကျောင်း၏ လုပ်ငန်းဆောင်တာများကို တစ်နေရာတည်းမှ စီမံခန့်ခွဲနိုင်ပါသည်။</p></div><div class="tools"><button class="btn gray" onclick="refreshDashboard()">↻ ပြန်လည်စစ်ဆေးရန်</button><button class="btn" onclick="studentForm()">＋ ကျောင်းသားအသစ်</button></div></div>
@@ -216,6 +216,12 @@
 <div class="panel"><div class="panelhead"><h3>ခွင့်တိုင်စာစာရင်း</h3><div class="tools"><select id="parentLeaveFilter"><option value="">အခြေအနေအားလုံး</option><option value="pending">စစ်ဆေးဆဲ</option><option value="approved">ခွင့်ပြု</option><option value="rejected">ခွင့်မပြု</option><option value="cancelled">ပယ်ဖျက်</option></select></div></div>
 <div class="scroll"><table><thead><tr><th>ကျောင်းသား</th><th>ခွင့်ရက်</th><th>အကြောင်းပြချက် / မိဘ</th><th>အခြေအနေ</th><th>ကျောင်းမှ မှတ်ချက်</th><th>လုပ်ဆောင်ချက်</th></tr></thead><tbody id="parentLeaveRows"><tr><td colspan="6">ခွင့်တိုင်စာများ ဖတ်ရှုနေပါသည်…</td></tr></tbody></table></div>
 <p class="muted">ခွင့်တိုင်စာကို စစ်ဆေးပြီး အခြေအနေရွေးချယ်ကာ သိမ်းဆည်းပါ။ မိဘ Portal တွင်လည်း အခြေအနေအသစ်ကို ပြသပါမည်။</p></div>
+</section>
+<section class="page" id="homework">
+<div class="welcome"><div><div class="eyebrow">ACADEMIC WORK</div><h1>အိမ်စာနှင့် လုပ်ဆောင်ရန်တာဝန်များ</h1><p>အတန်းအလိုက် အိမ်စာသတ်မှတ်ပြီး Parent Portal သို့ ထုတ်ပြန်ရန်</p></div><button class="btn" onclick="homeworkForm()">＋ အိမ်စာအသစ်</button></div>
+<div class="stats" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div class="stat"><small>စုစုပေါင်း</small><strong id="homeworkTotal">0</strong></div><div class="stat"><small>ထုတ်ပြန်ထား</small><strong id="homeworkPublished">0</strong></div><div class="stat"><small>မူကြမ်း</small><strong id="homeworkDrafts">0</strong></div></div>
+<div class="panel"><div class="panelhead"><h3>အိမ်စာစာရင်း</h3><div class="tools"><select id="homeworkFilter"><option value="">အားလုံး</option><option value="published">ထုတ်ပြန်ထား</option><option value="draft">မူကြမ်း</option></select></div></div>
+<div class="scroll"><table><thead><tr><th>ခေါင်းစဉ် / ဘာသာရပ်</th><th>အတန်း</th><th>နောက်ဆုံးရက်</th><th>အခြေအနေ</th><th>လုပ်ဆောင်ချက်</th></tr></thead><tbody id="homeworkRows"></tbody></table></div></div>
 </section>
 <section class="page" id="students"><div class="welcome"><div><div class="eyebrow">STUDENT MANAGEMENT</div><h1>ကျောင်းသားများ</h1><p>ကျောင်းသားတစ်ဦးချင်းစီ၏ ကိုယ်ရေးအချက်အလက်များ</p></div><button class="btn" onclick="studentForm()">＋ ကျောင်းသားအသစ်</button></div><div class="panel"><div class="panelhead"><h3>ကျောင်းသားစာရင်း</h3><div class="tools"><input id="studentSearch" placeholder="အမည် / ID ရှာရန်"><select id="gradeFilter"><option value="">အတန်းအားလုံး</option></select></div></div><div class="scroll"><table><thead><tr><th>ဓာတ်ပုံ / အမည်</th><th>ID</th><th>အတန်း</th><th>အုပ်ထိန်းသူ</th><th>ဖုန်း</th><th>အခြေအနေ</th><th>Action</th><th>မိဘ Portal Link</th></tr></thead><tbody id="studentRows"></tbody></table></div></div></section>
 <section class="page" id="teachers"><div class="welcome"><div><div class="eyebrow">TEACHER MANAGEMENT</div><h1>ဆရာ/ဆရာမများ</h1><p>ဆရာ/ဆရာမ ကိုယ်ရေးအချက်အလက်နှင့် တာဝန်ထမ်းဆောင်မှု စီမံခန့်ခွဲရန်</p></div><button class="btn" onclick="teacherForm()">＋ ဆရာ/ဆရာမ အသစ်</button></div><div class="stats" style="grid-template-columns:repeat(2,1fr)"><div class="stat"><small>Active ဆရာ/ဆရာမ</small><strong id="teacherActiveTotal">0</strong></div><div class="stat"><small>Inactive ဆရာ/ဆရာမ</small><strong id="teacherInactiveTotal">0</strong></div></div><div class="panel"><div class="panelhead"><h3>ဆရာ/ဆရာမ စာရင်း</h3><div class="tools"><input id="teacherSearch" placeholder="အမည် / ID / ဘာသာရပ် ရှာရန်"><select id="teacherStatusFilter"><option value="">အခြေအနေအားလုံး</option><option value="active">Active</option><option value="inactive">Inactive</option></select></div></div><div class="scroll"><table><thead><tr><th>အမည်</th><th>Teacher ID</th><th>ဘာသာရပ်</th><th>အရည်အချင်း</th><th>ဖုန်း</th><th>စတင်အလုပ်ဝင်ရက်</th><th>အခြေအနေ</th><th>Action</th></tr></thead><tbody id="teacherRows"></tbody></table></div></div></section>
@@ -265,9 +271,54 @@ async function enter(u){let {data:p,error}=await sb.from('profiles').select('rol
 $('loginForm').onsubmit=async e=>{e.preventDefault();$('loginBtn').disabled=true;$('loginError').textContent='';let {data,error}=await sb.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error)$('loginError').textContent='Login မအောင်မြင်ပါ။ Email နှင့် Password ကို ပြန်စစ်ပါ။';else await enter(data.user);$('loginBtn').disabled=false};
 $('logout').onclick=async()=>{await sb.auth.signOut();location.reload()};
 sb.auth.onAuthStateChange((event)=>{if(event==='SIGNED_OUT'){$('app').classList.add('hide');$('login').classList.remove('hide')}});
-async function refresh(){await loadStudents();await Promise.all([loadAttendance(),loadExams(),loadFees(),loadPayments(),loadBooks(),loadTeachers(),loadClassesSubjects(),loadAnnouncements(),loadParentLeaveRequests()]);dashboard()}
+async function refresh(){await loadStudents();await Promise.all([loadAttendance(),loadExams(),loadFees(),loadPayments(),loadBooks(),loadTeachers(),loadClassesSubjects(),loadAnnouncements(),loadParentLeaveRequests(),loadHomework()]);dashboard()}
 async function loadAnnouncements(){const r=await sb.from('school_announcements').select('*').order('starts_at',{ascending:false});if(r.error)throw r.error;announcements=r.data||[];renderAnnouncements()}
 
+
+let homeworkItems=[];
+async function loadHomework(){
+ const r=await sb.from('school_homework').select('*').order('created_at',{ascending:false});
+ if(r.error){console.error(r.error);return}
+ homeworkItems=r.data||[];renderHomeworkOwner();
+}
+function renderHomeworkOwner(){
+ const filter=$('homeworkFilter')?.value||'',rows=homeworkItems.filter(x=>!filter||(filter==='published'?x.is_published:!x.is_published));
+ $('homeworkTotal').textContent=homeworkItems.length;
+ $('homeworkPublished').textContent=homeworkItems.filter(x=>x.is_published).length;
+ $('homeworkDrafts').textContent=homeworkItems.filter(x=>!x.is_published).length;
+ $('homeworkRows').innerHTML=rows.map(x=>{
+  const cls=schoolClasses.find(c=>c.id===x.school_class_id);
+  const audience=cls?(cls.grade?cls.grade+' · ':'')+cls.class_name:(x.grade||'အတန်းမသတ်မှတ်');
+  return '<tr><td><b>'+esc(x.title)+'</b><div class="muted">'+esc(x.subject||'အထွေထွေ')+'</div><div class="muted">'+esc(x.instructions).slice(0,100)+'</div></td><td>'+esc(audience)+'</td><td>'+esc(x.due_date||'—')+'</td><td><span class="pill" style="'+(x.is_published?'':'background:#fff3df;color:#93651b')+'">'+(x.is_published?'ထုတ်ပြန်ထား':'မူကြမ်း')+'</span></td><td><button class="btn alt" data-homework-edit="'+x.id+'">ပြင်ရန်</button> <button class="btn gray" data-homework-toggle="'+x.id+'">'+(x.is_published?'မူကြမ်းပြန်ထား':'ထုတ်ပြန်ရန်')+'</button> <button class="btn red" data-homework-delete="'+x.id+'">ဖျက်ရန်</button></td></tr>';
+ }).join('')||'<tr><td colspan="5">အိမ်စာ မရှိသေးပါ။</td></tr>';
+ document.querySelectorAll('[data-homework-edit]').forEach(b=>b.onclick=()=>homeworkForm(homeworkItems.find(x=>x.id===b.dataset.homeworkEdit)));
+ document.querySelectorAll('[data-homework-toggle]').forEach(b=>b.onclick=()=>toggleHomework(b.dataset.homeworkToggle));
+ document.querySelectorAll('[data-homework-delete]').forEach(b=>b.onclick=()=>deleteHomework(b.dataset.homeworkDelete));
+}
+function homeworkForm(item){
+ const grades=[...new Set([...schoolClasses.map(x=>x.grade),...students.map(x=>x.grade)].filter(Boolean))].sort();
+ const classOptions=[{v:'',t:'အတန်းတစ်ခုချင်း မရွေးပါ (Grade ဖြင့်ပြ)'},...schoolClasses.filter(x=>x.status==='active').map(x=>({v:x.id,t:(x.grade?x.grade+' · ':'')+x.class_name}))];
+ const fields=input('အိမ်စာခေါင်းစဉ်','title',item?.title||'','text',true)+input('ဘာသာရပ်','subject',item?.subject||'')+'<div class="field"><label>အိမ်စာညွှန်ကြားချက်</label><textarea name="instructions" rows="5" maxlength="5000" required style="width:100%;padding:11px;border:1px solid #dce5e9;border-radius:9px">'+esc(item?.instructions||'')+'</textarea></div>'+select('သတ်မှတ်ထားသော အတန်း','school_class_id',classOptions,item?.school_class_id||'')+select('Grade (အတန်းတစ်ခုချင်း မရွေးပါက)','grade',[{v:'',t:'ရွေးပါ'},...grades.map(g=>({v:g,t:g}))],item?.grade||'')+input('အိမ်စာပြီးစီးရမည့်ရက်','due_date',item?.due_date||'','date');
+ form(item?'အိမ်စာ ပြင်ဆင်ရန်':'အိမ်စာအသစ်',fields,async v=>{
+  if(!v.title.trim()||!v.instructions.trim())throw new Error('ခေါင်းစဉ်နှင့် ညွှန်ကြားချက် ဖြည့်ပါ။');
+  const cls=schoolClasses.find(c=>c.id===v.school_class_id);
+  const grade=cls?.grade||v.grade||null;
+  if(!cls&&!grade)throw new Error('အတန်း သို့မဟုတ် Grade တစ်ခု ရွေးချယ်ပါ။');
+  const row={title:v.title.trim(),subject:v.subject.trim()||null,instructions:v.instructions.trim(),grade,school_class_id:cls?.id||null,due_date:v.due_date||null,updated_at:new Date().toISOString()};
+  const r=item?await sb.from('school_homework').update(row).eq('id',item.id):await sb.from('school_homework').insert({...row,is_published:false});
+  if(r.error)throw r.error;await loadHomework();
+ });
+}
+async function toggleHomework(id){
+ const x=homeworkItems.find(a=>a.id===id);if(!x)return;
+ const r=await sb.from('school_homework').update({is_published:!x.is_published,updated_at:new Date().toISOString()}).eq('id',id);
+ if(r.error){alert('အခြေအနေပြောင်းလဲမှု မအောင်မြင်ပါ။ '+r.error.message);return}await loadHomework();
+}
+async function deleteHomework(id){
+ const x=homeworkItems.find(a=>a.id===id);if(!x||!confirm('“'+x.title+'” အိမ်စာကို ဖျက်မှာ သေချာပါသလား။'))return;
+ const r=await sb.from('school_homework').delete().eq('id',id);
+ if(r.error){alert('ဖျက်၍မရပါ။ '+r.error.message);return}await loadHomework();
+}
 let parentLeaveRequests=[];
 function parentLeaveStatusLabel(status){return ({pending:'စစ်ဆေးဆဲ',approved:'ခွင့်ပြု',rejected:'ခွင့်မပြု',cancelled:'ပယ်ဖျက်'})[status]||status}
 async function loadParentLeaveRequests(){
@@ -306,6 +357,7 @@ function go(id){document.querySelectorAll('.page').forEach(x=>x.classList.toggle
 document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>go(b.dataset.p));
 $('announcementFilter').onchange=renderAnnouncements;
 $('parentLeaveFilter').onchange=renderParentLeaveRequests;
+$('homeworkFilter').onchange=renderHomeworkOwner;
 async function loadStudents(){let r=await sb.from('students').select('*').order('created_at',{ascending:false});if(r.error)throw r.error;const lr=await sb.from('parent_portal_links').select('student_id,is_active,created_at,last_accessed_at');if(lr.error)throw lr.error;parentLinks=lr.data||[];const rows=r.data||[];const urls=await Promise.all(rows.map(async st=>{if(!st.photo_path)return null;const x=await sb.storage.from('student-photos').createSignedUrl(st.photo_path,3600);return x.error?null:x.data.signedUrl}));students=rows.map((st,i)=>({...st,_photoUrl:urls[i]}));renderStudents();renderFeeBalances()}
 function renderStudents(){let q=($('studentSearch')?.value||'').toLowerCase(),g=$('gradeFilter')?.value||'',gs=[...new Set(students.map(x=>x.grade).filter(Boolean))];$('gradeFilter').innerHTML='<option value="">အတန်းအားလုံး</option>'+gs.map(x=>'<option>'+esc(x)+'</option>').join('');$('gradeFilter').value=g;$('studentRows').innerHTML=students.filter(s=>(!q||(s.full_name+' '+s.student_code).toLowerCase().includes(q))&&(!g||s.grade===g)).map(s=>'<tr><td><div style="display:flex;align-items:center;gap:8px"><img src="'+(s._photoUrl||'')+'" '+(s._photoUrl?'':'style="display:none"')+' alt="" style="width:34px;height:42px;object-fit:cover;border-radius:6px"><span>'+esc(s.full_name)+'</span></div></td><td>'+esc(s.student_code||'—')+'</td><td>'+esc(s.grade||'—')+'</td><td>'+esc(s.guardian_name||'—')+'</td><td>'+esc(s.guardian_phone||'—')+'</td><td><span class="pill">'+esc(s.status)+'</span></td><td><button class="btn gray" data-view-student="'+s.id+'">Profile</button> <button class="btn alt" data-edit="'+s.id+'">Edit</button> <button class="btn" data-card-student="'+s.id+'">ID Card</button> <button class="btn alt" data-archive="'+s.id+'">Inactive</button> <button class="btn red" data-delete-student="'+s.id+'">Delete</button></td><td>'+(parentLinks.some(x=>x.student_id===s.id&&x.is_active)?'<button class="btn gray" data-parent-link="'+s.id+'">Link အသစ်ထုတ်</button> <button class="btn red" data-parent-revoke="'+s.id+'">ပိတ်ရန်</button>':'<button class="btn" data-parent-link="'+s.id+'">Link ဖန်တီးရန်</button>')+'</td></tr>').join('')||'<tr><td colspan="8">ကျောင်းသားစာရင်းမရှိသေးပါ။</td></tr>';$('recentStudents').innerHTML=students.slice(0,5).map(s=>'<tr><td>'+esc(s.full_name)+'</td><td>'+esc(s.student_code||'—')+'</td><td>'+esc(s.grade||'—')+'</td><td>'+esc(s.status)+'</td></tr>').join('');document.querySelectorAll('[data-view-student]').forEach(b=>b.onclick=()=>showStudentProfile(students.find(s=>s.id===b.dataset.viewStudent)));document.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>studentForm(students.find(s=>s.id===b.dataset.edit)));document.querySelectorAll('[data-card-student]').forEach(b=>b.onclick=()=>printStudentCard(b.dataset.cardStudent));document.querySelectorAll('[data-archive]').forEach(b=>b.onclick=()=>archiveStudent(b.dataset.archive));document.querySelectorAll('[data-delete-student]').forEach(b=>b.onclick=()=>deleteStudent(b.dataset.deleteStudent));document.querySelectorAll('[data-parent-link]').forEach(b=>b.onclick=()=>createParentLink(b.dataset.parentLink));document.querySelectorAll('[data-parent-revoke]').forEach(b=>b.onclick=()=>revokeParentLink(b.dataset.parentRevoke))}
 $('studentSearch').oninput=renderStudents;$('gradeFilter').onchange=renderStudents;
