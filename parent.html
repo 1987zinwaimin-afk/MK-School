@@ -36,7 +36,7 @@ table{width:100%;border-collapse:collapse}th,td{padding:10px 8px;text-align:left
 .viewer{position:fixed;inset:0;background:#071b2de8;z-index:9;display:none;flex-direction:column;padding:12px;color:white}.viewer.show{display:flex}
 .vhead,.vfoot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 0}.vhead b{font-size:13px}.vstage{flex:1;min-height:0;display:grid;place-items:center;overflow:auto;background:#d9d3c7;border-radius:10px}.vstage canvas{max-width:100%;height:auto;background:white}.vfoot button{background:#fff;color:#17344b}
 @media(max-width:650px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.shell{padding:10px 10px 28px}.top{padding:16px;border-radius:14px}.top h1{font-size:17px}.student{padding:11px}.photo{width:60px;height:70px}.stats{gap:6px}.stat{padding:10px}.stat b{font-size:15px}.grid{gap:7px}.item{padding:9px}.bookgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.cover{height:120px}.panel{padding:13px}}
-</style>
+#imagePage{max-width:100%;max-height:100%;object-fit:contain;display:block;margin:auto}.vstage{display:flex;align-items:center;justify-content:center}</style>
 </head>
 <body>
 <div class="shell">
@@ -61,7 +61,7 @@ table{width:100%;border-collapse:collapse}th,td{padding:10px 8px;text-align:left
 </main>
 <div class="footer">MK School · Parent Portal · ဤ Link သည် သက်ဆိုင်ရာ ကျောင်းသားတစ်ဦးတည်းအတွက်သာ ဖြစ်ပါသည်။</div>
 </div>
-<div class="viewer" id="viewer"><div class="vhead"><b id="viewerTitle">စာအုပ်</b><button class="btn" onclick="closeBook()">ပိတ်ရန် ✕</button></div><div class="muted" id="viewerStatus" style="color:white;text-align:center;padding:8px"></div><div class="vstage"><canvas id="pageCanvas"></canvas></div><div class="vfoot"><button class="btn" onclick="turn(-1)">← နောက်သို့</button><span id="pageLabel" class="muted" style="color:white"></span><button class="btn" onclick="turn(1)">ရှေ့သို့ →</button></div></div>
+<div class="viewer" id="viewer"><div class="vhead"><b id="viewerTitle">စာအုပ်</b><button class="btn" onclick="closeBook()">ပိတ်ရန် ✕</button></div><div class="muted" id="viewerStatus" style="color:white;text-align:center;padding:8px"></div><div class="vstage"><canvas id="pageCanvas"></canvas><img id="imagePage" alt="စာအုပ်စာမျက်နှာ" style="display:none"></div><div class="vfoot"><button class="btn" onclick="turn(-1)">← နောက်သို့</button><span id="pageLabel" class="muted" style="color:white"></span><button class="btn" onclick="turn(1)">ရှေ့သို့ →</button></div></div>
 <script>
 const SUPABASE_URL='https://fdkxcqkabgbyvheuusmb.supabase.co';
 const SUPABASE_KEY='sb_publishable_qot47xF9X7Mdxk6f9Cd1Kg_TBWEYfLR';
@@ -101,10 +101,10 @@ function render(){
  const paid=payments.reduce((a,p)=>a+Number(p.amount||0),0),balance=fees.reduce((a,f)=>a+Number(f.balance||0),0);
  $('paidTotal').textContent=cash(paid);$('balanceTotal').textContent=cash(balance);
  const books=payload.books||[];
- $('bookGrid').innerHTML=books.map((b)=>'<article class="book"><div class="cover" '+(b.cover_url?'style="background-image:url(\''+esc(b.cover_url)+'\')':'')+'>'+esc(b.title_mm||b.title)+'</div><h4>'+esc(b.title_mm||b.title)+'</h4><p>'+esc(b.subject||b.language||'စာအုပ်')+' · '+esc(b.grade||'အတန်းအားလုံး')+'</p><button class="btn" '+(b.pdf_url?'data-read="'+esc(b.id)+'"':'disabled')+'>စာအုပ်ဖတ်ရန်</button></article>').join('');
+ $('bookGrid').innerHTML=books.map((b)=>{const assets=(b.assets||[]).filter(a=>a.url);const options=assets.map((a,i)=>'<option value="'+esc(a.id)+'">'+(a.asset_type==='pdf'?'PDF · ':'ပုံ · ')+esc(a.file_name||('ဖိုင် '+(i+1)))+'</option>').join('');return '<article class="book"><div class="cover" '+(b.cover_url?'style="background-image:url(\''+esc(b.cover_url)+'\')':'')+'>'+esc(b.title_mm||b.title)+'</div><h4>'+esc(b.title_mm||b.title)+'</h4><p>'+esc(b.subject||b.language||'စာအုပ်')+' · '+esc(b.grade||'အတန်းအားလုံး')+'</p>'+(assets.length>1?'<select class="asset-choice" id="asset-'+esc(b.id)+'" aria-label="စာအုပ်ဖိုင်ရွေးရန်">'+options+'</select>':'')+'<button class="btn" '+(assets.length?'data-read="'+esc(b.id)+'"':'disabled')+'>စာအုပ်ဖတ်ရန် · '+assets.length+' ဖိုင်</button></article>'}).join('');
  $('booksEmpty').classList.toggle('hide',books.length>0);
- document.querySelectorAll('[data-read]').forEach(btn=>btn.onclick=()=>openBook(btn.dataset.read));
- const attendance=payload.attendance||[];
+ document.querySelectorAll('[data-read]').forEach(btn=>btn.onclick=()=>{const id=btn.dataset.read,book=books.find(b=>b.id===id),assetSelect=$('asset-'+id),assetId=assetSelect?.value||(book?.assets||[]).find(a=>a.url)?.id;openBook(id,assetId)});
+  const attendance=payload.attendance||[];
  $('attendanceRows').innerHTML=attendance.map(a=>'<tr><td>'+esc(date(a.attendance_date))+'</td><td>'+esc(a.status)+'</td><td>'+esc(a.note||'—')+'</td></tr>').join('');
  $('attendanceEmpty').classList.toggle('hide',attendance.length>0);
  const announcements=payload.announcements||[];$('announcementList').innerHTML=announcements.map(a=>'<article style="border:1px solid #e5ecef;border-radius:12px;padding:13px;margin:10px 0;background:#fbfdfd"><div style="font-size:10px;color:#168f87;font-weight:700">'+esc(date(a.starts_at))+'</div><h4 style="font-size:14px;margin:7px 0">'+esc(a.title)+'</h4><p style="font-size:12px;line-height:1.8;white-space:pre-wrap;margin:0;color:#425666">'+esc(a.message)+'</p></article>').join('');$('announcementsEmpty').classList.toggle('hide',announcements.length>0);
@@ -115,10 +115,10 @@ function printReportCard(){const s=payload?.student;if(!s)return;const marks=pay
 $('printReport').onclick=printReportCard;
 document.querySelectorAll('[data-tab]').forEach(btn=>btn.onclick=()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===btn));document.querySelectorAll('.tabpage').forEach(x=>x.classList.toggle('hide',x.id!==btn.dataset.tab))});
 async function getPdfJs(){if(!pdfjs)pdfjs=import('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.min.mjs').then(lib=>{lib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.worker.min.mjs';return lib});return pdfjs}
-async function openBook(id){const book=(payload.books||[]).find(x=>x.id===id);if(!book?.pdf_url)return;currentPage=1;$('viewer').classList.add('show');$('viewerTitle').textContent=book.title_mm||book.title;$('viewerStatus').textContent='စာအုပ်ဖွင့်နေပါသည်…';try{const lib=await getPdfJs();const task=lib.getDocument({url:book.pdf_url,enableXfa:false});pdf=await task.promise;await paintPage();$('viewerStatus').textContent=''}catch(e){$('viewerStatus').textContent='စာအုပ်ဖွင့်မရပါ။ '+(e.message||e)}}
+async function openBook(id,assetId){const book=(payload.books||[]).find(x=>x.id===id);if(!book)return;const asset=(book.assets||[]).find(a=>a.id===assetId&&a.url);const url=asset?.url||book.pdf_url;if(!url)return;currentPage=1;pdf=null;$('viewer').classList.add('show');$('viewerTitle').textContent=(book.title_mm||book.title)+(asset?' · '+asset.file_name:'');$('viewerStatus').textContent='စာအုပ်ဖွင့်နေပါသည်…';$('imagePage').style.display='none';$('pageCanvas').style.display='block';try{if(asset&&asset.asset_type==='image'){$('pageCanvas').style.display='none';$('imagePage').src=url;$('imagePage').style.display='block';$('pageLabel').textContent='ပုံ / Scan';$('viewerStatus').textContent=''}else{const lib=await getPdfJs();const task=lib.getDocument({url,enableXfa:false});pdf=await task.promise;await paintPage();$('viewerStatus').textContent=''}}catch(e){$('viewerStatus').textContent='စာအုပ်ဖွင့်မရပါ။ '+(e.message||e)}}
 async function paintPage(){if(!pdf)return;const p=await pdf.getPage(currentPage),base=p.getViewport({scale:1}),host=$('pageCanvas').parentElement,scale=Math.min((host.clientWidth||base.width)/base.width,(host.clientHeight||600)/base.height,1.5),v=p.getViewport({scale}),dpr=Math.min(devicePixelRatio||1,2);const c=$('pageCanvas');c.width=Math.round(v.width*dpr);c.height=Math.round(v.height*dpr);c.style.width=Math.round(v.width)+'px';c.style.height=Math.round(v.height)+'px';await p.render({canvasContext:c.getContext('2d',{alpha:false}),viewport:v,transform:[dpr,0,0,dpr,0,0]}).promise;$('pageLabel').textContent='Page '+currentPage+' / '+pdf.numPages}
 function turn(delta){if(!pdf)return;const n=currentPage+delta;if(n<1||n>pdf.numPages)return;currentPage=n;paintPage()}
-function closeBook(){$('viewer').classList.remove('show');pdf=null}
+function closeBook(){$('viewer').classList.remove('show');pdf=null;$('imagePage').style.display='none';$('imagePage').src='';$('pageCanvas').style.display='block'}
 start();
 </script>
 </body></html>
