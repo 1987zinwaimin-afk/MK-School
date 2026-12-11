@@ -1186,6 +1186,26 @@ $('bookEditorForm').onsubmit=async e=>{e.preventDefault();const title=$('bookTit
 async function deleteBookAsset(id){const a=bookAssetsCache.find(x=>x.id===id);if(!a||!confirm(a.file_name+' ကို ဖယ်ရှားမှာ သေချာပါသလား။'))return;const d=await sb.from('book_assets').delete().eq('id',id);if(d.error){alert(d.error.message);return}const rm=await sb.storage.from('school-library').remove([a.file_path]);if(rm.error)alert('စာရင်းမှဖယ်ပြီးပါပြီ၊ Storage ဖိုင်ကိုဖျက်မရပါ။ '+rm.error.message);if(books.find(b=>b.id===a.book_id)?.cover_path===a.file_path){const next=bookAssetsCache.find(x=>x.book_id===a.book_id&&x.id!==id&&x.asset_type==='pdf');await sb.from('books').update({cover_path:next?.file_path||null,source_filename:next?.file_name||null}).eq('id',a.book_id)}await loadBooks();renderExistingBookAssets(books.find(x=>x.id===a.book_id))}
 function readBook(id){const b=books.find(x=>x.id===id);if(!b)return;const assets=b._assets||[];$('bookAssetsTitle').textContent=(b.title_mm||b.title)+' · ဖိုင်များ';$('bookAssetsList').innerHTML=assets.map(a=>'<div class="book-asset-item"><button type="button" class="book-asset-open" data-read-asset="'+a.id+'"><span>'+(a.asset_type==='pdf'?'📄':'🖼️')+'</span><span><b>'+esc(a.file_name)+'</b><small>'+(a.asset_type==='pdf'?'PDF ဖိုင်':'ပုံ / Scan')+'</small></span></button></div>').join('')||'<p class="muted">ဖတ်ရှုနိုင်သောဖိုင် မရှိသေးပါ။ Edit မှတစ်ဆင့် ဖိုင်ထည့်နိုင်ပါသည်။</p>';$('bookAssetsModal').classList.add('show');document.querySelectorAll('[data-read-asset]').forEach(btn=>btn.onclick=()=>{closeBookAssets();openBookAsset(id,btn.dataset.readAsset)})}
 function closeBookAssets(){$('bookAssetsModal').classList.remove('show')}
+let mkPdfJsPromise=null;
+async function getPdfJs(){
+ if(window.pdfjsLib)return window.pdfjsLib;
+ if(!mkPdfJsPromise){
+  mkPdfJsPromise=new Promise((resolve,reject)=>{
+   const script=document.createElement('script');
+   script.src='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+   script.async=true;
+   script.onload=()=>{
+    const lib=window.pdfjsLib;
+    if(!lib){reject(new Error('PDF ဖတ်ရှုရေး Library ကို မရရှိပါ။'));return}
+    lib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    resolve(lib);
+   };
+   script.onerror=()=>reject(new Error('PDF ဖတ်ရှုရေး Library ကို အင်တာနက်မှ ရယူမရပါ။'));
+   document.head.appendChild(script);
+  });
+ }
+ return mkPdfJsPromise;
+}
 async function openBookAsset(bookId,assetId){const b=books.find(x=>x.id===bookId),a=b?._assets?.find(x=>x.id===assetId);if(!b||!a)return;activeBookId=bookId;readerZoom=1;pdf=null;$('imagePage').style.display='none';$('canvasPage').style.display='block';$('readerTitle').textContent=(b.title_mm||b.title)+' · '+a.file_name;$('readerStatus').textContent='ဖိုင်ဖွင့်နေပါသည်…';$('readerStatus').style.display='block';$('reader').classList.add('show');$('pageNo').textContent='';try{const signed=await sb.storage.from('school-library').createSignedUrl(a.file_path,900);if(signed.error)throw signed.error;if(a.asset_type==='pdf'){const lib=await getPdfJs(),task=lib.getDocument({url:signed.data.signedUrl,enableXfa:false,disableStream:false,disableAutoFetch:false,rangeChunkSize:65536});task.onProgress=p=>{if(p.total)$('readerStatus').textContent='PDF ဖွင့်နေပါသည်… '+Math.min(99,Math.round(p.loaded/p.total*100))+'%'};pdf=await task.promise;page=1;await paint(page,$('canvasPage'));updateReaderLabels()}else{$('canvasPage').style.display='none';$('imagePage').src=signed.data.signedUrl;$('imagePage').style.display='block';$('readerStatus').style.display='none';$('pageNo').textContent='Scan / Image'}}catch(err){$('reader').classList.remove('show');alert('ဖိုင်ဖွင့်မရပါ။ '+(err.message||err))}}
 function readBookLegacy(id){const b=books.find(x=>x.id===id);if(!b?.cover_path)return alert('စာအုပ်ဖိုင် မရှိပါ။');const a=bookAssetsCache.find(x=>x.book_id===id&&x.file_path===b.cover_path);if(a)openBookAsset(id,a.id);else alert('ဤစာအုပ်တွင် ဖတ်ရှုနိုင်သောဖိုင် မရှိသေးပါ။')}
 $('coverUpload').onchange=async e=>{let f=e.target.files[0],id=$('coverBookId').value;if(!f||!id)return;if(!/^image\/(png|jpeg|webp)$/.test(f.type)||f.size>8*1024*1024){alert('JPG, PNG သို့မဟုတ် WebP ပုံ (8MB အောက်) ကိုရွေးပါ။');e.target.value='';return}let b=books.find(x=>x.id===id),path='covers/'+id+'/'+crypto.randomUUID()+'.'+(f.type==='image/png'?'png':f.type==='image/webp'?'webp':'jpg');try{let up=await sb.storage.from('school-library').upload(path,f,{contentType:f.type,cacheControl:'3600'});if(up.error)throw up.error;let saved=await sb.from('books').update({cover_image_path:path}).eq('id',id);if(saved.error){await sb.storage.from('school-library').remove([path]);throw saved.error}if(b?.cover_image_path)await sb.storage.from('school-library').remove([b.cover_image_path]);await loadBooks();alert('စာအုပ် Profile ပုံ ပြောင်းလဲပြီးပါပြီ။')}catch(err){alert('ပုံပြောင်းမရပါ။ '+err.message)}finally{e.target.value=''}};
