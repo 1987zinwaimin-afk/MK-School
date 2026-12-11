@@ -413,7 +413,7 @@ function applyBranding(){
  document.querySelectorAll('[data-brand-name]').forEach(el=>el.textContent=name);
  document.querySelectorAll('.student-id-school,.report-brand strong').forEach(el=>el.textContent=name.toUpperCase());
  const fav=$('brandFavicon'),apple=$('brandAppleIcon'),appleTitle=$('brandAppleTitle');if(fav)fav.href=logo;if(apple)apple.href=logo;if(appleTitle)appleTitle.content=short;
- const manifest={name,short_name:short,description:name+' Owner Portal',start_url:'./index.html',scope:'./',display:'standalone',background_color:'#f4f7f8',theme_color:'#102b46',icons:[{src:logo,sizes:'any',type:logo.toLowerCase().includes('.svg')?'image/svg+xml':'image/png',purpose:'any'}]};
+ const manifest={name,short_name:short,description:name+' Owner Portal',id:location.origin+'/index.html',start_url:location.origin+'/index.html',scope:location.origin+'/',display:'standalone',background_color:'#f4f7f8',theme_color:'#102b46',icons:[{src:logo,sizes:'any',type:logo.toLowerCase().includes('.svg')?'image/svg+xml':'image/png',purpose:'any'}]};
  const link=document.querySelector('link[rel="manifest"]');if(link){if(brandingManifestUrl)URL.revokeObjectURL(brandingManifestUrl);brandingManifestUrl=URL.createObjectURL(new Blob([JSON.stringify(manifest)],{type:'application/manifest+json'}));link.href=brandingManifestUrl}
  if($('brandingLogoPreview'))$('brandingLogoPreview').src=logo;
  if($('brandingAppName'))$('brandingAppName').value=name;if($('brandingShortName'))$('brandingShortName').value=short;
