@@ -339,6 +339,65 @@ th{font-size:9px}
  .mobile-nav-shade.show{display:block;position:fixed;inset:0;background:#071a2b88;z-index:11}
  body{padding-bottom:0}
 }
+
+/* Refined navigation drawer buttons */
+@media(max-width:620px){
+ #mobileNav.mobile{
+   width:min(288px,84vw);
+   padding:14px 12px calc(18px + env(safe-area-inset-bottom));
+   gap:5px;
+   background:linear-gradient(180deg,#102b46 0%,#153b53 100%);
+   border-right:1px solid rgba(255,255,255,.12);
+   box-shadow:14px 0 38px rgba(5,22,36,.28);
+ }
+ #mobileNav.mobile::before{
+   content:"MK SCHOOL  /  MENU";
+   display:flex;align-items:center;
+   min-height:46px;margin:0 3px 8px;padding:0 11px;
+   color:#9eb8c8;font-size:10px;font-weight:800;
+   letter-spacing:1.35px;
+   border-bottom:1px solid rgba(255,255,255,.14);
+ }
+ #mobileNav.mobile button{
+   position:relative;width:100%;min-height:44px;height:44px;
+   flex:0 0 44px;display:flex;flex-direction:row;
+   align-items:center;justify-content:flex-start;gap:12px;
+   padding:5px 11px;margin:0;
+   border:1px solid transparent;border-radius:10px;
+   background:transparent;color:#dce8ef;
+   font-size:12px;font-weight:650;line-height:1.25;
+   letter-spacing:.05px;text-align:left;
+   transition:background .16s ease,color .16s ease,border-color .16s ease;
+ }
+ #mobileNav.mobile button span{
+   display:grid;place-items:center;
+   width:30px;height:30px;flex:0 0 30px;
+   margin:0;border-radius:8px;
+   background:rgba(255,255,255,.09);
+   color:#b8d0dc;font-size:16px;line-height:1;
+ }
+ #mobileNav.mobile button.active{
+   color:#fff!important;
+   background:linear-gradient(90deg,rgba(18,161,146,.30),rgba(18,161,146,.12))!important;
+   border-color:rgba(84,207,190,.28)!important;
+   box-shadow:inset 3px 0 #37c2ad,0 3px 10px rgba(0,0,0,.10);
+ }
+ #mobileNav.mobile button.active span{
+   background:#0d8f84;color:#fff;
+ }
+ #mobileNav.mobile button:nth-child(10){
+   margin-top:8px;padding-top:9px;
+   border-top:1px solid rgba(255,255,255,.14);
+   border-radius:0 0 10px 10px;
+ }
+ #mobileNav.mobile button:active{transform:scale(.985)}
+ #mobileNav.mobile button:focus-visible{
+   outline:2px solid #f3c65c;outline-offset:1px;
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ #mobileNav.mobile button{transition:none}
+}
 </style></head><body>
 <section id="login"><div class="loginbox"><div class="brand"><img class="logo-img" data-brand-logo src="./1796910415001.png" alt="MK Private School Logo"><div><b data-brand-name>MK Private School</b><small>OWNER PORTAL</small></div></div><h1>Owner Login</h1><p class="muted">ကျောင်းစီမံခန့်ခွဲမှုစနစ်သို့ Owner အကောင့်ဖြင့် ဝင်ရောက်ပါ။</p><form id="loginForm"><div class="field"><label>Email Address</label><input id="email" type="email" autocomplete="username" required></div><div class="field"><label>Password</label><input id="password" type="password" autocomplete="current-password" required></div><div class="error" id="loginError"></div><button class="btn" id="loginBtn">Login ဝင်ရန်</button></form><p class="muted" style="text-align:center;margin-top:16px">Owner account only · Secure access</p></div></section>
 <div id="app" class="hide"><aside class="side"><div class="brand"><img class="logo-img" data-brand-logo src="./1796910415001.png" alt="MK Private School Logo"><div><b data-brand-name>MK Private School</b><small>OWNER PORTAL</small></div></div><div class="navlabel">WORKSPACE</div><nav class="nav"><button class="active" data-p="dashboard">▦　Dashboard</button><button data-p="students">♙　Students</button><button data-p="teachers">♟　Teachers</button><button data-p="classes">▦　Classes & Subjects</button><button data-p="attendance">◷　Attendance</button><button data-p="exams">▤　Exams & Report Cards</button><button data-p="fees">฿　School Fees</button><button data-p="announcements">▤　School Announcements</button><button data-p="library">▣　Digital Library</button></nav><div class="navlabel">MANAGEMENT</div><nav class="nav"><button data-p="parent-leaves">✉　Parent Leave Requests</button><button data-p="homework">▤　Homework & Assignments</button><button data-p="parent-messages">✉　Parent Messages</button><button data-p="parent-meetings">▣　Meeting Requests</button><button data-p="settings">⚙　Settings</button></nav></aside>
