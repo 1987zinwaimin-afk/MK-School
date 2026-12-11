@@ -529,7 +529,29 @@ $('brandingLogoFile').addEventListener('change',()=>{const f=$('brandingLogoFile
 let user=null,students=[],parentLinks=[],teachers=[],schoolClasses=[],subjects=[],classSubjectAssignments=[],timetableEntries=[],attendance=[],monthlyAttendance=[],exams=[],fees=[],payments=[],books=[],announcements=[],pdf=null,page=1,rendering=false,renderQueued=false,touchStartX=0,activeBookId=null,readerZoom=1;
 async function boot(){await loadBranding();let {data:{session}}=await sb.auth.getSession();if(session)await enter(session.user)}
 async function enter(u){let {data:p,error}=await sb.from('profiles').select('role,full_name').eq('id',u.id).single();if(error||p?.role!=='owner'){await sb.auth.signOut();$('loginError').textContent='ဤအကောင့်တွင် Owner ခွင့်ပြုချက်မရှိပါ။';return}user=u;$('login').classList.add('hide');$('app').classList.remove('hide');$('ownerEmail').textContent=u.email;$('dateNow').textContent=new Intl.DateTimeFormat('en',{day:'numeric',month:'short',year:'numeric',timeZone:'Asia/Bangkok'}).format(new Date());$('attDate').value=today();$('attReportMonth').value=today().slice(0,7);$('payMonth').value=today().slice(0,7);await refresh();await loadAttendanceReport();dashboard()}
-$('loginForm').onsubmit=async e=>{e.preventDefault();$('loginBtn').disabled=true;$('loginError').textContent='';let {data,error}=await sb.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error)$('loginError').textContent='Login မအောင်မြင်ပါ။ Email နှင့် Password ကို ပြန်စစ်ပါ။';else await enter(data.user);$('loginBtn').disabled=false};
+$('loginForm').onsubmit=async e=>{
+ e.preventDefault();
+ const btn=$('loginBtn'),errorBox=$('loginError');
+ if(btn.disabled)return;
+ btn.disabled=true;btn.textContent='ဝင်ရောက်နေပါသည်…';errorBox.textContent='';
+ let timer=null;
+ try{
+  const authPromise=sb.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});
+  const result=await Promise.race([
+   authPromise,
+   new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error('ချိတ်ဆက်မှုကြာမြင့်နေပါသည်။ Internet ကိုစစ်ပြီး ထပ်မံဝင်ရောက်ပါ။')),25000)})
+  ]);
+  if(result.error){errorBox.textContent='Login မအောင်မြင်ပါ။ '+(result.error.message||'Email နှင့် Password ကို ပြန်စစ်ပါ။');return}
+  if(!result.data?.user){errorBox.textContent='အကောင့်အချက်အလက် မရရှိပါ။ ထပ်မံကြိုးစားပါ။';return}
+  await enter(result.data.user);
+ }catch(err){
+  errorBox.textContent=err?.message||'Login ဝင်ရာတွင် ပြဿနာဖြစ်နေပါသည်။ Internet ကိုစစ်ပြီး ထပ်မံကြိုးစားပါ။';
+  console.error('Owner login error:',err);
+ }finally{
+  if(timer)clearTimeout(timer);
+  btn.disabled=false;btn.textContent='Login ဝင်ရန်';
+ }
+};
 $('logout').onclick=async()=>{await sb.auth.signOut();location.reload()};
 sb.auth.onAuthStateChange((event)=>{if(event==='SIGNED_OUT'){$('app').classList.add('hide');$('login').classList.remove('hide')}});
 async function refresh(){await loadStudents();await Promise.all([loadAttendance(),loadExams(),loadFees(),loadPayments(),loadBooks(),loadTeachers(),loadClassesSubjects(),loadAnnouncements(),loadParentLeaveRequests(),loadHomework(),loadParentMessages(),loadParentFeePaymentRequests(),loadSchoolPaymentSettings()]);dashboard()}
