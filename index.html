@@ -429,6 +429,14 @@ th{font-size:9px}
  #reader .reader-divider{height:22px}
  #reader .reader-toolbar .reader-bookmark{padding-left:8px;padding-right:8px}
 }
+
+/* Digital Library: display the whole cover artwork; do not print the title over the cover */
+.books .book{min-width:0;overflow:hidden}
+.books .cover{width:100%;height:auto!important;aspect-ratio:2/3;padding:12px;box-sizing:border-box;background-size:contain!important;background-repeat:no-repeat!important;background-position:center!important;background-color:#f1f4f5!important;overflow:hidden}
+.books .cover[style*="background-image"] small,
+.books .cover[style*="background-image"] b{display:none!important}
+.books .book h4{display:block;margin:9px 0 5px;font-size:12px;line-height:1.5;overflow-wrap:anywhere}
+@media(max-width:620px){.books .cover{height:auto!important;aspect-ratio:2/3;padding:9px}.books .book{padding:8px}.books .book h4{font-size:11px}}
 </style></head><body>
 <section id="login"><div class="loginbox"><div class="brand"><img class="logo-img" data-brand-logo src="./1796910415001.png" alt="MK Private School Logo"><div><b data-brand-name>MK Private School</b><small>OWNER PORTAL</small></div></div><h1>Owner Login</h1><p class="muted">ကျောင်းစီမံခန့်ခွဲမှုစနစ်သို့ Owner အကောင့်ဖြင့် ဝင်ရောက်ပါ။</p><form id="loginForm"><div class="field"><label>Email Address</label><input id="email" type="email" autocomplete="username" required></div><div class="field"><label>Password</label><input id="password" type="password" autocomplete="current-password" required></div><div class="error" id="loginError"></div><button class="btn" id="loginBtn">Login ဝင်ရန်</button></form><p class="muted" style="text-align:center;margin-top:16px">Owner account only · Secure access</p></div></section>
 <div id="app" class="hide"><aside class="side"><div class="brand"><img class="logo-img" data-brand-logo src="./1796910415001.png" alt="MK Private School Logo"><div><b data-brand-name>MK Private School</b><small>OWNER PORTAL</small></div></div><div class="navlabel">WORKSPACE</div><nav class="nav"><button class="active" data-p="dashboard">▦　Dashboard</button><button data-p="students">♙　Students</button><button data-p="teachers">♟　Teachers</button><button data-p="classes">▦　Classes & Subjects</button><button data-p="attendance">◷　Attendance</button><button data-p="exams">▤　Exams & Report Cards</button><button data-p="fees">฿　School Fees</button><button data-p="announcements">▤　School Announcements</button><button data-p="library">▣　Digital Library</button></nav><div class="navlabel">MANAGEMENT</div><nav class="nav"><button data-p="parent-leaves">✉　Parent Leave Requests</button><button data-p="homework">▤　Homework & Assignments</button><button data-p="parent-messages">✉　Parent Messages</button><button data-p="settings">⚙　Settings</button></nav></aside>
