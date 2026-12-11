@@ -1258,7 +1258,42 @@ const BOOK_PART_MARK='__MKPDFPART__',BOOK_PART_BYTES=6*1024*1024;
 function bookPartInfo(a){const m=(a?.file_name||'').match(/^__MKPDFPART__([^_]+)__([0-9]+)__([0-9]+)__(gz|raw)__([^]*)$/);return m?{group:m[1],index:Number(m[2]),total:Number(m[3]),mode:m[4],name:decodeURIComponent(m[5])}:null}
 function bookAssetName(a){return bookPartInfo(a)?.name||a.file_name}
 async function preparePdfParts(file){let payload=file,mode='raw';if(file.size>BOOK_PART_BYTES&&typeof CompressionStream!=='undefined'){try{const zipped=await new Response(file.stream().pipeThrough(new CompressionStream('gzip'))).blob();if(zipped.size<file.size){payload=zipped;mode='gz'}}catch(e){console.warn('Lossless PDF compression unavailable; using exact original bytes.',e)}}const total=Math.ceil(payload.size/BOOK_PART_BYTES),group=crypto.randomUUID();const parts=[];for(let i=0;i<total;i++){const chunk=new Blob([payload.slice(i*BOOK_PART_BYTES,Math.min(payload.size,(i+1)*BOOK_PART_BYTES))],{type:'application/pdf'});parts.push({blob:chunk,name:total===1&&mode==='raw'?file.name:BOOK_PART_MARK+group+'__'+(i+1)+'__'+total+'__'+mode+'__'+encodeURIComponent(file.name)})}return parts}
+let pdfCacheDbPromise=null;
+function openPdfCacheDb(){
+ if(!('indexedDB' in window))return Promise.resolve(null);
+ if(pdfCacheDbPromise)return pdfCacheDbPromise;
+ pdfCacheDbPromise=new Promise(resolve=>{
+  try{
+   const request=indexedDB.open('mk-school-pdf-cache',1);
+   request.onupgradeneeded=()=>{const db=request.result;if(!db.objectStoreNames.contains('files'))db.createObjectStore('files',{keyPath:'key'})};
+   request.onsuccess=()=>resolve(request.result);
+   request.onerror=()=>resolve(null);
+   request.onblocked=()=>resolve(null);
+  }catch(e){resolve(null)}
+ });
+ return pdfCacheDbPromise;
+}
+async function getCachedBookPdf(key){
+ const db=await openPdfCacheDb();if(!db)return null;
+ return new Promise(resolve=>{
+  try{const tx=db.transaction('files','readonly'),req=tx.objectStore('files').get(key);req.onsuccess=()=>resolve(req.result?.blob instanceof Blob&&req.result.blob.size>5?req.result.blob:null);req.onerror=()=>resolve(null)}catch(e){resolve(null)}
+ });
+}
+async function cacheBookPdf(key,blob){
+ const db=await openPdfCacheDb();if(!db)return false;
+ return new Promise(resolve=>{
+  try{const tx=db.transaction('files','readwrite');tx.objectStore('files').put({key,blob,savedAt:Date.now(),size:blob.size});tx.oncomplete=()=>resolve(true);tx.onerror=()=>resolve(false);tx.onabort=()=>resolve(false)}catch(e){resolve(false)}
+ });
+}
+function bookPdfCacheKey(asset){
+ const info=bookPartInfo(asset);
+ return 'pdf-v1:'+(info?'group:'+info.group:'file:'+asset.file_path+':'+String(asset.file_size||0));
+}
 async function loadBookPdfSource(asset,assets,onProgress){
+ const cacheKey=bookPdfCacheKey(asset);
+ onProgress?.('ဒီဖုန်းထဲတွင် သိမ်းထားသောစာအုပ်ကို စစ်ဆေးနေပါသည်…');
+ const cached=await getCachedBookPdf(cacheKey);
+ if(cached){onProgress?.('သိမ်းထားသောစာအုပ်မှ ချက်ချင်းဖွင့်နေပါသည်…');return URL.createObjectURL(cached)}
  const info=bookPartInfo(asset);let fileBlob;
  if(!info){
   onProgress?.('PDF ဖိုင်ကို ရယူနေပါသည်…');
@@ -1299,6 +1334,8 @@ async function loadBookPdfSource(asset,assets,onProgress){
   }else fileBlob=packed;
  }
  if(!fileBlob||fileBlob.size<5)throw new Error('PDF ဖိုင်အချက်အလက် မပြည့်စုံပါ။');
+ onProgress?.('စာအုပ်ကို ဒီဖုန်းထဲတွင် နောက်တစ်ကြိမ်အတွက် သိမ်းဆည်းနေပါသည်…');
+ cacheBookPdf(cacheKey,fileBlob).catch(()=>false);
  return URL.createObjectURL(fileBlob);
 }
 function renderBookQueue(){$('bookQueue').innerHTML=pendingBookFiles.map((f,i)=>'<div class="book-queue-item"><span>'+(isBookPdfFile(f)?'📄 ':'🖼️ ')+esc(f.name)+' · '+(f.size/1024/1024).toFixed(1)+'MB</span><button type="button" class="btn red" data-remove-queue="'+i+'">ဖယ်ရှား</button></div>').join('')||'<small class="muted">ဖိုင်အသစ် မရွေးရသေးပါ။</small>';document.querySelectorAll('[data-remove-queue]').forEach(b=>b.onclick=()=>{pendingBookFiles.splice(Number(b.dataset.removeQueue),1);renderBookQueue()})}
