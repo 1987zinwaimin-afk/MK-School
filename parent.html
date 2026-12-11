@@ -25,10 +25,15 @@ button{font:inherit;cursor:pointer}.shell{max-width:1100px;margin:auto;padding:1
 .stat{background:white;border:1px solid var(--line);border-radius:12px;padding:13px}.stat small{display:block;font-size:10px;color:var(--muted)}.stat b{display:block;font-size:18px;margin-top:7px}
 table{width:100%;border-collapse:collapse}th,td{padding:10px 8px;text-align:left;border-bottom:1px solid #edf1f3;font-size:11px;vertical-align:top}th{font-size:9px;color:#81909a;white-space:nowrap}
 .scroll{overflow:auto}.muted{color:var(--muted);font-size:11px;line-height:1.7}.pill{display:inline-block;background:#e8f5ef;color:#16835c;border-radius:20px;padding:4px 8px;font-size:9px}
-.bookgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
-.book{border:1px solid var(--line);border-radius:12px;padding:10px;min-width:0}
-.cover{height:135px;border-radius:8px;background:linear-gradient(145deg,#194b68,#168f87);background-size:cover;background-position:center;display:flex;align-items:end;padding:10px;color:white;font-size:14px;font-weight:800;overflow:hidden;text-shadow:0 1px 5px #000}
-.book h4{font-size:12px;margin:9px 0 4px}.book p{font-size:10px;color:var(--muted);margin:0 0 9px}
+.bookgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;align-items:start}
+.book{border:1px solid var(--line);border-radius:12px;padding:10px;min-width:0;overflow:hidden;background:#fff;box-shadow:0 5px 16px #102b4608}
+.cover{width:100%;height:auto;aspect-ratio:2/3;box-sizing:border-box;border-radius:8px;padding:12px;background:linear-gradient(145deg,#194b68,#168f87);background-size:contain;background-repeat:no-repeat;background-position:center;background-color:#f1f4f5;display:flex;align-items:end;color:white;font-size:14px;font-weight:800;line-height:1.45;overflow:hidden;text-shadow:0 1px 5px #000}
+.cover[style*="background-image"]{font-size:0;text-shadow:none}
+.book h4{display:block;font-size:12px;line-height:1.5;margin:9px 0 5px;overflow-wrap:anywhere}
+.book p{font-size:10px;color:var(--muted);line-height:1.55;margin:0 0 9px;overflow-wrap:anywhere}
+.book .asset-choice{width:100%;min-height:38px;margin:0 0 8px;border:1px solid var(--line);border-radius:8px;padding:7px;font:inherit;font-size:10px;background:#fff}
+.book>.btn{width:100%;min-height:40px}
+@media(max-width:650px){.bookgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.book{padding:8px}.cover{padding:9px}.book h4{font-size:11px}}
 .btn{border:0;border-radius:9px;background:var(--teal);color:white;padding:10px 13px;font-size:11px;font-weight:700;min-height:40px}.btn:disabled{opacity:.4;cursor:not-allowed}
 #loading,#error{background:white;border:1px solid var(--line);border-radius:14px;padding:24px;text-align:center;margin-top:16px;font-size:12px;line-height:1.8}
 #error{color:#a53b3b}.hide{display:none!important}
@@ -440,7 +445,7 @@ function render(){
  const paid=payments.reduce((a,p)=>a+Number(p.amount||0),0),balance=fees.reduce((a,f)=>a+Number(f.balance||0),0);
  $('paidTotal').textContent=cash(paid);$('balanceTotal').textContent=cash(balance);
  const books=payload.books||[];
- $('bookGrid').innerHTML=books.map((b)=>{const assets=(b.assets||[]).filter(a=>a.url);const options=assets.map((a,i)=>'<option value="'+esc(a.id)+'">'+(a.asset_type==='pdf'?'PDF · ':'ပုံ · ')+esc(a.file_name||('ဖိုင် '+(i+1)))+'</option>').join('');return '<article class="book"><div class="cover" '+(b.cover_url?'style="background-image:url(\''+esc(b.cover_url)+'\')':'')+'>'+esc(b.title_mm||b.title)+'</div><h4>'+esc(b.title_mm||b.title)+'</h4><p>'+esc(b.subject||b.language||'စာအုပ်')+' · '+esc(b.grade||'အတန်းအားလုံး')+'</p>'+(assets.length>1?'<select class="asset-choice" id="asset-'+esc(b.id)+'" aria-label="စာအုပ်ဖိုင်ရွေးရန်">'+options+'</select>':'')+'<button class="btn" '+(assets.length?'data-read="'+esc(b.id)+'"':'disabled')+'>စာအုပ်ဖတ်ရန် · '+assets.length+' ဖိုင်</button></article>'}).join('');
+ $('bookGrid').innerHTML=books.map((b)=>{const assets=(b.assets||[]).filter(a=>a.url);const options=assets.map((a,i)=>'<option value="'+esc(a.id)+'">'+(a.asset_type==='pdf'?'PDF · ':'ပုံ · ')+esc(a.file_name||('ဖိုင် '+(i+1)))+'</option>').join('');const coverStyle=b.cover_url?'style="background-image:url(&quot;'+esc(b.cover_url)+'&quot;);background-size:contain;background-repeat:no-repeat;background-position:center;background-color:#f1f4f5"':'';return '<article class="book"><div class="cover" '+coverStyle+'>'+(!b.cover_url?esc(b.title_mm||b.title):'')+'</div><h4>'+esc(b.title_mm||b.title)+'</h4><p>'+esc(b.subject||b.language||'စာအုပ်')+' · '+esc(b.grade||'အတန်းအားလုံး')+'</p>'+(assets.length>1?'<select class="asset-choice" id="asset-'+esc(b.id)+'" aria-label="စာအုပ်ဖိုင်ရွေးရန်">'+options+'</select>':'')+'<button class="btn" '+(assets.length?'data-read="'+esc(b.id)+'"':'disabled')+'>စာအုပ်ဖတ်ရန် · '+assets.length+' ဖိုင်</button></article>'}).join('');
  $('booksEmpty').classList.toggle('hide',books.length>0);
  document.querySelectorAll('[data-read]').forEach(btn=>btn.onclick=()=>{const id=btn.dataset.read,book=books.find(b=>b.id===id),assetSelect=$('asset-'+id),assetId=assetSelect?.value||(book?.assets||[]).find(a=>a.url)?.id;openBook(id,assetId)});
   const schedule=payload.timetable||[];
