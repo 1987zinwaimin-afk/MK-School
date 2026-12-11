@@ -276,6 +276,10 @@ table{width:100%;border-collapse:collapse}th,td{padding:10px 8px;text-align:left
  .report-score-strip>div,.parent-report-summary>div{padding:7px 3px!important}
 }
 
+
+.homework-photo-gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin:12px 0 4px}
+.homework-photo-gallery a{display:block;aspect-ratio:1;border-radius:10px;overflow:hidden;background:#edf2f4;border:1px solid #dfe8ec}
+.homework-photo-gallery img{width:100%;height:100%;object-fit:cover;display:block}
 </style>
 </head>
 <body>
@@ -574,7 +578,7 @@ $('parentMessageForm').addEventListener('submit',async e=>{
 });
 function renderHomework(rows){
  const list=$('homeworkList'),empty=$('homeworkEmpty');if(!list||!empty)return;
- list.innerHTML=(rows||[]).map(x=>'<article class="leave-request-card"><div class="leave-request-meta"><b>'+esc(x.title)+'</b><span class="leave-status">'+esc(x.due_date?'နောက်ဆုံးရက် · '+date(x.due_date):'ရက်သတ်မှတ်မထား')+'</span></div><div class="leave-review-note">'+esc(x.subject||'အထွေထွေ')+' · '+esc(x.grade||'')+'</div><p style="margin-top:8px">'+esc(x.instructions)+'</p></article>').join('');
+ list.innerHTML=(rows||[]).map(x=>{const photos=(x.homework_images||[]).map((url,i)=>'<a href="'+esc(url)+'" target="_blank" rel="noopener" aria-label="အိမ်စာဓာတ်ပုံ '+(i+1)+'"><img src="'+esc(url)+'" alt="အိမ်စာဓာတ်ပုံ '+(i+1)+'" loading="lazy"></a>').join('');return '<article class="leave-request-card"><div class="leave-request-meta"><b>'+esc(x.title)+'</b><span class="leave-status">'+esc(x.due_date?'နောက်ဆုံးရက် · '+date(x.due_date):'ရက်သတ်မှတ်မထား')+'</span></div><div class="leave-review-note">'+esc(x.subject||'အထွေထွေ')+' · '+esc(x.grade||'')+'</div><p style="margin-top:8px">'+esc(x.instructions)+'</p>'+(photos?'<div class="homework-photo-gallery">'+photos+'</div>':'')+'</article>'}).join('');
  empty.classList.toggle('hide',(rows||[]).length>0);
 }
 function renderLeaveRequests(rows){
