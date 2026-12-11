@@ -401,7 +401,9 @@ function closeParentStudentCard(){
 $('closeParentIdCard').addEventListener('click',closeParentStudentCard);
 $('parentStudentIdCardModal').addEventListener('click',e=>{if(e.target.id==='parentStudentIdCardModal')closeParentStudentCard()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('parentStudentIdCardModal').classList.contains('show'))closeParentStudentCard()});
-$('printParentStudentCardLarge').addEventListener('click',printParentStudentCard);\n$('saveParentStudentCardPng').addEventListener('click',()=>downloadReportCardPng('parentStudentIdCardLarge','MK-School-Student-ID-Card.png'));\n$('saveParentStudentCardPngPreview').addEventListener('click',()=>downloadReportCardPng('parentStudentIdCardPreview','MK-School-Student-ID-Card.png'));
+$('printParentStudentCardLarge').addEventListener('click',printParentStudentCard);
+$('saveParentStudentCardPng').addEventListener('click',()=>downloadReportCardPng('parentStudentIdCardLarge','MK-School-Student-ID-Card.png'));
+$('saveParentStudentCardPngPreview').addEventListener('click',()=>downloadReportCardPng('parentStudentIdCardPreview','MK-School-Student-ID-Card.png'));
 
 function printParentStudentCard(){
  const card=$('parentStudentIdCardPreview')?.innerHTML||'';
