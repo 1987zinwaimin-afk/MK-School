@@ -528,7 +528,28 @@ $('saveBrandingButton').addEventListener('click',saveBrandingSettings);
 $('brandingLogoFile').addEventListener('change',()=>{const f=$('brandingLogoFile').files?.[0];if(f){if(f.size>4194304){$('brandingMessage').textContent='Logo ပုံသည် 4MB ထက် မကျော်ရပါ။';$('brandingLogoFile').value='';return}$('brandingLogoPreview').src=URL.createObjectURL(f);$('brandingMessage').textContent='Logo အသစ်ကို Preview ပြထားပါသည်။ သိမ်းရန် ခလုတ်နှိပ်ပါ။'}});
 let user=null,students=[],parentLinks=[],teachers=[],schoolClasses=[],subjects=[],classSubjectAssignments=[],timetableEntries=[],attendance=[],monthlyAttendance=[],exams=[],fees=[],payments=[],books=[],announcements=[],pdf=null,page=1,rendering=false,renderQueued=false,touchStartX=0,activeBookId=null,readerZoom=1;
 async function boot(){await loadBranding();let {data:{session}}=await sb.auth.getSession();if(session)await enter(session.user)}
-async function enter(u){let {data:p,error}=await sb.from('profiles').select('role,full_name').eq('id',u.id).single();if(error||p?.role!=='owner'){await sb.auth.signOut();$('loginError').textContent='ဤအကောင့်တွင် Owner ခွင့်ပြုချက်မရှိပါ။';return}user=u;$('login').classList.add('hide');$('app').classList.remove('hide');$('ownerEmail').textContent=u.email;$('dateNow').textContent=new Intl.DateTimeFormat('en',{day:'numeric',month:'short',year:'numeric',timeZone:'Asia/Bangkok'}).format(new Date());$('attDate').value=today();$('attReportMonth').value=today().slice(0,7);$('payMonth').value=today().slice(0,7);await refresh();await loadAttendanceReport();dashboard()}
+async function enter(u){
+ const profileRequest=sb.from('profiles').select('role,full_name').eq('id',u.id).single();
+ let profileResult;
+ try{
+  profileResult=await Promise.race([
+   profileRequest,
+   new Promise((_,reject)=>setTimeout(()=>reject(new Error('Owner ခွင့်ပြုချက်စစ်ဆေးမှု ကြာမြင့်နေပါသည်။ Internet သို့မဟုတ် Database ချိတ်ဆက်မှုကို စစ်ဆေးပါ။')),15000))
+  ]);
+ }catch(err){$('loginError').textContent=err?.message||'Owner အကောင့်စစ်ဆေးမရပါ။';throw err}
+ const {data:p,error}=profileResult;
+ if(error||p?.role!=='owner'){
+  await sb.auth.signOut();
+  $('loginError').textContent=error?'Owner အကောင့်အချက်အလက် စစ်ဆေးမရပါ။ '+error.message:'ဤအကောင့်တွင် Owner ခွင့်ပြုချက်မရှိပါ။';
+  return;
+ }
+ user=u;$('login').classList.add('hide');$('app').classList.remove('hide');
+ $('ownerEmail').textContent=u.email;
+ $('dateNow').textContent=new Intl.DateTimeFormat('en',{day:'numeric',month:'short',year:'numeric',timeZone:'Asia/Bangkok'}).format(new Date());
+ $('attDate').value=today();$('attReportMonth').value=today().slice(0,7);$('payMonth').value=today().slice(0,7);
+ try{await refresh();await loadAttendanceReport();dashboard()}
+ catch(err){console.error('Owner dashboard loading error:',err);alert('Login ဝင်ပြီးပါပြီ။ Dashboard အချက်အလက်တချို့ ဖတ်ရှုရာတွင် အခက်အခဲရှိနေပါသည်။ '+(err?.message||''))}
+}
 $('loginForm').onsubmit=async e=>{
  e.preventDefault();
  const btn=$('loginBtn'),errorBox=$('loginError');
