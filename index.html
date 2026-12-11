@@ -297,6 +297,30 @@ th{font-size:9px}
  .report-score-strip>div,.parent-report-summary>div{padding:7px 3px!important}
 }
 
+
+/* Compact, bounded application branding controls */
+#settings .brand-settings-panel{padding:12px;max-width:100%;overflow:hidden}
+#settings .brand-settings-panel>p.muted{font-size:11px;line-height:1.55;margin:5px 0 10px}
+#settings .brand-settings-layout{display:grid;grid-template-columns:92px minmax(0,1fr);gap:12px;align-items:start}
+#settings .brand-logo-preview{width:92px;min-width:0;min-height:104px;height:104px;padding:7px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;overflow:hidden}
+#settings .brand-logo-preview img,#settings #brandingLogoPreview{display:block!important;width:68px!important;height:68px!important;max-width:68px!important;max-height:68px!important;min-width:0!important;min-height:0!important;object-fit:contain!important}
+#settings .brand-logo-preview small{font-size:9px;line-height:1.2}
+#settings .brand-fields{min-width:0}
+#settings .brand-fields .field{margin:0 0 8px;gap:4px}
+#settings .brand-fields .field label{font-size:10px}
+#settings .brand-fields .field input{width:100%;min-width:0;min-height:36px;height:36px;padding:7px 8px;font-size:11px}
+#settings #brandingLogoFile{height:auto;min-height:34px;padding:5px;font-size:9px}
+#settings .brand-fields .muted{font-size:9px;line-height:1.4}
+#settings .brand-settings-panel .tools{margin-top:5px}
+#settings .brand-settings-panel .btn{min-height:36px;padding:8px 11px;font-size:10px}
+#settings #brandingMessage{font-size:10px;line-height:1.5;overflow-wrap:anywhere}
+@media(max-width:560px){
+ #settings .brand-settings-layout{grid-template-columns:76px minmax(0,1fr);gap:9px}
+ #settings .brand-logo-preview{width:76px;height:88px;min-height:88px;padding:5px}
+ #settings .brand-logo-preview img,#settings #brandingLogoPreview{width:58px!important;height:58px!important;max-width:58px!important;max-height:58px!important}
+ #settings .brand-fields .field input{font-size:10px;padding:6px}
+ #settings .brand-settings-panel{padding:10px}
+}
 </style></head><body>
 <section id="login"><div class="loginbox"><div class="brand"><img class="logo-img" data-brand-logo src="./1796910415001.png" alt="MK Private School Logo"><div><b data-brand-name>MK Private School</b><small>OWNER PORTAL</small></div></div><h1>Owner Login</h1><p class="muted">ကျောင်းစီမံခန့်ခွဲမှုစနစ်သို့ Owner အကောင့်ဖြင့် ဝင်ရောက်ပါ။</p><form id="loginForm"><div class="field"><label>Email Address</label><input id="email" type="email" autocomplete="username" required></div><div class="field"><label>Password</label><input id="password" type="password" autocomplete="current-password" required></div><div class="error" id="loginError"></div><button class="btn" id="loginBtn">Login ဝင်ရန်</button></form><p class="muted" style="text-align:center;margin-top:16px">Owner account only · Secure access</p></div></section>
 <div id="app" class="hide"><aside class="side"><div class="brand"><img class="logo-img" data-brand-logo src="./1796910415001.png" alt="MK Private School Logo"><div><b data-brand-name>MK Private School</b><small>OWNER PORTAL</small></div></div><div class="navlabel">WORKSPACE</div><nav class="nav"><button class="active" data-p="dashboard">▦　Dashboard</button><button data-p="students">♙　Students</button><button data-p="teachers">♟　Teachers</button><button data-p="classes">▦　Classes & Subjects</button><button data-p="attendance">◷　Attendance</button><button data-p="exams">▤　Exams & Report Cards</button><button data-p="fees">฿　School Fees</button><button data-p="announcements">▤　School Announcements</button><button data-p="library">▣　Digital Library</button></nav><div class="navlabel">MANAGEMENT</div><nav class="nav"><button data-p="parent-leaves">✉　Parent Leave Requests</button><button data-p="homework">▤　Homework & Assignments</button><button data-p="parent-messages">✉　Parent Messages</button><button data-p="parent-meetings">▣　Meeting Requests</button><button data-p="settings">⚙　Settings</button></nav></aside>
