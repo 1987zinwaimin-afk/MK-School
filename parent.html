@@ -39,7 +39,7 @@ table{width:100%;border-collapse:collapse}th,td{padding:10px 8px;text-align:left
 #error{color:#a53b3b}.hide{display:none!important}
 .footer{text-align:center;color:#9aa8b1;font-size:10px;padding:18px}
 .viewer{position:fixed;inset:0;background:#071b2de8;z-index:9;display:none;flex-direction:column;padding:12px;color:white}.viewer.show{display:flex}
-.vhead,.vfoot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 0}.vhead b{font-size:13px}.vstage{flex:1;min-height:0;display:grid;place-items:center;overflow:auto;background:#d9d3c7;border-radius:10px}.vstage canvas{max-width:100%;height:auto;background:white}.vfoot button{background:#fff;color:#17344b}
+.vhead,.vfoot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 0}.vhead b{font-size:13px}.vstage{flex:1;min-height:0;display:grid;place-items:center;overflow:auto;background:#d9d3c7;border-radius:10px}.vstage canvas{max-width:100%;height:auto;background:white}.vfoot button{background:#fff;color:#17344b}.viewer{width:100vw;height:100vh;height:100dvh;box-sizing:border-box;padding:env(safe-area-inset-top) 8px env(safe-area-inset-bottom);}.vstage{width:100%;flex:1;min-height:0}.vstage iframe{width:100%;height:100%;min-height:0}.vstage img{display:block;max-width:100%;max-height:100%;object-fit:contain}.vhead,.vfoot{flex:none}
 .schedule-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:12px}.schedule-heading h3{margin:0 0 4px}.schedule-tag{flex:none;border-radius:20px;background:#e8f5f2;color:#16877f;padding:5px 9px;font-size:9px;font-weight:800}.weekly-schedule{display:grid;gap:9px}.schedule-day{border:1px solid #e5ecef;border-radius:11px;overflow:hidden;background:#fff}.schedule-day-head{display:flex;align-items:center;justify-content:space-between;padding:9px 11px;background:#f4f8f9;font-size:11px;font-weight:800;color:#29465a}.schedule-day-head small{font-size:9px;font-weight:600;color:#84939d}.schedule-entry{display:grid;grid-template-columns:104px minmax(0,1fr);gap:10px;padding:11px;border-top:1px solid #edf1f3}.schedule-time{font-size:11px;font-weight:800;color:#16877f;white-space:nowrap}.schedule-subject{font-size:12px;font-weight:800;color:#1e3548;overflow-wrap:anywhere}.schedule-teacher{font-size:10px;color:#71818d;margin-top:4px;line-height:1.6}.schedule-room{display:inline-block;margin-top:5px;padding:3px 7px;border-radius:6px;background:#f0f4f6;color:#61717d;font-size:9px}.schedule-empty-day{padding:9px 11px;color:#9aa7af;font-size:10px}.schedule-note{margin:12px 2px 0}@media(max-width:650px){.schedule-entry{grid-template-columns:88px minmax(0,1fr);gap:8px;padding:10px}.schedule-day-head{padding:8px 10px}.schedule-subject{font-size:11px}.schedule-time{font-size:10px}}@media(max-width:650px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.shell{padding:10px 10px 28px}.top{padding:16px;border-radius:14px}.top h1{font-size:17px}.student{padding:11px}.photo{width:60px;height:70px}.stats{gap:6px}.stat{padding:10px}.stat b{font-size:15px}.grid{gap:7px}.item{padding:9px}.bookgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.cover{height:120px}.panel{padding:13px}}
 #imagePage{max-width:100%;max-height:100%;object-fit:contain;display:block;margin:auto}.vstage{display:flex;align-items:center;justify-content:center}
 /* Parent Portal Student ID Card — mirrors the Owner card design */
@@ -656,11 +656,54 @@ $('feePaymentForm').addEventListener('submit',async e=>{
 });
 
 document.querySelectorAll('[data-tab]').forEach(btn=>btn.onclick=()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===btn));document.querySelectorAll('.tabpage').forEach(x=>x.classList.toggle('hide',x.id!==btn.dataset.tab))});
-async function getPdfJs(){if(!pdfjs)pdfjs=import('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.min.mjs').then(lib=>{lib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.worker.min.mjs';return lib});return pdfjs}
-async function openBook(id,assetId){const book=(payload.books||[]).find(x=>String(x.id)===String(id));if(!book)return;let assets=(book.assets||[]).filter(a=>a&&a.url);if(!assets.length&&(book.pdf_url||book.file_url||book.document_url))assets=[{id:'primary',url:book.pdf_url||book.file_url||book.document_url,asset_type:'pdf',file_name:book.file_name||'စာအုပ် PDF'}];if(!assets.length&&book.image_url)assets=[{id:'primary-image',url:book.image_url,asset_type:'image',file_name:book.file_name||'စာအုပ်ပုံ'}];const asset=assets.find(a=>String(a.id)===String(assetId))||assets[0];const url=asset?.url;if(!url){$('viewer').classList.add('show');$('viewerStatus').textContent='စာအုပ်ဖိုင်လင့်ခ် မတွေ့ပါ။ ကျောင်းကို ဆက်သွယ်ပါ။';return}currentPage=1;pdf=null;$('pdfFrame').style.display='none';$('pdfFrame').src='about:blank';$('imagePage').style.display='none';$('imagePage').src='';$('pageCanvas').style.display='block';$('viewer').classList.add('show');$('viewerTitle').textContent=(book.title_mm||book.title)+(asset?' · '+(asset.file_name||''):'');$('viewerStatus').textContent='စာအုပ်ဖွင့်နေပါသည်…';try{if(asset.asset_type==='image'||/\\.(png|jpe?g|webp)(\\?|$)/i.test(url)){$('pageCanvas').style.display='none';$('imagePage').src=url;$('imagePage').style.display='block';$('pageLabel').textContent='ပုံ / Scan';$('viewerStatus').textContent=''}else{const lib=await getPdfJs();const task=lib.getDocument({url,enableXfa:false});pdf=await task.promise;await paintPage();$('viewerStatus').textContent=''}}catch(e){console.warn('PDF.js failed; using native PDF viewer:',e);pdf=null;$('pageCanvas').style.display='none';$('pdfFrame').src=url;$('pdfFrame').style.display='block';$('viewerStatus').textContent='PDF ကို ဖွင့်နေပါသည်…';$('pageLabel').textContent='PDF စာအုပ်'}}
+async function getPdfJs(){
+ if(window.pdfjsLib)return window.pdfjsLib;
+ if(!pdfjs){
+  pdfjs=new Promise((resolve,reject)=>{
+   const script=document.createElement('script');
+   script.src='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+   script.async=true;
+   script.onload=()=>{const lib=window.pdfjsLib;if(!lib){reject(new Error('PDF ဖတ်ရှုရေး Library မရရှိပါ။'));return}lib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';resolve(lib)};
+   script.onerror=()=>reject(new Error('PDF ဖတ်ရှုရေး Library ကို ရယူမရပါ။'));
+   document.head.appendChild(script);
+  });
+ }
+ return pdfjs;
+}
+let activeParentPdfObjectUrl=null;
+async function openBook(id,assetId){
+ const book=(payload.books||[]).find(x=>String(x.id)===String(id));if(!book)return;
+ const assets=(book.assets||[]).filter(a=>a&&(a.url||a.file_path));
+ const fallback=book.pdf_url||book.file_url||book.document_url;
+ const usableAssets=assets.length?assets:(fallback?[{id:'primary',url:fallback,asset_type:'pdf',mime_type:'application/pdf',file_name:book.file_name||'စာအုပ် PDF'}]:book.image_url?[{id:'primary-image',url:book.image_url,asset_type:'image',mime_type:'image/*',file_name:book.file_name||'စာအုပ်ပုံ'}]:[]);
+ const asset=usableAssets.find(a=>String(a.id)===String(assetId))||usableAssets[0];
+ const url=asset?.url;
+ if(!url){$('viewer').classList.add('show');$('viewerStatus').textContent='စာအုပ်ဖိုင်လင့်ခ် မတွေ့ပါ။ ကျောင်းကို ဆက်သွယ်ပါ။';return}
+ if(activeParentPdfObjectUrl){URL.revokeObjectURL(activeParentPdfObjectUrl);activeParentPdfObjectUrl=null}
+ currentPage=1;pdf=null;$('pdfFrame').style.display='none';$('pdfFrame').src='about:blank';$('imagePage').style.display='none';$('imagePage').src='';$('pageCanvas').style.display='block';
+ $('viewer').classList.add('show');$('viewerTitle').textContent=(book.title_mm||book.title||'စာအုပ်')+' · '+(asset.file_name||'');$('viewerStatus').style.display='block';$('viewerStatus').textContent='စာအုပ်ဖွင့်နေပါသည်…';$('pageLabel').textContent='';
+ const isImage=asset.asset_type==='image'||String(asset.mime_type||'').startsWith('image/')||/\.(png|jpe?g|webp)(?:[?#]|$)/i.test(url);
+ if(isImage){
+  $('pageCanvas').style.display='none';$('imagePage').onload=()=>$('viewerStatus').style.display='none';$('imagePage').onerror=()=>{$('viewerStatus').textContent='ပုံဖိုင်ကို ဖွင့်မရပါ။ အင်တာနက်ချိတ်ဆက်မှုကို စစ်ဆေးပါ။'};$('imagePage').src=url;$('imagePage').style.display='block';$('pageLabel').textContent='ပုံ / Scan';return;
+ }
+ try{
+  $('viewerStatus').textContent='PDF ဖိုင်ကို ရယူနေပါသည်…';
+  const response=await fetch(url,{cache:'no-store'});
+  if(!response.ok)throw new Error('PDF ဖိုင်ကို ရယူမရပါ။ HTTP '+response.status);
+  const blob=await response.blob();
+  if(!blob.size)throw new Error('PDF ဖိုင်အလွတ်ဖြစ်နေပါသည်။');
+  activeParentPdfObjectUrl=URL.createObjectURL(blob);
+  const lib=await getPdfJs();
+  const task=lib.getDocument({url:activeParentPdfObjectUrl,enableXfa:false});
+  pdf=await task.promise;await paintPage();$('viewerStatus').style.display='none';
+ }catch(e){
+  console.warn('Parent PDF.js reader fallback:',e);pdf=null;$('pageCanvas').style.display='none';$('pdfFrame').src=url;$('pdfFrame').style.display='block';$('viewerStatus').style.display='block';$('viewerStatus').textContent='PDF ကို Browser Viewer ဖြင့် ဖွင့်နေပါသည်။ မပေါ်ပါက အောက်ပါဖိုင်ကို ထပ်ဖွင့်ပါ။';
+  $('pageLabel').innerHTML='<a href="'+esc(url)+'" target="_blank" rel="noopener" style="color:white;text-decoration:underline">PDF ကို သီးခြားဖွင့်ရန်</a>';
+ }
+}
 async function paintPage(){if(!pdf)return;const p=await pdf.getPage(currentPage),base=p.getViewport({scale:1}),host=$('pageCanvas').parentElement,scale=Math.min((host.clientWidth||base.width)/base.width,(host.clientHeight||600)/base.height,1.5),v=p.getViewport({scale}),dpr=Math.min(devicePixelRatio||1,2);const c=$('pageCanvas');c.width=Math.round(v.width*dpr);c.height=Math.round(v.height*dpr);c.style.width=Math.round(v.width)+'px';c.style.height=Math.round(v.height)+'px';await p.render({canvasContext:c.getContext('2d',{alpha:false}),viewport:v,transform:[dpr,0,0,dpr,0,0]}).promise;$('pageLabel').textContent='Page '+currentPage+' / '+pdf.numPages}
 function turn(delta){if(!pdf)return;const n=currentPage+delta;if(n<1||n>pdf.numPages)return;currentPage=n;paintPage()}
-function closeBook(){$('viewer').classList.remove('show');pdf=null;$('imagePage').style.display='none';$('imagePage').src='';$('pdfFrame').style.display='none';$('pdfFrame').src='about:blank';$('pageCanvas').style.display='block'}
+function closeBook(){$('viewer').classList.remove('show');pdf=null;if(activeParentPdfObjectUrl){URL.revokeObjectURL(activeParentPdfObjectUrl);activeParentPdfObjectUrl=null}$('imagePage').onload=null;$('imagePage').onerror=null;$('imagePage').style.display='none';$('imagePage').src='';$('pdfFrame').style.display='none';$('pdfFrame').src='about:blank';$('pageCanvas').style.display='block';$('viewerStatus').style.display='block';$('pageLabel').textContent=''}
 start();
 </script>
 </body></html>
