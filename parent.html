@@ -673,8 +673,11 @@ function parentBookPartInfo(asset){
  let name=m[5];try{name=decodeURIComponent(name)}catch(e){}
  return {group:m[1],index:Number(m[2]),total:Number(m[3]),mode:m[4],name};
 }
+const parentPdfBlobCache=new Map();
 async function fetchParentBookPdf(asset,assets,onProgress){
- const info=parentBookPartInfo(asset);
+ const info=parentBookPartInfo(asset),cacheKey=info?'group:'+info.group:'url:'+asset.url;
+ if(parentPdfBlobCache.has(cacheKey))return parentPdfBlobCache.get(cacheKey);
+ const pending=(async()=>{
  if(!info){
   const response=await fetch(asset.url,{cache:'no-store'});
   if(!response.ok)throw new Error('PDF ဖိုင်ကို ရယူမရပါ။ HTTP '+response.status);
@@ -710,6 +713,9 @@ async function fetchParentBookPdf(asset,assets,onProgress){
   if(blob.size<5)throw new Error('ပြန်ပေါင်းထားသော PDF ဖိုင် မပြည့်စုံပါ။');return blob;
  }
  if(packed.size<5)throw new Error('ပြန်ပေါင်းထားသော PDF ဖိုင် မပြည့်စုံပါ。');return packed;
+ })();
+ parentPdfBlobCache.set(cacheKey,pending);
+ try{return await pending}catch(error){parentPdfBlobCache.delete(cacheKey);throw error}
 }
 async function getPdfJs(){
  if(window.pdfjsLib)return window.pdfjsLib;
@@ -742,9 +748,12 @@ async function openBook(id,assetId){
   $('pageCanvas').style.display='none';$('imagePage').onload=()=>$('viewerStatus').style.display='none';$('imagePage').onerror=()=>{$('viewerStatus').textContent='ပုံဖိုင်ကို ဖွင့်မရပါ။ အင်တာနက်ချိတ်ဆက်မှုကို စစ်ဆေးပါ။'};$('imagePage').src=url;$('imagePage').style.display='block';$('pageLabel').textContent='ပုံ / Scan';return;
  }
  try{
-  const blob=await fetchParentBookPdf(asset,assets,message=>$('viewerStatus').textContent=message);
+  $('viewerStatus').textContent='စာအုပ်ဖိုင်နှင့် ဖတ်ရှုရေးစနစ်ကို တစ်ပြိုင်နက် ပြင်ဆင်နေပါသည်…';
+  const [blob,lib]=await Promise.all([
+   fetchParentBookPdf(asset,assets,message=>$('viewerStatus').textContent=message),
+   getPdfJs()
+  ]);
   activeParentPdfObjectUrl=URL.createObjectURL(blob);
-  const lib=await getPdfJs();
   const task=lib.getDocument({url:activeParentPdfObjectUrl,enableXfa:false});
   pdf=await task.promise;await paintPage();$('viewerStatus').style.display='none';
  }catch(e){
