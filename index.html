@@ -452,6 +452,30 @@ th{font-size:9px}
 @media(max-width:760px){.bank-qr-fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:420px){.bank-qr-settings{padding:10px!important}.bank-qr-fields{gap:7px!important}.bank-qr-fields input{font-size:12px;padding:7px}.bank-qr-actions input[type=file]{max-width:100%;width:100%}.bank-qr-actions .btn{flex:1 1 auto}}
 
+/* Bank QR settings: clear stacked labels, full-width fields and tidy mobile actions */
+.bank-qr-settings{width:100%;min-width:0;overflow:hidden}
+.bank-qr-heading{align-items:flex-start;flex-direction:column;gap:4px}
+.bank-qr-heading h3{font-size:15px;line-height:1.55;overflow-wrap:anywhere}
+.bank-qr-heading .muted{font-size:12px;line-height:1.6;white-space:normal}
+.bank-qr-fields{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:start}
+.bank-qr-fields label{display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:6px!important;min-width:0;width:100%;font-size:13px;line-height:1.5;white-space:normal}
+.bank-qr-fields label input{display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;height:44px;min-height:44px;padding:9px 11px;font-size:14px;line-height:1.4}
+.bank-qr-actions{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px!important;align-items:stretch;width:100%;min-width:0}
+.bank-qr-actions input[type=file]{grid-column:1/-1;display:block;width:100%!important;max-width:100%!important;min-width:0!important;min-height:44px;padding:9px;background:#fff;border:1px solid var(--line);border-radius:9px;font-size:12px}
+.bank-qr-actions .btn{width:100%;min-width:0;min-height:46px;height:auto;padding:9px 10px;font-size:13px;line-height:1.45;white-space:normal;overflow-wrap:anywhere}
+.bank-qr-actions #schoolPaymentSettingsMessage{grid-column:1/-1;min-width:0;white-space:normal;overflow-wrap:anywhere;line-height:1.5}
+#schoolPayQrPreview{display:block;max-width:112px;max-height:112px;object-fit:contain;margin:12px auto 0!important}
+@media(max-width:760px){
+ .bank-qr-fields{grid-template-columns:minmax(0,1fr)!important}
+ .bank-qr-settings{padding:14px!important}
+}
+@media(max-width:420px){
+ .bank-qr-actions{grid-template-columns:minmax(0,1fr)}
+ .bank-qr-actions input[type=file],.bank-qr-actions #schoolPaymentSettingsMessage{grid-column:1}
+ .bank-qr-fields label input{font-size:13px}
+}
+
+
 </style></head><body>
 <section id="login"><div class="loginbox"><div class="brand"><img class="logo-img" data-brand-logo src="./1796910415001.png" alt="MK Private School Logo"><div><b data-brand-name>MK Private School</b><small>OWNER PORTAL</small></div></div><h1>Owner Login</h1><p class="muted">ကျောင်းစီမံခန့်ခွဲမှုစနစ်သို့ Owner အကောင့်ဖြင့် ဝင်ရောက်ပါ။</p><form id="loginForm"><div class="field"><label>Email Address</label><input id="email" type="email" autocomplete="username" required></div><div class="field"><label>Password</label><input id="password" type="password" autocomplete="current-password" required></div><div class="error" id="loginError"></div><button class="btn" id="loginBtn">Login ဝင်ရန်</button></form><p class="muted" style="text-align:center;margin-top:16px">Owner account only · Secure access</p></div></section>
 <div id="app" class="hide"><aside class="side"><div class="brand"><img class="logo-img" data-brand-logo src="./1796910415001.png" alt="MK Private School Logo"><div><b data-brand-name>MK Private School</b><small>OWNER PORTAL</small></div></div><div class="navlabel">WORKSPACE</div><nav class="nav"><button class="active" data-p="dashboard">▦　Dashboard</button><button data-p="students">♙　Students</button><button data-p="teachers">♟　Teachers</button><button data-p="classes">▦　Classes & Subjects</button><button data-p="attendance">◷　Attendance</button><button data-p="exams">▤　Exams & Report Cards</button><button data-p="fees">฿　School Fees</button><button data-p="announcements">▤　School Announcements</button><button data-p="library">▣　Digital Library</button></nav><div class="navlabel">MANAGEMENT</div><nav class="nav"><button data-p="parent-leaves">✉　Parent Leave Requests</button><button data-p="homework">▤　Homework & Assignments</button><button data-p="parent-messages">✉　Parent Messages</button><button data-p="settings">⚙　Settings</button></nav></aside>
