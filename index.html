@@ -589,6 +589,30 @@ th{font-size:9px}
  #attendance .att-history-add-grid{grid-template-columns:1fr}
  #attendance .att-history-add-grid .btn{grid-column:auto}
 }
+
+/* Premium Modern UI — Owner Dashboard only; presentation layer, no data or behavior changes */
+#dashboard .welcome{align-items:center;margin-bottom:20px}
+#dashboard .welcome h1{font-size:clamp(21px,2.2vw,27px);letter-spacing:-.45px;color:#102b46}
+#dashboard .welcome p{font-size:12px;line-height:1.75;color:#718391}
+#dashboard .eyebrow{letter-spacing:1.8px}
+#dashboard .dashboard-stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 16px}
+#dashboard .stat{position:relative;min-width:0;padding:17px 18px;border:1px solid #e4ebef;border-radius:15px;background:linear-gradient(145deg,#fff 0%,#fbfdfe 100%);box-shadow:0 5px 18px #17384c08;transition:transform .18s ease,box-shadow .18s ease}
+#dashboard .stat:hover{transform:translateY(-2px);box-shadow:0 10px 24px #17384c12}
+#dashboard .stat small{font-size:11px;font-weight:650;color:#667b89}
+#dashboard .stat strong{font-size:27px;line-height:1.2;letter-spacing:-.6px;color:#102b46;margin:10px 0 5px;overflow-wrap:anywhere}
+#dashboard .stat em{font-size:10px;color:#168f87}
+#dashboard .dashboard-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:14px;margin-bottom:14px}
+#dashboard .panel{min-width:0;padding:17px;border-radius:15px;border-color:#e4ebef;box-shadow:0 5px 20px #17384c08}
+#dashboard .panelhead{margin-bottom:14px}
+#dashboard .panelhead h3{font-size:14px;font-weight:750;color:#18364b}
+#dashboard .dashboard-shortcuts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+#dashboard .dashboard-shortcuts .btn{min-width:0;min-height:44px;justify-content:center;line-height:1.45;padding:10px}
+#dashboard .scroll{border:1px solid #edf1f3;border-radius:10px}
+#dashboard table th{background:#f7fafb}
+#dashboard .btn{border-radius:10px}
+@media(max-width:900px){#dashboard .dashboard-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){#dashboard .welcome{align-items:flex-start;flex-direction:column}#dashboard .welcome>.tools{width:100%}#dashboard .dashboard-grid{grid-template-columns:minmax(0,1fr);gap:10px}#dashboard .dashboard-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr))}#dashboard .panel{padding:14px}#dashboard .stat{padding:13px}#dashboard .stat strong{font-size:23px}}
+
 </style></head><body>
 <section id="login"><div class="loginbox"><div class="brand"><img class="logo-img" data-brand-logo src="./1796910415001.png" alt="MK Private School Logo"><div><b data-brand-name>MK Private School</b><small>OWNER PORTAL</small></div></div><h1>Owner Login</h1><p class="muted">ကျောင်းစီမံခန့်ခွဲမှုစနစ်သို့ Owner အကောင့်ဖြင့် ဝင်ရောက်ပါ။</p><form id="loginForm"><div class="field"><label>Email Address</label><input id="email" type="email" autocomplete="username" required></div><div class="field"><label>Password</label><input id="password" type="password" autocomplete="current-password" required></div><div class="error" id="loginError"></div><button class="btn" id="loginBtn">Login ဝင်ရန်</button></form><button type="button" class="login-link" id="forgotPasswordBtn">Password မေ့နေပါသလား။ Forgot Password</button><form id="recoveryForm" class="hide"><h2 class="recovery-title">Password အသစ်သတ်မှတ်ရန်</h2><p class="muted">Gmail ထဲသို့ ပို့ထားသော MK Private School အတည်ပြု Code ကို ထည့်ပါ။</p><div class="field"><label>Gmail မှရရှိသော 6-digit Code</label><input id="resetCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="123456"></div><div class="field"><label>Password အသစ်</label><input id="newPassword" type="password" autocomplete="new-password" minlength="8" required></div><div class="field"><label>Password ထပ်မံရိုက်ထည့်ပါ</label><input id="confirmPassword" type="password" autocomplete="new-password" minlength="8" required></div><div class="error" id="recoveryError"></div><button class="btn" id="recoverySaveBtn">Code အတည်ပြုပြီး Password သိမ်းမည်</button></form><p class="muted" id="resetNotice" role="status" style="text-align:center;margin-top:10px"></p><p class="muted" style="text-align:center;margin-top:16px">Owner account only · Secure access</p></div></section>
 <div id="app" class="hide"><aside class="side"><div class="brand"><img class="logo-img" data-brand-logo src="./1796910415001.png" alt="MK Private School Logo"><div><b data-brand-name>MK Private School</b><small>OWNER PORTAL</small></div></div><div class="navlabel">WORKSPACE</div><nav class="nav"><button class="active" data-p="dashboard">▦　Dashboard</button><button data-p="students">♙　Students</button><button data-p="teachers">♟　Teachers</button><button data-p="classes">▦　Classes & Subjects</button><button data-p="attendance">◷　Attendance</button><button data-p="exams">▤　Exams & Report Cards</button><button data-p="fees">฿　School Fees</button><button data-p="announcements">▤　School Announcements</button><button data-p="library">▣　Digital Library</button></nav><div class="navlabel">MANAGEMENT</div><nav class="nav"><button data-p="parent-leaves">✉　Parent Leave Requests</button><button data-p="homework">▤　Homework & Assignments</button><button data-p="parent-messages">✉　Parent Messages</button><button data-p="settings">⚙　Settings</button></nav></aside>
