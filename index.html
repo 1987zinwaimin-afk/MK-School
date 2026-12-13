@@ -476,6 +476,12 @@ th{font-size:9px}
 }
 
 
+
+/* Owner daily attendance record controls */
+#attendance .att-note-input{display:block;width:100%;min-width:170px;min-height:36px;margin:6px 0;padding:7px 9px;border:1px solid var(--line);border-radius:8px;font-size:12px}
+#attendance [data-status]{min-width:150px;min-height:36px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:#fff;font-size:12px}
+#attendance .att-row-actions{display:flex;gap:6px;flex-wrap:wrap}
+#attendance .att-row-actions .btn{min-height:34px;padding:6px 10px;font-size:11px}
 </style></head><body>
 <section id="login"><div class="loginbox"><div class="brand"><img class="logo-img" data-brand-logo src="./1796910415001.png" alt="MK Private School Logo"><div><b data-brand-name>MK Private School</b><small>OWNER PORTAL</small></div></div><h1>Owner Login</h1><p class="muted">ကျောင်းစီမံခန့်ခွဲမှုစနစ်သို့ Owner အကောင့်ဖြင့် ဝင်ရောက်ပါ။</p><form id="loginForm"><div class="field"><label>Email Address</label><input id="email" type="email" autocomplete="username" required></div><div class="field"><label>Password</label><input id="password" type="password" autocomplete="current-password" required></div><div class="error" id="loginError"></div><button class="btn" id="loginBtn">Login ဝင်ရန်</button></form><p class="muted" style="text-align:center;margin-top:16px">Owner account only · Secure access</p></div></section>
 <div id="app" class="hide"><aside class="side"><div class="brand"><img class="logo-img" data-brand-logo src="./1796910415001.png" alt="MK Private School Logo"><div><b data-brand-name>MK Private School</b><small>OWNER PORTAL</small></div></div><div class="navlabel">WORKSPACE</div><nav class="nav"><button class="active" data-p="dashboard">▦　Dashboard</button><button data-p="students">♙　Students</button><button data-p="teachers">♟　Teachers</button><button data-p="classes">▦　Classes & Subjects</button><button data-p="attendance">◷　Attendance</button><button data-p="exams">▤　Exams & Report Cards</button><button data-p="fees">฿　School Fees</button><button data-p="announcements">▤　School Announcements</button><button data-p="library">▣　Digital Library</button></nav><div class="navlabel">MANAGEMENT</div><nav class="nav"><button data-p="parent-leaves">✉　Parent Leave Requests</button><button data-p="homework">▤　Homework & Assignments</button><button data-p="parent-messages">✉　Parent Messages</button><button data-p="settings">⚙　Settings</button></nav></aside>
@@ -1181,7 +1187,53 @@ async function deleteTimetableEntry(id){
  const r=await sb.from('timetable_entries').delete().eq('id',id);
  if(r.error){alert(r.error.message);return}await loadClassesSubjects();
 }
-async function loadAttendance(){let d=$('attDate').value||today(),r=await sb.from('attendance').select('*').eq('attendance_date',d);if(r.error)throw r.error;attendance=r.data||[];$('attRows').innerHTML=students.filter(s=>s.status==='active').map(s=>{let a=attendance.find(x=>x.student_id===s.id);return '<tr><td>'+esc(s.full_name)+'</td><td>'+esc(s.grade||'—')+'</td><td><span class="pill">'+esc(a?.status||'Not marked')+'</span></td><td><select data-status="'+s.id+'"><option value="">ရွေးရန်</option><option value="present">Present</option><option value="absent">Absent</option><option value="late">Late</option><option value="excused">Excused</option></select> <button class="btn alt" data-att-save="'+s.id+'">Save</button></td></tr>'}).join('');$('attCount').textContent=students.filter(s=>s.status==='active').length+' active students';document.querySelectorAll('[data-att-save]').forEach(b=>b.onclick=async()=>{let id=b.dataset.attSave,status=document.querySelector('[data-status="'+id+'"]').value;if(!status)return;let old=attendance.find(x=>x.student_id===id),r=old?await sb.from('attendance').update({status}).eq('id',old.id):await sb.from('attendance').insert({student_id:id,attendance_date:d,status});if(r.error)alert(r.error.message);else await loadAttendance();dashboard()})}
+async function loadAttendance(){
+ const d=$('attDate').value||today();
+ $('attDate').value=d;
+ const r=await sb.from('attendance').select('*').eq('attendance_date',d).order('created_at',{ascending:true});
+ if(r.error){alert('ဤရက်စွဲ၏ ကျောင်းတက်မှတ်တမ်းကို ဖတ်မရပါ။ '+r.error.message);throw r.error}
+ attendance=r.data||[];
+ const visibleStudents=students.filter(st=>st.status==='active'||attendance.some(a=>a.student_id===st.id)).slice().sort((a,b)=>String(a.full_name||'').localeCompare(String(b.full_name||'')));
+ $('attRows').innerHTML=visibleStudents.map(st=>{
+  const a=attendance.find(x=>x.student_id===st.id);
+  const status=a?.status||'';
+  const statusLabel={present:'Present',absent:'Absent',late:'Late',excused:'Excused'};
+  return '<tr><td><b>'+esc(st.full_name)+'</b>'+(st.status!=='active'?' <span class="pill">Inactive</span>':'')+'</td><td>'+esc(st.grade||'—')+'</td><td><span class="pill">'+esc(status?statusLabel[status]:'Not marked')+'</span></td><td><select data-status="'+st.id+'" aria-label="Attendance status for '+esc(st.full_name)+'"><option value="">ရွေးရန်</option><option value="present" '+(status==='present'?'selected':'')+'>Present · တက်ရောက်</option><option value="absent" '+(status==='absent'?'selected':'')+'>Absent · ပျက်ကွက်</option><option value="late" '+(status==='late'?'selected':'')+'>Late · နောက်ကျ</option><option value="excused" '+(status==='excused'?'selected':'')+'>Excused · ခွင့်ပြု</option></select><input class="att-note-input" data-att-note="'+st.id+'" type="text" maxlength="500" placeholder="မှတ်ချက် (မဖြည့်လည်းရသည်)" value="'+esc(a?.note||'')+'"><div class="att-row-actions"><button class="btn alt" data-att-save="'+st.id+'">'+(a?'ပြင်ဆင်သိမ်းရန်':'မှတ်တမ်းထည့်ရန်')+'</button>'+(a?'<button class="btn red" data-att-delete="'+a.id+'">ဖျက်ရန်</button>':'')+'</div></td></tr>';
+ }).join('')||'<tr><td colspan="4">ဤရက်စွဲအတွက် ကျောင်းသားစာရင်းမရှိပါ။</td></tr>';
+ const marked=attendance.length;
+ const present=attendance.filter(a=>a.status==='present').length,absent=attendance.filter(a=>a.status==='absent').length,late=attendance.filter(a=>a.status==='late').length,excused=attendance.filter(a=>a.status==='excused').length;
+ $('attCount').textContent=d+' · မှတ်တမ်း '+marked+' ခု (Present '+present+' / Absent '+absent+' / Late '+late+' / Excused '+excused+')';
+ document.querySelectorAll('[data-att-save]').forEach(b=>b.onclick=()=>saveAttendanceRecord(b.dataset.attSave,d,b));
+ document.querySelectorAll('[data-att-delete]').forEach(b=>b.onclick=()=>deleteAttendanceRecord(b.dataset.attDelete,d,b));
+}
+async function saveAttendanceRecord(studentId,date,button){
+ const status=document.querySelector('[data-status="'+studentId+'"]')?.value||'';
+ const note=document.querySelector('[data-att-note="'+studentId+'"]')?.value.trim()||'';
+ if(!status){alert('တက်ရောက်မှုအခြေအနေကို အရင်ရွေးချယ်ပါ။');return}
+ const old=attendance.find(a=>a.student_id===studentId&&a.attendance_date===date);
+ button.disabled=true;
+ const payload={status,note:note||null};
+ const r=old?await sb.from('attendance').update(payload).eq('id',old.id):await sb.from('attendance').insert({student_id:studentId,attendance_date:date,...payload});
+ button.disabled=false;
+ if(r.error){alert('Attendance သိမ်းဆည်းမရပါ။ '+r.error.message);return}
+ await loadAttendance();
+ await loadAttendanceReport();
+ dashboard();
+}
+async function deleteAttendanceRecord(recordId,date,button){
+ const record=attendance.find(a=>a.id===recordId);
+ if(!record)return;
+ const student=students.find(st=>st.id===record.student_id);
+ if(!confirm((student?.full_name||'ကျောင်းသား')+' ၏ '+date+' ရက်နေ့ Attendance မှတ်တမ်းကို အပြီးဖျက်မှာ သေချာပါသလား။'))return;
+ button.disabled=true;
+ const r=await sb.from('attendance').delete().eq('id',recordId);
+ button.disabled=false;
+ if(r.error){alert('Attendance မှတ်တမ်းဖျက်မရပါ။ '+r.error.message);return}
+ await loadAttendance();
+ await loadAttendanceReport();
+ dashboard();
+ alert('Attendance မှတ်တမ်းကို ဖျက်ပြီးပါပြီ။');
+}
 async function loadAttendanceReport(){const month=$('attReportMonth').value||today().slice(0,7),start=month+'-01',end=new Date(Number(month.slice(0,4)),Number(month.slice(5,7)),0).toLocaleDateString('en-CA',{timeZone:'Asia/Bangkok'});let r=await sb.from('attendance').select('*').gte('attendance_date',start).lte('attendance_date',end).order('attendance_date',{ascending:true});if(r.error)throw r.error;monthlyAttendance=r.data||[];const counts={present:0,absent:0,late:0,excused:0};monthlyAttendance.forEach(a=>{if(Object.prototype.hasOwnProperty.call(counts,a.status))counts[a.status]++});$('attMonthPresent').textContent=counts.present;$('attMonthAbsent').textContent=counts.absent;$('attMonthLate').textContent=counts.late;$('attMonthExcused').textContent=counts.excused;$('attMonthInfo').textContent=month+' · စုစုပေါင်း '+monthlyAttendance.length+' ကြိမ် မှတ်တမ်းရှိပါသည်။';const rows=students.map(st=>{const items=monthlyAttendance.filter(a=>a.student_id===st.id),c={present:0,absent:0,late:0,excused:0};items.forEach(a=>{if(Object.prototype.hasOwnProperty.call(c,a.status))c[a.status]++});return{st,c,total:items.length,rate:(c.present+c.absent+c.late)?Math.round((c.present+c.late)/(c.present+c.absent+c.late)*100):0}}).filter(x=>x.total>0).sort((a,b)=>String(a.st.full_name||'').localeCompare(String(b.st.full_name||'')));$('attMonthRows').innerHTML=rows.map(x=>'<tr><td>'+esc(x.st.full_name)+'</td><td>'+esc(x.st.grade||'—')+'</td><td>'+x.c.present+'</td><td>'+x.c.absent+'</td><td>'+x.c.late+'</td><td>'+x.c.excused+'</td><td>'+x.total+'</td><td><b>'+x.rate+'%</b></td></tr>').join('')||'<tr><td colspan="8">ဤလအတွက် Attendance မှတ်တမ်းမရှိသေးပါ။</td></tr>';$('attHistoryStudent').innerHTML='<option value="">ကျောင်းသားအားလုံး</option>'+students.slice().sort((a,b)=>String(a.full_name||'').localeCompare(String(b.full_name||''))).map(st=>'<option value="'+st.id+'">'+esc(st.full_name)+' · '+esc(st.grade||'—')+'</option>').join('');renderAttendanceHistory()}
 function renderAttendanceHistory(){const id=$('attHistoryStudent').value,rows=monthlyAttendance.filter(a=>!id||a.student_id===id).slice().sort((a,b)=>String(b.attendance_date).localeCompare(String(a.attendance_date)));$('attHistoryRows').innerHTML=rows.map(a=>{const st=students.find(x=>x.id===a.student_id);return'<tr><td>'+esc(a.attendance_date)+'</td><td>'+esc(st?.full_name||'—')+'</td><td>'+esc(st?.grade||'—')+'</td><td>'+esc(a.status||'—')+'</td><td>'+esc(a.note||'—')+'</td></tr>'}).join('')||'<tr><td colspan="5">ရွေးချယ်ထားသော လ/ကျောင်းသားအတွက် မှတ်တမ်းမရှိပါ။</td></tr>'}
 $('attHistoryStudent').onchange=renderAttendanceHistory;
