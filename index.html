@@ -1329,10 +1329,15 @@ async function saveAttendanceRecord(studentId,date,button){
  const note=document.querySelector('[data-att-note="'+studentId+'"]')?.value.trim()||'';
  if(!status){alert('တက်ရောက်မှုအခြေအနေကို အရင်ရွေးချယ်ပါ။');return}
  const old=attendance.find(a=>a.student_id===studentId&&a.attendance_date===date);
- button.disabled=true;
  const payload={status,note:note||null};
- const r=old?await sb.from('attendance').update(payload).eq('id',old.id):await sb.from('attendance').insert({student_id:studentId,attendance_date:date,...payload});
- button.disabled=false;
+ let r;
+ button.disabled=true;
+ try{
+  r=old?await sb.from('attendance').update(payload).eq('id',old.id):await sb.from('attendance').insert({student_id:studentId,attendance_date:date,...payload});
+ }catch(err){
+  alert('Attendance သိမ်းဆည်းရာတွင် ချိတ်ဆက်မှုအမှား ဖြစ်နေပါသည်။ '+(err?.message||'Internet ကို စစ်ဆေးပြီး ထပ်ကြိုးစားပါ။'));
+  return;
+ }finally{button.disabled=false}
  if(r.error){alert('Attendance သိမ်းဆည်းမရပါ။ '+r.error.message);return}
  await loadAttendance();
  await loadAttendanceReport();
@@ -1343,9 +1348,14 @@ async function deleteAttendanceRecord(recordId,date,button){
  if(!record)return;
  const student=students.find(st=>st.id===record.student_id);
  if(!confirm((student?.full_name||'ကျောင်းသား')+' ၏ '+date+' ရက်နေ့ Attendance မှတ်တမ်းကို အပြီးဖျက်မှာ သေချာပါသလား။'))return;
+ let r;
  button.disabled=true;
- const r=await sb.from('attendance').delete().eq('id',recordId);
- button.disabled=false;
+ try{
+  r=await sb.from('attendance').delete().eq('id',recordId);
+ }catch(err){
+  alert('Attendance ဖျက်ရာတွင် ချိတ်ဆက်မှုအမှား ဖြစ်နေပါသည်။ '+(err?.message||'Internet ကို စစ်ဆေးပြီး ထပ်ကြိုးစားပါ။'));
+  return;
+ }finally{button.disabled=false}
  if(r.error){alert('Attendance မှတ်တမ်းဖျက်မရပါ။ '+r.error.message);return}
  await loadAttendance();
  await loadAttendanceReport();
