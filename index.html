@@ -532,6 +532,63 @@ th{font-size:9px}
 #attendance .att-history-add-grid input,#attendance .att-history-add-grid select{min-width:0;width:100%;min-height:38px;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:#fff}
 #attendance [data-hist-date],#attendance [data-hist-status],#attendance [data-hist-note]{min-width:125px;min-height:34px;padding:6px;border:1px solid var(--line);border-radius:7px;background:#fff}
 @media(max-width:640px){#attendance .att-history-add-grid{grid-template-columns:1fr}#attendance .panelhead .tools{flex-wrap:wrap}#attendance .panelhead .tools input,#attendance .panelhead .tools select{max-width:100%;min-width:130px}}
+
+/* Final Attendance page layout polish: override earlier conflicting rules */
+#attendance{--att-gap:8px}
+#attendance .welcome{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 0 10px;margin:0 0 10px}
+#attendance .welcome h1{font-size:22px;line-height:1.25;margin:2px 0 3px}
+#attendance .welcome p{font-size:12px;margin:0}
+#attendance .welcome .tools{display:flex;align-items:center;justify-content:flex-end;gap:6px;flex-wrap:wrap}
+#attendance .panel{padding:12px;margin:0 0 10px;border-radius:12px;min-width:0}
+#attendance .panelhead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 9px}
+#attendance .panelhead h3{font-size:14px;line-height:1.35;margin:0;font-weight:700}
+#attendance .panelhead .tools{display:flex;align-items:center;justify-content:flex-end;gap:6px;flex-wrap:wrap;min-width:0}
+#attendance .tools input,#attendance .tools select,
+#attendance .att-history-add-grid input,#attendance .att-history-add-grid select,
+#attendance .att-note-input,#attendance [data-status],
+#attendance [data-hist-date],#attendance [data-hist-status],#attendance [data-hist-note]{
+ box-sizing:border-box;min-height:34px;height:34px;padding:5px 8px;font-size:12px;line-height:1.2;border:1px solid var(--line);border-radius:7px;background:#fff;max-width:100%
+}
+#attendance #attDate,#attendance #attDailyDate,#attendance #attReportMonth,#attendance #attHistoryDate{width:145px;min-width:0}
+#attendance .btn,#attendance button.btn{box-sizing:border-box;min-height:34px;height:auto;padding:7px 10px;font-size:11px;line-height:1.25;border-radius:8px;white-space:normal}
+#attendance .panelhead .tools .btn{flex:0 0 auto}
+#attendance .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:8px 0 10px}
+#attendance .stats .stat{min-width:0;padding:9px 10px;border-radius:9px}
+#attendance .stats .stat small{font-size:10px}
+#attendance .stats .stat strong{font-size:18px;line-height:1.2}
+#attendance .att-history-add{box-sizing:border-box;padding:10px;margin:9px 0 11px;border:1px solid var(--line);border-radius:10px;background:#f8fafb}
+#attendance .att-history-add>b{display:block;font-size:12px;margin:0 0 7px}
+#attendance .att-history-add-grid{display:grid;grid-template-columns:1.1fr .85fr 1fr 1.3fr auto;align-items:center;gap:6px;margin:0}
+#attendance .att-history-add-grid>*{width:100%;min-width:0}
+#attendance .att-history-add-grid .btn{width:auto;min-width:max-content}
+#attendance .scroll{width:100%;max-width:100%;overflow:auto;border-radius:9px}
+#attendance .scroll table{width:100%;border-collapse:collapse;min-width:760px}
+#attendance .scroll table th,#attendance .scroll table td{padding:7px 8px;font-size:11px;line-height:1.35;vertical-align:middle}
+#attendance .scroll table th{white-space:nowrap}
+#attendance .att-note-input{display:block;width:100%;min-width:120px;height:32px;min-height:32px;margin:4px 0}
+#attendance [data-status],#attendance [data-hist-date],#attendance [data-hist-status],#attendance [data-hist-note]{width:100%;min-width:105px;height:32px;min-height:32px}
+#attendance .att-row-actions{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+#attendance .att-row-actions .btn{min-height:30px;padding:5px 8px;font-size:10px;white-space:nowrap}
+#attendance #attCount{font-size:11px;line-height:1.4}
+#attendance .muted{font-size:11px}
+@media(max-width:760px){
+ #attendance .welcome{align-items:flex-start;flex-direction:column}
+ #attendance .welcome .tools{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto}
+ #attendance .welcome .tools input{width:100%}
+ #attendance .panelhead{align-items:flex-start;flex-direction:column}
+ #attendance .panelhead .tools{width:100%;display:flex;justify-content:flex-start;gap:6px}
+ #attendance .panelhead .tools input,#attendance .panelhead .tools select{flex:1 1 125px;width:auto;min-width:0}
+ #attendance .panelhead .tools .btn{flex:0 1 auto}
+ #attendance .att-history-add-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ #attendance .att-history-add-grid .btn{grid-column:1/-1;width:100%}
+ #attendance .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #attendance .panel{padding:10px}
+}
+@media(max-width:390px){
+ #attendance .panelhead .tools .btn{font-size:10px;padding:6px 7px}
+ #attendance .att-history-add-grid{grid-template-columns:1fr}
+ #attendance .att-history-add-grid .btn{grid-column:auto}
+}
 </style></head><body>
 <section id="login"><div class="loginbox"><div class="brand"><img class="logo-img" data-brand-logo src="./1796910415001.png" alt="MK Private School Logo"><div><b data-brand-name>MK Private School</b><small>OWNER PORTAL</small></div></div><h1>Owner Login</h1><p class="muted">ကျောင်းစီမံခန့်ခွဲမှုစနစ်သို့ Owner အကောင့်ဖြင့် ဝင်ရောက်ပါ။</p><form id="loginForm"><div class="field"><label>Email Address</label><input id="email" type="email" autocomplete="username" required></div><div class="field"><label>Password</label><input id="password" type="password" autocomplete="current-password" required></div><div class="error" id="loginError"></div><button class="btn" id="loginBtn">Login ဝင်ရန်</button></form><p class="muted" style="text-align:center;margin-top:16px">Owner account only · Secure access</p></div></section>
 <div id="app" class="hide"><aside class="side"><div class="brand"><img class="logo-img" data-brand-logo src="./1796910415001.png" alt="MK Private School Logo"><div><b data-brand-name>MK Private School</b><small>OWNER PORTAL</small></div></div><div class="navlabel">WORKSPACE</div><nav class="nav"><button class="active" data-p="dashboard">▦　Dashboard</button><button data-p="students">♙　Students</button><button data-p="teachers">♟　Teachers</button><button data-p="classes">▦　Classes & Subjects</button><button data-p="attendance">◷　Attendance</button><button data-p="exams">▤　Exams & Report Cards</button><button data-p="fees">฿　School Fees</button><button data-p="announcements">▤　School Announcements</button><button data-p="library">▣　Digital Library</button></nav><div class="navlabel">MANAGEMENT</div><nav class="nav"><button data-p="parent-leaves">✉　Parent Leave Requests</button><button data-p="homework">▤　Homework & Assignments</button><button data-p="parent-messages">✉　Parent Messages</button><button data-p="settings">⚙　Settings</button></nav></aside>
