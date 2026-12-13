@@ -296,6 +296,14 @@ table{width:100%;border-collapse:collapse}th,td{padding:10px 8px;text-align:left
 #imagePage{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
 .vfoot{flex:none;padding:10px 12px calc(10px + env(safe-area-inset-bottom))!important;min-height:56px}
 @media(max-width:650px){.viewer{padding-top:env(safe-area-inset-top)!important}.vhead b{font-size:12px}.vfoot button{min-height:42px;padding:9px 11px}}
+
+/* Global readable black typography — MK Private School */
+body{color:#000!important}
+body :is(h1,h2,h3,h4,h5,h6,p,span,small,strong,b,label,th,td,li,a,dt,dd,summary,legend,figcaption,caption,.muted,.eyebrow,.meta,.footer,.item,.stat,.panelhead,.navlabel,.field,.hint,.description){color:#000!important}
+input,select,textarea{color:#000!important}
+::placeholder{color:#555!important;opacity:1}
+/* Preserve contrast on dark navigation, headers, overlays and primary action buttons */
+.side,.side *, .mobile,.mobile *, .top,.top *, .btn,.btn *,button.btn,button.btn *, .viewer,.viewer *,#reader,#reader *, .student-id-head,.student-id-head *, .nav button.active,.nav button.active *, .tabs button.active,.tabs button.active *, .loginbox .btn,.loginbox .btn *{color:#fff!important}
 </style>
 </head>
 <body>
