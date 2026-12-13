@@ -485,6 +485,47 @@ th{font-size:9px}
 
 #attendance #attDailyDate{min-width:145px;min-height:36px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:#fff}
 #attendance [data-hist-date],#attendance [data-hist-status],#attendance [data-hist-note]{min-height:36px}
+
+/* Compact Owner Attendance controls */
+#attendance .welcome{gap:10px;margin-bottom:10px}
+#attendance .welcome .tools,#attendance .panelhead .tools{gap:6px;align-items:center}
+#attendance .welcome .tools .btn,
+#attendance .panelhead .tools .btn,
+#attendance .att-history-add-grid .btn,
+#attendance .att-row-actions .btn{min-height:32px;padding:5px 9px;font-size:11px;line-height:1.25;border-radius:8px}
+#attendance .welcome .tools input,
+#attendance .panelhead .tools input,
+#attendance .panelhead .tools select,
+#attendance .att-history-add-grid input,
+#attendance .att-history-add-grid select{min-height:32px;height:32px;padding:5px 8px;font-size:12px;border-radius:7px}
+#attendance #attDate,#attendance #attDailyDate,#attendance #attReportMonth,
+#attendance #attHistoryDate{min-width:125px}
+#attendance .panel{padding:13px}
+#attendance .panelhead{gap:8px;margin-bottom:8px}
+#attendance .panelhead h3{font-size:14px;margin:0}
+#attendance .att-history-add{padding:10px;margin:8px 0 10px;border-radius:10px}
+#attendance .att-history-add>b{font-size:12px}
+#attendance .att-history-add-grid{gap:6px;margin-top:7px}
+#attendance .att-history-add-grid input,#attendance .att-history-add-grid select{min-height:32px;height:32px}
+#attendance .att-note-input{min-width:135px;min-height:30px;height:30px;margin:4px 0;padding:5px 7px;font-size:11px}
+#attendance [data-status],#attendance [data-hist-date],
+#attendance [data-hist-status],#attendance [data-hist-note]{min-width:105px;min-height:30px;height:30px;padding:4px 6px;font-size:11px;border-radius:7px}
+#attendance .att-row-actions{gap:4px}
+#attendance .att-row-actions .btn{min-height:30px;padding:4px 7px;font-size:10px}
+#attendance .scroll table th,#attendance .scroll table td{padding:7px 8px;font-size:12px}
+#attendance .stats{gap:7px}
+#attendance .stats .stat{padding:9px}
+#attendance .stats .stat strong{font-size:19px}
+@media(max-width:640px){
+ #attendance .welcome{align-items:stretch}
+ #attendance .welcome .tools{display:grid;grid-template-columns:minmax(0,1fr) auto}
+ #attendance .panelhead .tools{display:flex;gap:5px;flex-wrap:wrap}
+ #attendance .panelhead .tools input,#attendance .panelhead .tools select{min-width:0;max-width:100%;flex:1}
+ #attendance .att-history-add-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #attendance .att-history-add-grid>*{min-width:0}
+ #attendance .att-history-add-grid .btn{grid-column:1/-1}
+ #attendance .scroll table th,#attendance .scroll table td{padding:6px;font-size:11px}
+}
 /* Attendance history date-based CRUD layout */
 #attendance .att-history-add{padding:12px;margin:10px 0 14px;border:1px solid var(--line);border-radius:12px;background:#f8fafb}
 #attendance .att-history-add-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:9px}
