@@ -296,6 +296,31 @@ table{width:100%;border-collapse:collapse}th,td{padding:10px 8px;text-align:left
 #imagePage{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
 .vfoot{flex:none;padding:10px 12px calc(10px + env(safe-area-inset-bottom))!important;min-height:56px}
 @media(max-width:650px){.viewer{padding-top:env(safe-area-inset-top)!important}.vhead b{font-size:12px}.vfoot button{min-height:42px;padding:9px 11px}}
+
+/* Premium Modern UI — Parent Portal Overview only; presentation layer, no data or behavior changes */
+.shell{max-width:1160px;padding-top:22px}
+.shell>.top{position:relative;overflow:hidden;border:1px solid #1b5268;border-radius:18px;padding:23px 25px;background:linear-gradient(118deg,#102b46 0%,#17445c 62%,#168f87 120%);box-shadow:0 12px 30px #102b4618}
+.shell>.top:after{content:"";position:absolute;width:190px;height:190px;right:-65px;top:-100px;border:1px solid #ffffff20;border-radius:50%;box-shadow:0 0 0 22px #ffffff08,0 0 0 46px #ffffff06;pointer-events:none}
+.shell>.top h1{font-size:21px;letter-spacing:-.25px}
+.shell>.top p{font-size:11px;line-height:1.7}
+.student{border-radius:15px;padding:15px 17px;box-shadow:0 5px 18px #17384c08}
+.student h2{font-size:18px;color:#102b46}
+#overview .stats{grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin:0 0 14px}
+#overview .stat{border-radius:14px;padding:15px 16px;box-shadow:0 5px 18px #17384c08;background:linear-gradient(145deg,#fff,#fbfdfe)}
+#overview .stat small{font-size:10px;font-weight:650;color:#6c7f8c}
+#overview .stat b{font-size:21px;line-height:1.3;letter-spacing:-.3px;color:#102b46;overflow-wrap:anywhere}
+#overview .panel{border-radius:15px;padding:18px;margin-bottom:14px;box-shadow:0 5px 20px #17384c08}
+#overview .panel h3{font-size:14px;font-weight:750;color:#18364b;margin-bottom:14px}
+#overview .grid{gap:10px}
+#overview .item{padding:13px;border-radius:11px;background:#f7fafb;border-color:#e8eef1}
+#overview .item small{font-size:10px}
+#overview .item b{font-size:12px;color:#29465a}
+#overview #parentStudentIdCard{overflow:hidden}
+#overview .parent-id-hint{font-size:11px;color:#748693;line-height:1.7}
+#overview .parent-id-actions{display:flex;gap:8px;flex-wrap:wrap}
+#overview .btn{border-radius:10px}
+@media(max-width:760px){.shell{padding:12px 12px 30px}.shell>.top{padding:18px;border-radius:15px}.shell>.top h1{font-size:18px}#overview .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#overview .stat{padding:12px}#overview .stat b{font-size:18px}#overview .panel{padding:14px}}
+
 </style>
 </head>
 <body>
