@@ -1301,6 +1301,10 @@ async function loadAttendance(){
  const r=await sb.from('attendance').select('*').eq('attendance_date',d).order('created_at',{ascending:true});
  if(r.error){alert('ဤရက်စွဲ၏ ကျောင်းတက်မှတ်တမ်းကို ဖတ်မရပါ။ '+r.error.message);throw r.error}
  attendance=r.data||[];
+ // The daily attendance table was intentionally removed; keep the fetched
+ // records available for Dashboard and Attendance History without rendering
+ // into elements that no longer exist.
+ if(!$('attRows'))return;
  const visibleStudents=students.filter(st=>st.status==='active'||attendance.some(a=>a.student_id===st.id)).slice().sort((a,b)=>String(a.full_name||'').localeCompare(String(b.full_name||'')));
  $('attRows').innerHTML=visibleStudents.map(st=>{
   const a=attendance.find(x=>x.student_id===st.id);
