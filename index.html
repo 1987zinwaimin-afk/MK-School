@@ -590,7 +590,7 @@ th{font-size:9px}
  #attendance .att-history-add-grid .btn{grid-column:auto}
 }
 </style></head><body>
-<section id="login"><div class="loginbox"><div class="brand"><img class="logo-img" data-brand-logo src="./1796910415001.png" alt="MK Private School Logo"><div><b data-brand-name>MK Private School</b><small>OWNER PORTAL</small></div></div><h1>Owner Login</h1><p class="muted">ကျောင်းစီမံခန့်ခွဲမှုစနစ်သို့ Owner အကောင့်ဖြင့် ဝင်ရောက်ပါ။</p><form id="loginForm"><div class="field"><label>Email Address</label><input id="email" type="email" autocomplete="username" required></div><div class="field"><label>Password</label><input id="password" type="password" autocomplete="current-password" required></div><div class="error" id="loginError"></div><button class="btn" id="loginBtn">Login ဝင်ရန်</button></form><button type="button" class="login-link" id="forgotPasswordBtn">Password မေ့နေပါသလား။ Forgot Password</button><form id="recoveryForm" class="hide"><h2 class="recovery-title">Password အသစ်သတ်မှတ်ရန်</h2><p class="muted">အကောင့်အတွက် Password အသစ်ကို ထည့်သွင်းပါ။</p><div class="field"><label>Password အသစ်</label><input id="newPassword" type="password" autocomplete="new-password" minlength="8" required></div><div class="field"><label>Password ထပ်မံရိုက်ထည့်ပါ</label><input id="confirmPassword" type="password" autocomplete="new-password" minlength="8" required></div><div class="error" id="recoveryError"></div><button class="btn" id="recoverySaveBtn">Password အသစ် သိမ်းမည်</button></form><p class="muted" id="resetNotice" role="status" style="text-align:center;margin-top:10px"></p><p class="muted" style="text-align:center;margin-top:16px">Owner account only · Secure access</p></div></section>
+<section id="login"><div class="loginbox"><div class="brand"><img class="logo-img" data-brand-logo src="./1796910415001.png" alt="MK Private School Logo"><div><b data-brand-name>MK Private School</b><small>OWNER PORTAL</small></div></div><h1>Owner Login</h1><p class="muted">ကျောင်းစီမံခန့်ခွဲမှုစနစ်သို့ Owner အကောင့်ဖြင့် ဝင်ရောက်ပါ။</p><form id="loginForm"><div class="field"><label>Email Address</label><input id="email" type="email" autocomplete="username" required></div><div class="field"><label>Password</label><input id="password" type="password" autocomplete="current-password" required></div><div class="error" id="loginError"></div><button class="btn" id="loginBtn">Login ဝင်ရန်</button></form><button type="button" class="login-link" id="forgotPasswordBtn">Password မေ့နေပါသလား။ Forgot Password</button><form id="recoveryForm" class="hide"><h2 class="recovery-title">Password အသစ်သတ်မှတ်ရန်</h2><p class="muted">Gmail ထဲသို့ ပို့ထားသော MK Private School အတည်ပြု Code ကို ထည့်ပါ။</p><div class="field"><label>Gmail မှရရှိသော 6-digit Code</label><input id="resetCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="123456"></div><div class="field"><label>Password အသစ်</label><input id="newPassword" type="password" autocomplete="new-password" minlength="8" required></div><div class="field"><label>Password ထပ်မံရိုက်ထည့်ပါ</label><input id="confirmPassword" type="password" autocomplete="new-password" minlength="8" required></div><div class="error" id="recoveryError"></div><button class="btn" id="recoverySaveBtn">Code အတည်ပြုပြီး Password သိမ်းမည်</button></form><p class="muted" id="resetNotice" role="status" style="text-align:center;margin-top:10px"></p><p class="muted" style="text-align:center;margin-top:16px">Owner account only · Secure access</p></div></section>
 <div id="app" class="hide"><aside class="side"><div class="brand"><img class="logo-img" data-brand-logo src="./1796910415001.png" alt="MK Private School Logo"><div><b data-brand-name>MK Private School</b><small>OWNER PORTAL</small></div></div><div class="navlabel">WORKSPACE</div><nav class="nav"><button class="active" data-p="dashboard">▦　Dashboard</button><button data-p="students">♙　Students</button><button data-p="teachers">♟　Teachers</button><button data-p="classes">▦　Classes & Subjects</button><button data-p="attendance">◷　Attendance</button><button data-p="exams">▤　Exams & Report Cards</button><button data-p="fees">฿　School Fees</button><button data-p="announcements">▤　School Announcements</button><button data-p="library">▣　Digital Library</button></nav><div class="navlabel">MANAGEMENT</div><nav class="nav"><button data-p="parent-leaves">✉　Parent Leave Requests</button><button data-p="homework">▤　Homework & Assignments</button><button data-p="parent-messages">✉　Parent Messages</button><button data-p="settings">⚙　Settings</button></nav></aside>
 <main class="main"><header class="top"><div class="top-left"><button class="menu-trigger" id="mobileMenuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false">☰ <span>Menu</span></button><small><span data-brand-name>MK Private School</span> / <b id="crumb">Dashboard</b></small></div><div class="tools"><small id="dateNow"></small><button class="btn gray" id="logout">Logout</button></div></header><div class="wrap">
 <section class="page active" id="dashboard">
@@ -779,31 +779,38 @@ $('loginForm').onsubmit=async e=>{
 };
 $('forgotPasswordBtn').onclick=async()=>{
  const email=$('email').value.trim(),notice=$('resetNotice'),btn=$('forgotPasswordBtn');
- notice.textContent='';
- if(!email){$('loginError').textContent='Password ပြန်လည်သတ်မှတ်ရန် Email Address ကို အရင်ထည့်ပါ။';$('email').focus();return}
- btn.disabled=true;btn.textContent='ပို့နေပါသည်…';
+ notice.textContent='';$('loginError').textContent='';
+ if(!email){$('loginError').textContent='Password ပြန်လည်သတ်မှတ်ရန် Gmail Address ကို အရင်ထည့်ပါ။';$('email').focus();return}
+ btn.disabled=true;btn.textContent='Code ပို့နေပါသည်…';
  try{
   const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:'https://mk-school-owner.vercel.app/'});
   if(error)throw error;
-  notice.textContent='Password ပြန်သတ်မှတ်ရန် Link ကို Email သို့ ပို့ပြီးပါပြီ။ Inbox နှင့် Spam ကို စစ်ဆေးပါ။';
- }catch(err){notice.textContent='Email ပို့မရပါ။ '+(err?.message||'ထပ်မံကြိုးစားပါ။')}
+  $('loginForm').classList.add('hide');btn.classList.add('hide');$('recoveryForm').classList.remove('hide');
+  $('resetCode').required=true;
+  notice.textContent='MK Private School Password Reset Code ကို Gmail သို့ ပို့ပြီးပါပြီ။ Inbox နှင့် Spam ကို စစ်ဆေးပြီး 6 လုံး Code ထည့်ပါ။';
+ }catch(err){notice.textContent='Code ပို့မရပါ။ '+(err?.message||'Gmail Address ကိုစစ်ပြီး ထပ်မံကြိုးစားပါ။')}
  finally{btn.disabled=false;btn.textContent='Password မေ့နေပါသလား။ Forgot Password'}
 };
 $('recoveryForm').onsubmit=async e=>{
  e.preventDefault();
- const a=$('newPassword').value,b=$('confirmPassword').value,err=$('recoveryError'),btn=$('recoverySaveBtn');
+ const email=$('email').value.trim(),token=$('resetCode').value.trim(),a=$('newPassword').value,b=$('confirmPassword').value,err=$('recoveryError'),btn=$('recoverySaveBtn');
  err.textContent='';
+ if(!/^\d{6}$/.test(token)){err.textContent='Gmail မှရရှိသော ၆ လုံး Code ကို မှန်ကန်စွာထည့်ပါ။';return}
  if(a.length<8){err.textContent='Password အနည်းဆုံး ၈ လုံး ရှိရပါမည်။';return}
  if(a!==b){err.textContent='Password နှစ်ခု မတူညီပါ။';return}
- btn.disabled=true;btn.textContent='သိမ်းဆည်းနေပါသည်…';
+ btn.disabled=true;btn.textContent='အတည်ပြုနေပါသည်…';
  try{
-  const {error}=await sb.auth.updateUser({password:a});
+  const {data,error}=await sb.auth.verifyOtp({email,token,type:'recovery'});
   if(error)throw error;
+  if(!data?.session)throw new Error('Code အတည်ပြုပြီး Session မရရှိပါ။ Code အသစ်တောင်းပြီး ထပ်ကြိုးစားပါ။');
+  const {error:updateError}=await sb.auth.updateUser({password:a});
+  if(updateError)throw updateError;
   await sb.auth.signOut();
   $('recoveryForm').classList.add('hide');$('loginForm').classList.remove('hide');$('forgotPasswordBtn').classList.remove('hide');
-  $('resetNotice').textContent='Password အသစ် သိမ်းပြီးပါပြီ။ Password အသစ်ဖြင့် Login ဝင်နိုင်ပါပြီ။';
- }catch(ex){err.textContent=ex?.message||'Password ပြောင်းလဲမရပါ။'}
- finally{btn.disabled=false;btn.textContent='Password အသစ် သိမ်းမည်'}
+  $('resetCode').value='';$('newPassword').value='';$('confirmPassword').value='';
+  $('resetNotice').textContent='Password အသစ်ကို အောင်မြင်စွာ သိမ်းပြီးပါပြီ။ Password အသစ်ဖြင့် Login ဝင်နိုင်ပါပြီ။';
+ }catch(ex){err.textContent=ex?.message||'Code အတည်ပြုခြင်း သို့မဟုတ် Password ပြောင်းလဲခြင်း မအောင်မြင်ပါ။'}
+ finally{btn.disabled=false;btn.textContent='Code အတည်ပြုပြီး Password သိမ်းမည်'}
 };
 $('logout').onclick=async()=>{await sb.auth.signOut();location.reload()};
 sb.auth.onAuthStateChange((event)=>{
@@ -811,7 +818,8 @@ sb.auth.onAuthStateChange((event)=>{
  if(event==='PASSWORD_RECOVERY'){
   $('app').classList.add('hide');$('login').classList.remove('hide');
   $('loginForm').classList.add('hide');$('forgotPasswordBtn').classList.add('hide');$('recoveryForm').classList.remove('hide');
-  $('resetNotice').textContent='Password အသစ် သတ်မှတ်နိုင်ပါပြီ။';
+  $('resetCode').required=false;
+  $('resetNotice').textContent='Password Reset Link ဖြင့် အတည်ပြုပြီးပါပြီ။ Code မလိုဘဲ Password အသစ်သတ်မှတ်နိုင်ပါသည်။';
  }
 });
 async function refresh(){await loadStudents();await Promise.all([loadAttendance(),loadExams(),loadFees(),loadPayments(),loadBooks(),loadTeachers(),loadClassesSubjects(),loadAnnouncements(),loadParentLeaveRequests(),loadHomework(),loadParentMessages(),loadParentFeePaymentRequests(),loadSchoolPaymentSettings()]);dashboard()}
