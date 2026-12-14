@@ -794,15 +794,15 @@ start();
 
 /* Display every native date field as DD.MM.YYYY while keeping its ISO value for app logic/database. */
 (function installDotDateInputs(){
- const isoToDisplay=v=>{const m=String(v||'').match(/^(\\d{4})-(\\d{2})-(\\d{2})$/);return m?m[3]+'.'+m[2]+'.'+m[1]:''};
- const displayToIso=v=>{const m=String(v||'').trim().match(/^(\\d{1,2})[.\\/-](\\d{1,2})[.\\/-](\\d{4})$/);if(!m)return '';const d=Number(m[1]),mo=Number(m[2]),y=Number(m[3]),dt=new Date(Date.UTC(y,mo-1,d));return dt.getUTCFullYear()===y&&dt.getUTCMonth()===mo-1&&dt.getUTCDate()===d?y+'-'+String(mo).padStart(2,'0')+'-'+String(d).padStart(2,'0'):''};
+ const isoToDisplay=v=>{const m=String(v||'').match(/^(\d{4})-(\d{2})-(\d{2})$/);return m?m[3]+'.'+m[2]+'.'+m[1]:''};
+ const displayToIso=v=>{const m=String(v||'').trim().match(/^(\d{1,2})[./-](\d{1,2})[./-](\d{4})$/);if(!m)return '';const d=Number(m[1]),mo=Number(m[2]),y=Number(m[3]),dt=new Date(Date.UTC(y,mo-1,d));return dt.getUTCFullYear()===y&&dt.getUTCMonth()===mo-1&&dt.getUTCDate()===d?y+'-'+String(mo).padStart(2,'0')+'-'+String(d).padStart(2,'0'):''};
  function attach(input){
   if(!input||input.dataset.dotDateReady==='1')return;
   input.dataset.dotDateReady='1';
   const display=document.createElement('input');display.type='text';display.inputMode='numeric';display.autocomplete='off';display.placeholder='DD.MM.YYYY';display.setAttribute('aria-label','ရက်စွဲ (DD.MM.YYYY)');
   display.className=input.className;display.style.cssText=input.style.cssText;display.style.display='';display.style.minWidth=input.style.minWidth||'125px';display.style.width=input.style.width||'100%';display.style.boxSizing='border-box';
   display.value=isoToDisplay(input.value);display.dataset.dotDateDisplay='1';
-  input.insertAdjacentElement('beforebegin',display);input.style.display='none';input.tabIndex=-1;input.setAttribute('aria-hidden','true');
+  input.insertAdjacentElement('beforebegin',display);input.style.position='absolute';input.style.width='1px';input.style.height='1px';input.style.opacity='0';input.style.pointerEvents='none';input.style.left='-10000px';input.tabIndex=-1;input.setAttribute('aria-hidden','true');
   const nativeSet=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set;
   const sync=()=>{display.value=isoToDisplay(input.value)};
   display.addEventListener('input',()=>{const iso=displayToIso(display.value);if(iso){nativeSet.call(input,iso);input.dispatchEvent(new Event('input',{bubbles:true}));input.dispatchEvent(new Event('change',{bubbles:true}))}});
