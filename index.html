@@ -1767,7 +1767,7 @@ boot().catch(e=>{$('loginError').textContent=e.message});
   if(!input||input.dataset.dotDateReady==='1')return;
   input.dataset.dotDateReady='1';
   const display=document.createElement('input');display.type='text';display.inputMode='numeric';display.autocomplete='off';display.placeholder='DD.MM.YYYY';display.setAttribute('aria-label','ရက်စွဲ (DD.MM.YYYY)');
-  display.className=input.className;display.style.cssText=input.style.cssText;display.style.display='';display.style.minWidth=input.style.minWidth||'125px';display.style.width=input.style.width||'100%';display.style.boxSizing='border-box';
+  display.className=input.className;display.style.cssText=input.style.cssText;display.style.display='';display.style.minWidth=input.style.minWidth||'125px';display.style.width=input.style.width||'';display.style.boxSizing='border-box';
   display.value=isoToDisplay(input.value);display.dataset.dotDateDisplay='1';
   input.insertAdjacentElement('beforebegin',display);input.style.position='absolute';input.style.width='1px';input.style.height='1px';input.style.opacity='0';input.style.pointerEvents='none';input.style.left='-10000px';input.tabIndex=-1;input.setAttribute('aria-hidden','true');
   const nativeSet=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set;
