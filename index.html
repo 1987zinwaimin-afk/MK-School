@@ -1822,7 +1822,7 @@ boot().catch(e=>{$('loginError').textContent=e.message});
   try{
    const [leaveRes,messageRes]=await Promise.all([
     sb.from('parent_leave_requests').select('id,status,submitted_at').order('submitted_at',{ascending:false}).limit(500),
-    sb.from('parent_teacher_messages').select('id,sender_role,message,is_read,created_at').order('created_at',{ascending:false}).limit(1000)
+    sb.from('parent_teacher_messages').select('id,sender_role,message,is_read,created_at').order('created_at',{ascending:true}).limit(1000)
    ]);
    if(leaveRes.error||messageRes.error)throw leaveRes.error||messageRes.error;
    const leaves=leaveRes.data||[],messages=messageRes.data||[];
