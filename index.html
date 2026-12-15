@@ -1800,4 +1800,67 @@ boot().catch(e=>{$('loginError').textContent=e.message});
  new MutationObserver(records=>records.forEach(r=>r.addedNodes.forEach(n=>{if(n.nodeType===1)scan(n)}))).observe(document.documentElement,{childList:true,subtree:true});
 })();
 
-</script></body></html>
+<script>
+(function installOwnerCommunicationNotifications(){
+ let timer=null,baseline=null,polling=false;
+ function toast(title,body){
+  let box=document.getElementById('ownerCommToast');
+  if(!box){box=document.createElement('div');box.id='ownerCommToast';box.style.cssText='position:fixed;top:76px;right:18px;z-index:99999;max-width:min(360px,calc(100vw - 36px));padding:12px 15px;border-radius:12px;background:#102b46;color:#fff;box-shadow:0 12px 34px #102b4630;font:600 12px/1.6 DM Sans,Noto Sans Myanmar,sans-serif;display:none';document.body.appendChild(box)}
+  box.textContent=title+' · '+body;box.style.display='block';clearTimeout(box._timer);box._timer=setTimeout(()=>box.style.display='none',5500);
+  if('Notification' in window&&Notification.permission==='granted'){try{new Notification(title,{body,icon:'./1796910415001.png',tag:'mk-school-owner-comm'})}catch(e){}}
+ }
+ function updateButton(){
+  const btn=document.getElementById('ownerCommNotifications');if(!btn)return;
+  const unread=(parentMessageRows||[]).filter(x=>x.sender_role==='parent'&&!x.is_read).length;
+  const pending=(parentLeaveRequests||[]).filter(x=>x.status==='pending').length;
+  btn.textContent='🔔 '+(unread+pending?'('+(unread+pending)+') ':'')+'Notifications';
+ }
+ async function poll(){
+  const app=document.getElementById('app');
+  if(polling||!app||app.classList.contains('hide')||document.visibilityState==='hidden')return;
+  polling=true;
+  try{
+   const [leaveRes,messageRes]=await Promise.all([
+    sb.from('parent_leave_requests').select('id,status,submitted_at').order('submitted_at',{ascending:false}).limit(500),
+    sb.from('parent_teacher_messages').select('id,sender_role,message,is_read,created_at').order('created_at',{ascending:false}).limit(1000)
+   ]);
+   if(leaveRes.error||messageRes.error)throw leaveRes.error||messageRes.error;
+   const leaves=leaveRes.data||[],messages=messageRes.data||[];
+   const next={leaves:leaves.map(x=>[x.id,x.status,x.submitted_at]),messages:messages.map(x=>[x.id,x.sender_role,x.message,x.is_read,x.created_at])};
+   if(!baseline){baseline=next;return}
+   const oldLeaveIds=new Set(baseline.leaves.map(x=>x[0])),oldMessageIds=new Set(baseline.messages.map(x=>x[0]));
+   const newLeaves=leaves.filter(x=>!oldLeaveIds.has(x.id)&&x.status==='pending');
+   const newMessages=messages.filter(x=>!oldMessageIds.has(x.id)&&x.sender_role==='parent');
+   const leavesChanged=JSON.stringify(next.leaves)!==JSON.stringify(baseline.leaves);
+   const messagesChanged=JSON.stringify(next.messages)!==JSON.stringify(baseline.messages);
+   baseline=next;
+   if(leavesChanged)await loadParentLeaveRequests();
+   if(messagesChanged)await loadParentMessages();
+   updateButton();
+   if(newLeaves.length)toast('ခွင့်တိုင်စာအသစ်',newLeaves.length+' စောင် လက်ခံရရှိပါသည်။');
+   if(newMessages.length)toast('မိဘထံမှ စာအသစ်',newMessages.length+' စောင် လက်ခံရရှိပါသည်။');
+  }catch(e){console.warn('Owner communication polling failed',e)}
+  finally{polling=false}
+ }
+ function install(){
+  const tools=document.querySelector('.top .tools');
+  if(tools&&!document.getElementById('ownerCommNotifications')){
+   const btn=document.createElement('button');btn.id='ownerCommNotifications';btn.type='button';btn.className='btn gray';btn.style.cssText='min-height:34px;padding:7px 10px;font-size:10px';
+   btn.addEventListener('click',async()=>{
+    if('Notification' in window&&Notification.permission==='default'){const permission=await Notification.requestPermission();btn.textContent=permission==='granted'?'🔔 Notifications On':'🔔 Notifications'}
+    else if('Notification' in window&&Notification.permission==='granted')toast('Notification ဖွင့်ထားပါသည်','မိဘစာတိုနှင့် ခွင့်တိုင်စာအသစ်များကို အသိပေးပါမည်။');
+    else toast('Notification ပိတ်ထားပါသည်','ဖုန်း Browser Settings မှ ခွင့်ပြုပေးပါ။');
+   });
+   const logout=document.getElementById('logout');if(logout)tools.insertBefore(btn,logout);else tools.appendChild(btn);
+  }
+  const app=document.getElementById('app');
+  if(app&&!app.classList.contains('hide')&&!timer){
+   baseline={leaves:(parentLeaveRequests||[]).map(x=>[x.id,x.status,x.submitted_at]),messages:(parentMessageRows||[]).map(x=>[x.id,x.sender_role,x.message,x.is_read,x.created_at])};
+   updateButton();timer=setInterval(poll,8000);poll();
+  }
+ }
+ install();
+ new MutationObserver(install).observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:['class'],childList:true});
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')poll()});
+})();
+</script></script></body></html>
