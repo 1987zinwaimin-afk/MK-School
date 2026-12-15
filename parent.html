@@ -435,8 +435,8 @@ async function pollParentCommUpdates(){
   const updates=await fetchPortalUpdateSnapshot(),signature=JSON.stringify(updates);
   if(!portalUpdateSignature){portalUpdateSignature=signature;return}
   if(signature===portalUpdateSignature)return;
-  const previous=payload;portalUpdateSignature=signature;
-  const fresh=await fetchPortalPayload(),changes=parentCommChanges(previous,fresh);
+  const previous=payload;
+  const fresh=await fetchPortalPayload(),changes=parentCommChanges(previous,fresh);portalUpdateSignature=signature;
   payload=fresh;render();lastPortalRefresh=Date.now();
   const stamp=$('updatedAt');if(stamp)stamp.textContent='အချက်အလက်အသစ်ကို '+dateTime(payload.generated_at||Date.now())+' တွင် ရရှိထားပါသည်။';
   if(portalNotifyReady&&changes.length)showParentCommNotice('ကျောင်းမှ အချက်အလက်အသစ်',changes.join('၊ ')+' အသစ်ရရှိပါသည်။');
