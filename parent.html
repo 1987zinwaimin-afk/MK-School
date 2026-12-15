@@ -408,21 +408,57 @@ async function fetchPortalPayload(){
  if(!response.ok)throw new Error(data.error||'အချက်အလက်အသစ် ရယူမရပါ။');
  return data;
 }
+let portalUpdateSignature='';
+let portalNotifyReady=false;
+async function fetchPortalUpdateSnapshot(){
+ const response=await fetch(SUPABASE_URL+'/functions/v1/parent-portal',{method:'POST',cache:'no-store',headers:{'Content-Type':'application/json','apikey':SUPABASE_KEY,'Cache-Control':'no-cache'},body:JSON.stringify({token:portalToken,action:'check_updates'})});
+ const data=await response.json();if(!response.ok)throw new Error(data.error||'Update check failed');return data.updates||{};
+}
+function parentCommChanges(oldData,newData){
+ const changed=[];
+ if(JSON.stringify(oldData?.announcements||[])!==JSON.stringify(newData?.announcements||[]))changed.push('ကြေညာချက်');
+ if(JSON.stringify(oldData?.homework||[])!==JSON.stringify(newData?.homework||[]))changed.push('အိမ်စာ');
+ if(JSON.stringify(oldData?.leave_requests||[])!==JSON.stringify(newData?.leave_requests||[]))changed.push('ခွင့်တိုင်အခြေအနေ');
+ const oldOwner=new Set((oldData?.messages||[]).filter(x=>x.sender_role==='owner').map(x=>x.id));
+ if((newData?.messages||[]).some(x=>x.sender_role==='owner'&&!oldOwner.has(x.id)))changed.push('ကျောင်းမှ စာပြန်');
+ return changed;
+}
+function showParentCommNotice(title,body){
+ let box=document.getElementById('parentCommToast');
+ if(!box){box=document.createElement('div');box.id='parentCommToast';box.style.cssText='position:fixed;top:14px;right:14px;z-index:99999;max-width:min(360px,calc(100vw - 28px));padding:12px 15px;border-radius:12px;background:#102b46;color:#fff;box-shadow:0 12px 34px #102b4630;font:600 12px/1.6 DM Sans,Noto Sans Myanmar,sans-serif;display:none';document.body.appendChild(box)}
+ box.textContent=title+' · '+body;box.style.display='block';clearTimeout(box._timer);box._timer=setTimeout(()=>box.style.display='none',5500);
+ if('Notification' in window&&Notification.permission==='granted'){try{new Notification(title,{body,icon:'./1796910415001.png',tag:'mk-school-parent-comm'})}catch(e){}}
+}
+async function pollParentCommUpdates(){
+ if(!portalToken||portalRefreshing||document.visibilityState==='hidden')return;
+ try{
+  const updates=await fetchPortalUpdateSnapshot(),signature=JSON.stringify(updates);
+  if(!portalUpdateSignature){portalUpdateSignature=signature;return}
+  if(signature===portalUpdateSignature)return;
+  const previous=payload;portalUpdateSignature=signature;
+  const fresh=await fetchPortalPayload(),changes=parentCommChanges(previous,fresh);
+  payload=fresh;render();lastPortalRefresh=Date.now();
+  const stamp=$('updatedAt');if(stamp)stamp.textContent='အချက်အလက်အသစ်ကို '+dateTime(payload.generated_at||Date.now())+' တွင် ရရှိထားပါသည်။';
+  if(portalNotifyReady&&changes.length)showParentCommNotice('ကျောင်းမှ အချက်အလက်အသစ်',changes.join('၊ ')+' အသစ်ရရှိပါသည်။');
+ }catch(err){console.warn('Parent communication update check failed',err)}
+}
 async function refreshParentPortal(force=false){
  if(!portalToken||portalRefreshing||document.visibilityState==='hidden')return;
- const now=Date.now();if(!force&&now-lastPortalRefresh<12000)return;
+ const now=Date.now();if(!force&&now-lastPortalRefresh<8000)return;
  portalRefreshing=true;
  try{
-  const fresh=await fetchPortalPayload();
+  const previous=payload,fresh=await fetchPortalPayload(),changes=parentCommChanges(previous,fresh);
   payload=fresh;render();lastPortalRefresh=Date.now();
   const stamp=$('updatedAt');if(stamp)stamp.textContent='အချက်အလက်များကို '+dateTime(payload.generated_at||Date.now())+' တွင် အလိုအလျောက် ပြန်လည်ရယူထားပါသည်။';
+  if(portalNotifyReady&&changes.length)showParentCommNotice('ကျောင်းမှ အချက်အလက်အသစ်',changes.join('၊ ')+' အသစ်ရရှိပါသည်။');
+  try{portalUpdateSignature=JSON.stringify(await fetchPortalUpdateSnapshot())}catch(e){}
  }catch(err){
   const stamp=$('updatedAt');if(stamp)stamp.textContent='နောက်ဆုံးရရှိထားသော အချက်အလက်ကို ပြသနေပါသည်။ ချိတ်ဆက်မှု ပြန်ရလျှင် အလိုအလျောက် ထပ်စစ်ပါမည်။';
  }finally{portalRefreshing=false}
 }
 function startPortalAutoRefresh(){
  if(portalRefreshTimer)clearInterval(portalRefreshTimer);
- portalRefreshTimer=setInterval(()=>refreshParentPortal(),20000);
+ portalRefreshTimer=setInterval(()=>pollParentCommUpdates(),5000);
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')refreshParentPortal(true)});
  window.addEventListener('focus',()=>refreshParentPortal());
  window.addEventListener('online',()=>refreshParentPortal(true));
@@ -435,7 +471,8 @@ async function start(){
  try{
   const data=await fetchPortalPayload();
   payload=data;render();$('loading').classList.add('hide');$('portal').classList.remove('hide');
-  lastPortalRefresh=Date.now();startPortalAutoRefresh();
+  try{portalUpdateSignature=JSON.stringify(await fetchPortalUpdateSnapshot())}catch(e){}
+  lastPortalRefresh=Date.now();portalNotifyReady=true;startPortalAutoRefresh();
  }catch(e){showError(e.message||'အချက်အလက်ဖတ်ရှုမရပါ။ ကျောင်းကို ဆက်သွယ်ပါ။')}
 }
 
@@ -829,4 +866,13 @@ start();
 })();
 
 </script>
-</body></html>
+<script>
+(function installParentCommunicationNotifications(){
+ const header=document.querySelector('.top');
+ if(header&&!document.getElementById('parentEnableNotifications')){
+  const btn=document.createElement('button');btn.id='parentEnableNotifications';btn.type='button';btn.textContent='🔔 Notifications';btn.style.cssText='margin-left:auto;flex:none;border:1px solid #dce6eb;background:#fff;color:#17364d;border-radius:9px;padding:8px 11px;min-height:36px;font:700 11px DM Sans,Noto Sans Myanmar,sans-serif';
+  btn.addEventListener('click',async()=>{if(!('Notification' in window)){showParentCommNotice('Notification','ဤ Browser တွင် Notification မရနိုင်ပါ။');return}if(Notification.permission==='default'){const permission=await Notification.requestPermission();btn.textContent=permission==='granted'?'🔔 Notifications On':'🔔 Notifications'}else if(Notification.permission==='granted'){showParentCommNotice('Notification ဖွင့်ထားပါသည်','ကြေညာချက်၊ အိမ်စာနှင့် ကျောင်းမှစာပြန်များကို အသိပေးပါမည်။')}else{showParentCommNotice('Notification ပိတ်ထားပါသည်','ဖုန်း Browser Settings မှ ခွင့်ပြုပေးပါ။')}});
+  header.appendChild(btn);
+ }
+})();
+</script></body></html>
