@@ -872,11 +872,12 @@ async function loadParentFeePaymentRequests(){
  parentFeePaymentRequests=r.data||[];
  body.innerHTML=parentFeePaymentRequests.map(x=>{
   const st=x.students||{},fee=x.fee_items||{};
-  const action=x.status==='pending'?'<button class="btn" data-parent-fee-approve="'+x.id+'">လက်ခံမည်</button> <button class="btn red" data-parent-fee-reject="'+x.id+'">ပယ်ချမည်</button>':(x.status==='approved'?'လက်ခံပြီး':'ပယ်ချပြီး');
+  const action=(x.status==='pending'?'<button class="btn" data-parent-fee-approve="'+x.id+'">လက်ခံမည်</button> <button class="btn red" data-parent-fee-reject="'+x.id+'">ပယ်ချမည်</button>':(x.status==='approved'?'လက်ခံပြီး':'ပယ်ချပြီး'))+' <button class="btn red" data-parent-fee-delete="'+x.id+'">ဖျက်ရန်</button>';
   return '<tr><td>'+esc(formatDateTime(x.submitted_at))+'</td><td><b>'+esc(st.full_name||'—')+'</b><div class="muted">'+esc(st.student_code||'')+' · '+esc(st.grade||'')+' '+esc(st.class_name||'')+'</div></td><td>'+esc(fee.title||'ကျောင်းလခ')+'</td><td><b>'+cash(x.amount)+'</b></td><td>'+ (x.payment_method==='cash'?'ငွေသား':'Bank QR')+'</td><td>'+action+'</td><td>'+esc(x.review_note||'—')+'</td></tr>';
  }).join('')||'<tr><td colspan="7">Payment Request မရှိသေးပါ။</td></tr>';
  document.querySelectorAll('[data-parent-fee-approve]').forEach(b=>b.onclick=()=>reviewParentFeePayment(b.dataset.parentFeeApprove,'approve',b));
  document.querySelectorAll('[data-parent-fee-reject]').forEach(b=>b.onclick=()=>reviewParentFeePayment(b.dataset.parentFeeReject,'reject',b));
+ document.querySelectorAll('[data-parent-fee-delete]').forEach(b=>b.onclick=()=>deleteParentFeePaymentRequest(b.dataset.parentFeeDelete,b));
 }
 async function reviewParentFeePayment(id,decision,button){
  const note=prompt(decision==='approve'?'အတည်ပြုမှတ်ချက် (မဖြည့်လည်းရပါသည်)':'ပယ်ချရသည့်အကြောင်းပြချက် (ရွေးချယ်နိုင်ပါသည်)')||'';
@@ -891,6 +892,17 @@ async function reviewParentFeePayment(id,decision,button){
  await Promise.all([loadParentFeePaymentRequests(),loadPayments()]);
  dashboard();
 }
+async function deleteParentFeePaymentRequest(id,button){
+ const request=parentFeePaymentRequests.find(x=>x.id===id);if(!request)return;
+ const student=request.students?.full_name||'ဤကျောင်းသား';
+ if(!confirm(student+' ၏ Payment Request ကို Owner နှင့် Parent Account နှစ်ခုလုံးမှ ဖျက်မှာ သေချာပါသလား။ ဖျက်ပြီးပါက ပြန်ယူ၍မရပါ။'))return;
+ button.disabled=true;
+ const result=await sb.from('parent_fee_payment_requests').delete().eq('id',id);
+ button.disabled=false;
+ if(result.error){alert('Payment Request ဖျက်မရပါ။ '+result.error.message);return}
+ await loadParentFeePaymentRequests();
+}
+
 async function loadSchoolPaymentSettings(){
  const r=await sb.from('school_payment_settings').select('*').eq('id',1).maybeSingle();
  if(r.error){$('schoolPaymentSettingsMessage').textContent='ဖတ်ရှုမရပါ။ '+r.error.message;return}
